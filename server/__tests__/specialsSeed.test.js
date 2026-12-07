@@ -119,5 +119,16 @@ describe("week of 12/7 specials", () => {
     ]);
     expect(drink.base).toEqual(["Oat milk", "Ice"]);
   });
+
+  it("builds Irish Brownie Shaken Espresso iced with oat milk splash", () => {
+    const drink = specialByName("Irish Brownie Shaken Espresso", "12/7");
+    expect(drink).toBeDefined();
+    expect(drink.build).toEqual([
+      { item: "Irish cream", oz16: "2 pumps", oz20: "3 pumps" },
+      { item: "Chocolate sauce", oz16: "1 pump", oz20: "1 pump" },
+    ]);
+    expect(drink.base).toContain("Splash of oat milk");
+    expect(drink.toppings).toContain("Cocoa powder");
+  });
 });
 

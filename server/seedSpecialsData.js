@@ -374,6 +374,25 @@ export const specialsSeed = [
     ],
   },
   {
+    name: "Irish Brownie Shaken Espresso",
+    category: "Coffee",
+    weekOf: "2026-12-07",
+    weekLabel: "12/7",
+    base: ["Double shot espresso", "Ice", "Splash of oat milk"],
+    build: [
+      b("Irish cream", "2 pumps", "3 pumps"),
+      b("Chocolate sauce", "1 pump", "1 pump"),
+    ],
+    toppings: ["Cocoa powder"],
+    method: [
+      "Irish cream + chocolate sauce + double shot espresso",
+      "Shake with ice",
+      "Finish with a splash of oat milk",
+      "Garnish with cocoa",
+    ],
+    notes: "Iced only.",
+  },
+  {
     name: "Irish White Chocolate Latte",
     category: "Coffee",
     weekOf: "2026-07-27",
