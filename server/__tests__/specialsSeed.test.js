@@ -75,3 +75,49 @@ describe("Irish White Chocolate Latte", () => {
     expect(drink.method).toContain("Garnish with cacao powder");
   });
 });
+
+describe("week of 12/7 specials", () => {
+  it("builds White Chocolate Coconut Latte for hot 12/16 and iced 16/20", () => {
+    const drink = specialByName("White Chocolate Coconut Latte", "12/7");
+    expect(drink.sizeSmall).toBe("12 oz hot / 16 oz iced");
+    expect(drink.sizeLarge).toBe("16 oz hot / 20 oz iced");
+    expect(drink.build).toEqual([
+      { item: "Coconut", oz16: "2 pumps", oz20: "3 pumps" },
+      { item: "White chocolate drizzle", oz16: "Yes", oz20: "Yes" },
+    ]);
+    expect(drink.base).toContain("Double shot espresso");
+  });
+
+  it("builds Gingerbread Cloud iced with no espresso", () => {
+    const drink = specialByName("Gingerbread Cloud", "12/7");
+    expect(drink.base).toEqual(["Milk", "Ice"]);
+    expect(drink.build).toEqual([
+      { item: "Gingerbread", oz16: "2 pumps", oz20: "3 pumps" },
+    ]);
+    expect(drink.toppings).toContain("Cinnamon bun cold foam");
+    expect(drink.notes).toMatch(/No espresso/i);
+  });
+
+  it("keeps gingerbread chai hot and iced as separate cards", () => {
+    const iced = specialByName("Iced Gingerbread Chai", "12/7");
+    const hot = specialByName("Gingerbread Chai", "12/7");
+    expect(iced.build).toEqual([
+      { item: "Gingerbread", oz16: "2 pumps", oz20: "3 pumps" },
+      { item: "Chai concentrate", oz16: "5 pumps", oz20: "7 pumps" },
+    ]);
+    expect(hot.sizeSmall).toBe("12 oz");
+    expect(hot.sizeLarge).toBe("16 oz");
+    expect(hot.build).toEqual(iced.build);
+    expect(hot.base).toContain("Steamed oat milk");
+  });
+
+  it("builds Gingerbread Matcha with 1.2 / 1.5 oz matcha", () => {
+    const drink = specialByName("Gingerbread Matcha", "12/7");
+    expect(drink.build).toEqual([
+      { item: "Gingerbread", oz16: "2 pumps", oz20: "3 pumps" },
+      { item: "Matcha", oz16: "1.2 oz", oz20: "1.5 oz" },
+    ]);
+    expect(drink.base).toEqual(["Oat milk", "Ice"]);
+  });
+});
+

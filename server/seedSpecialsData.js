@@ -341,6 +341,21 @@ export const specialsSeed = [
     ],
   },
   {
+    name: "Gingerbread Cloud",
+    category: "Coffee",
+    weekOf: "2026-12-07",
+    weekLabel: "12/7",
+    base: ["Milk", "Ice"],
+    build: [b("Gingerbread", "2 pumps", "3 pumps")],
+    toppings: ["Cinnamon bun cold foam", "Cookie"],
+    method: [
+      "Gingerbread + milk + ice",
+      "Top with cinnamon bun cold foam",
+      "Garnish with a cookie",
+    ],
+    notes: "Iced only. No espresso.",
+  },
+  {
     name: "Iced Mint Choco Dream",
     category: "Coffee",
     weekOf: "2026-11-09",
@@ -764,6 +779,28 @@ export const specialsSeed = [
       "Garnish with marshmallow fluff",
     ],
   },
+  {
+    name: "White Chocolate Coconut Latte",
+    category: "Coffee",
+    weekOf: "2026-12-07",
+    weekLabel: "12/7",
+    sizeSmall: "12 oz hot / 16 oz iced",
+    sizeLarge: "16 oz hot / 20 oz iced",
+    base: [
+      "Double shot espresso",
+      "Hot: steamed milk",
+      "Iced: milk and ice",
+    ],
+    build: [
+      b("Coconut", "2 pumps", "3 pumps"),
+      b("White chocolate drizzle", "Yes", "Yes"),
+    ],
+    toppings: [],
+    method: [
+      "Hot: stir coconut + white chocolate drizzle into espresso, then steamed milk",
+      "Iced: mix coconut + white chocolate drizzle with milk, then ice and espresso",
+    ],
+  },
 
   // ─── Chai ─────────────────────────────────────────────────
   {
@@ -851,6 +888,44 @@ export const specialsSeed = [
       "Add ice",
       "Top with cookie butter cold foam",
       "Garnish with Biscoff cookie crumbs",
+    ],
+  },
+  {
+    name: "Gingerbread Chai",
+    category: "Chai",
+    weekOf: "2026-12-07",
+    weekLabel: "12/7",
+    sizeSmall: "12 oz",
+    sizeLarge: "16 oz",
+    base: ["Steamed oat milk"],
+    build: [
+      b("Gingerbread", "2 pumps", "3 pumps"),
+      b("Chai concentrate", "5 pumps", "7 pumps"),
+    ],
+    toppings: ["12 oz: cinnamon sugar", "16 oz: light dusting of cinnamon and nutmeg"],
+    method: [
+      "Gingerbread + chai in cup",
+      "Steamed oat milk",
+      "12 oz: garnish with cinnamon sugar",
+      "16 oz: garnish with a light dusting of cinnamon and nutmeg",
+    ],
+    notes: "Hot only.",
+  },
+  {
+    name: "Iced Gingerbread Chai",
+    category: "Chai",
+    weekOf: "2026-12-07",
+    weekLabel: "12/7",
+    base: ["Oat milk", "Ice"],
+    build: [
+      b("Gingerbread", "2 pumps", "3 pumps"),
+      b("Chai concentrate", "5 pumps", "7 pumps"),
+    ],
+    toppings: ["Light dusting of cinnamon and nutmeg"],
+    method: [
+      "Gingerbread + chai + oat milk, mix",
+      "Add ice",
+      "Garnish with a light dusting of cinnamon and nutmeg",
     ],
   },
   {
@@ -1036,6 +1111,24 @@ export const specialsSeed = [
     ],
     toppings: [],
     method: ["Syrup + oat milk, mix", "Add ice + more milk", "Top with matcha"],
+  },
+  {
+    name: "Gingerbread Matcha",
+    category: "Matcha",
+    weekOf: "2026-12-07",
+    weekLabel: "12/7",
+    base: ["Oat milk", "Ice"],
+    build: [
+      b("Gingerbread", "2 pumps", "3 pumps"),
+      b("Matcha", "1.2 oz", "1.5 oz"),
+    ],
+    toppings: ["Light dusting of cinnamon and nutmeg"],
+    method: [
+      "Gingerbread + oat milk + ice",
+      "Add matcha",
+      "Garnish with a light dusting of cinnamon and nutmeg",
+    ],
+    notes: "Iced only.",
   },
   {
     name: "Guava Matcha Cloud",
