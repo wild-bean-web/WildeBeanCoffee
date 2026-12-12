@@ -46,6 +46,10 @@ const ITEM_NAMES = [
   "Hot Chocolate Traveler (HOT)",
   "Hot Water Traveler (HOT)",
 ];
+const TRAVELER_IMAGE_NAMES = [
+  "HOT Drip Coffee Traveler (Serves 10)",
+  ...ITEM_NAMES,
+];
 
 async function upsertGroup(name) {
   const seed = modifierGroups.find((g) => g.name === name);
@@ -103,6 +107,22 @@ async function sync() {
     );
     console.log(
       `[syncCateringTraveler] Linked groups: ${modifierGroupNames.join(", ")}`,
+    );
+  }
+
+  const travelerImage = menuItemsFromCSV.find(
+    (item) => item.name === TRAVELER_IMAGE_NAMES[0],
+  )?.image;
+  if (!travelerImage) {
+    throw new Error("[syncCateringTraveler] Missing traveler image");
+  }
+  for (const itemName of TRAVELER_IMAGE_NAMES) {
+    const updated = await MenuItem.updateOne(
+      { name: itemName },
+      { $set: { image: travelerImage } },
+    );
+    console.log(
+      `[syncCateringTraveler] Set image on ${itemName} (${updated.matchedCount} matched)`,
     );
   }
 
