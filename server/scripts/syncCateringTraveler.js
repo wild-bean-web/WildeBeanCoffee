@@ -41,8 +41,11 @@ if (dbName === PROD_DATABASE_NAME && process.env.ALLOW_PROD_DB !== "true") {
   );
 }
 
-const GROUP_NAMES = ["Catering Milk", "Included Supplies"];
-const ITEM_NAME = "HOT Drip Coffee Traveler (Serves 10)";
+const GROUP_NAMES = ["Included Supplies", "Accessories (Optional)"];
+const ITEM_NAMES = [
+  "Hot Chocolate Traveler (HOT)",
+  "Hot Water Traveler (HOT)",
+];
 
 async function upsertGroup(name) {
   const seed = modifierGroups.find((g) => g.name === name);
@@ -71,35 +74,37 @@ async function sync() {
   }
   const groupIdByName = Object.fromEntries(groups.map((g) => [g.name, g._id]));
 
-  const seedItem = menuItemsFromCSV.find((i) => i.name === ITEM_NAME);
-  if (!seedItem) {
-    throw new Error(`[syncCateringTraveler] Seed missing item: ${ITEM_NAME}`);
-  }
+  for (const itemName of ITEM_NAMES) {
+    const seedItem = menuItemsFromCSV.find((i) => i.name === itemName);
+    if (!seedItem) {
+      throw new Error(`[syncCateringTraveler] Seed missing item: ${itemName}`);
+    }
 
-  const { modifierGroupNames, ...itemFields } = seedItem;
-  const modifierGroupIds = modifierGroupNames.map((n) => {
-    const id = groupIdByName[n];
-    if (!id) throw new Error(`[syncCateringTraveler] Missing group id: ${n}`);
-    return id;
-  });
+    const { modifierGroupNames, ...itemFields } = seedItem;
+    const modifierGroupIds = modifierGroupNames.map((n) => {
+      const id = groupIdByName[n];
+      if (!id) throw new Error(`[syncCateringTraveler] Missing group id: ${n}`);
+      return id;
+    });
 
-  const item = await MenuItem.findOneAndUpdate(
-    { name: ITEM_NAME },
-    {
-      $set: {
-        ...itemFields,
-        modifierGroups: modifierGroupIds,
+    const item = await MenuItem.findOneAndUpdate(
+      { name: itemName },
+      {
+        $set: {
+          ...itemFields,
+          modifierGroups: modifierGroupIds,
+        },
       },
-    },
-    { new: true, upsert: true, setDefaultsOnInsert: true },
-  );
+      { new: true, upsert: true, setDefaultsOnInsert: true },
+    );
 
-  console.log(
-    `[syncCateringTraveler] Upserted item ${item.name} @ $${item.price} section=${item.section}`,
-  );
-  console.log(
-    `[syncCateringTraveler] Linked groups: ${modifierGroupNames.join(", ")}`,
-  );
+    console.log(
+      `[syncCateringTraveler] Upserted item ${item.name} @ $${item.price} section=${item.section}`,
+    );
+    console.log(
+      `[syncCateringTraveler] Linked groups: ${modifierGroupNames.join(", ")}`,
+    );
+  }
 
   await mongoose.disconnect();
   console.log("[syncCateringTraveler] Done");

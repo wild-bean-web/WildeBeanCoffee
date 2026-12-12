@@ -937,6 +937,11 @@ function MenuPageContent() {
                   milk, syrups and extra shots.
                 </p>
               )}
+              {section === "Catering" && (
+                <p className="mb-5 text-sm leading-snug text-gray-600">
+                  Travelers for meetings and events. Each traveler serves 10.
+                </p>
+              )}
               <div
                 className={
                   section === COFFEE_ESPRESSO_SECTION

@@ -533,4 +533,19 @@ export const modifierGroups = [
       },
     ],
   },
+  {
+    name: "Accessories (Optional)",
+    description: "",
+    type: "multiple",
+    required: false,
+    minSelections: 0,
+    maxSelections: 1,
+    options: [
+      {
+        name: "Cups, Lids, Napkins & Sugar Packets",
+        price: 4,
+        available: true,
+      },
+    ],
+  },
 ];

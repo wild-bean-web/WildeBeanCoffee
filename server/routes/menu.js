@@ -117,6 +117,25 @@ router.get("/", async (req, res, next) => {
         return 0;
       });
     }
+
+    if (section === "Catering" || (!section && items.some((item) => item.section === "Catering"))) {
+      const cateringOrder = [
+        "HOT Drip Coffee Traveler (Serves 10)",
+        "Hot Chocolate Traveler (HOT)",
+        "Hot Water Traveler (HOT)",
+      ];
+      items.sort((a, b) => {
+        if (a.section === "Catering" && b.section === "Catering") {
+          const aIndex = cateringOrder.indexOf(a.name);
+          const bIndex = cateringOrder.indexOf(b.name);
+          if (aIndex !== -1 && bIndex !== -1) return aIndex - bIndex;
+          if (aIndex !== -1) return -1;
+          if (bIndex !== -1) return 1;
+          return a.name.localeCompare(b.name);
+        }
+        return 0;
+      });
+    }
     res.json({ data: items });
   } catch (err) {
     next(err);
