@@ -676,7 +676,10 @@ export default function CustomizationModal({
               defaultOption = group.options.find(
                 (opt) => opt.name === "Regular" && opt.available,
               );
-            } else if (group.name === "Included Supplies") {
+            } else if (
+              group.name === "Included Supplies" &&
+              menuItem?.name !== "Hot Chocolate Traveler (HOT)"
+            ) {
               defaultOption = group.options.find(
                 (opt) =>
                   opt.name === "Sugar, Sweeteners, Stirrers & Napkins" &&

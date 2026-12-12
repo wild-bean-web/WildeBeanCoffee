@@ -13,6 +13,17 @@ describe("menuCustomizeLabel", () => {
     expect(getAddToCartLabel(item)).toBe("Customize");
   });
 
+  it("uses Customize for the hot chocolate and hot water travelers", () => {
+    for (const name of [
+      "Hot Chocolate Traveler (HOT)",
+      "Hot Water Traveler (HOT)",
+    ]) {
+      const item = { name, modifierGroups: [{ name: "Included Supplies" }] };
+      expect(usesCustomizeLabel(item)).toBe(true);
+      expect(getAddToCartLabel(item)).toBe("Customize");
+    }
+  });
+
   it("uses Customize for the Catering traveler when it has modifiers", () => {
     const item = {
       name: "HOT Drip Coffee Traveler (Serves 10)",
