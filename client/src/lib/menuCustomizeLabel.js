@@ -1,6 +1,8 @@
 const CUSTOMIZE_LABEL_ITEM_NAMES = new Set([
   "Build Your Own Bowl",
   "HOT Drip Coffee Traveler (Serves 10)",
+  "Hot Chocolate Traveler (HOT)",
+  "Hot Water Traveler (HOT)",
 ]);
 
 export function usesCustomizeLabel(item) {

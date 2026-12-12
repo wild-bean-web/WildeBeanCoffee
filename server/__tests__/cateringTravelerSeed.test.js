@@ -82,13 +82,66 @@ describe("Catering coffee traveler seed", () => {
     ]);
   });
 
-  it("exposes exactly the sync target names for catering", () => {
-    const cateringGroups = modifierGroups.filter((g) =>
-      ["Catering Milk", "Included Supplies"].includes(g.name),
+  it("adds hot chocolate and hot water travelers without changing the coffee traveler", () => {
+    const catering = menuItemsFromCSV.filter((i) => i.section === "Catering");
+    expect(catering.map((i) => i.name)).toEqual([
+      "HOT Drip Coffee Traveler (Serves 10)",
+      "Hot Chocolate Traveler (HOT)",
+      "Hot Water Traveler (HOT)",
+    ]);
+
+    const hotChocolate = catering[1];
+    expect(hotChocolate).toMatchObject({
+      price: 29.99,
+      allergens: ["Dairy"],
+      modifierGroupNames: ["Included Supplies"],
+    });
+    expect(hotChocolate.description).toBe(
+      "96 oz hot chocolate traveler (serves 10). Includes cups with lids, napkins, and stirrers.",
     );
-    expect(cateringGroups).toHaveLength(2);
+    expect(hotChocolate.modifierGroupNames).not.toContain("Catering Milk");
+
+    const hotWater = catering[2];
+    expect(hotWater).toMatchObject({
+      price: 19.99,
+      allergens: [],
+      modifierGroupNames: ["Accessories (Optional)"],
+    });
+    expect(hotWater.description).toBe(
+      "96 oz hot water traveler (serves 10). Cups, lids, napkins, stirrers, sugar and sweetener packets available as an add-on.",
+    );
+    expect(hotWater.modifierGroupNames).not.toContain("Catering Milk");
+    expect(hotWater.modifierGroupNames).not.toContain("Included Supplies");
+  });
+
+  it("defines optional hot water accessories as one $4 checkbox", () => {
+    const accessories = modifierGroups.find(
+      (g) => g.name === "Accessories (Optional)",
+    );
+    expect(accessories).toMatchObject({
+      type: "multiple",
+      required: false,
+      minSelections: 0,
+      maxSelections: 1,
+    });
+    expect(accessories.options).toEqual([
+      {
+        name: "Cups, Lids, Napkins & Sugar Packets",
+        price: 4,
+        available: true,
+      },
+    ]);
+  });
+
+  it("exposes the catering groups used by the travelers", () => {
+    const cateringGroups = modifierGroups.filter((g) =>
+      ["Catering Milk", "Included Supplies", "Accessories (Optional)"].includes(
+        g.name,
+      ),
+    );
+    expect(cateringGroups).toHaveLength(3);
     expect(
       menuItemsFromCSV.filter((i) => i.section === "Catering"),
-    ).toHaveLength(1);
+    ).toHaveLength(3);
   });
 });

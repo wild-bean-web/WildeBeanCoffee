@@ -943,6 +943,34 @@ export const menuItemsFromCSV = [
     active: true,
     modifierGroupNames: ["Catering Milk", "Included Supplies"],
   },
+  {
+    name: "Hot Chocolate Traveler (HOT)",
+    description:
+      "96 oz hot chocolate traveler (serves 10). Includes cups with lids, napkins, and stirrers.",
+    price: 29.99,
+    currency: "USD",
+    section: "Catering",
+    tags: ["catering", "hot-chocolate", "traveler", "pickup"],
+    allergens: ["Dairy"],
+    image: "/images/menu/Coffee/Mocha.png",
+    available: true,
+    active: true,
+    modifierGroupNames: ["Included Supplies"],
+  },
+  {
+    name: "Hot Water Traveler (HOT)",
+    description:
+      "96 oz hot water traveler (serves 10). Cups, lids, napkins, stirrers, sugar and sweetener packets available as an add-on.",
+    price: 19.99,
+    currency: "USD",
+    section: "Catering",
+    tags: ["catering", "hot-water", "traveler", "pickup"],
+    allergens: [],
+    image: "/images/menu/Coffee/Americano.png",
+    available: true,
+    active: true,
+    modifierGroupNames: ["Accessories (Optional)"],
+  },
 
   // Bakery & Pastries
   {
