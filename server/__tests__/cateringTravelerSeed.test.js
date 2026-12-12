@@ -56,7 +56,7 @@ describe("Catering coffee traveler seed", () => {
       price: 29.99,
       currency: "USD",
       allergens: ["Dairy"],
-      image: "/images/menu/Coffee/RegularCoffee.png",
+      image: "/images/menu/Catering/Travelers.jpg",
       available: true,
       active: true,
       modifierGroupNames: ["Catering Milk", "Included Supplies"],
@@ -94,6 +94,7 @@ describe("Catering coffee traveler seed", () => {
     expect(hotChocolate).toMatchObject({
       price: 29.99,
       allergens: ["Dairy"],
+      image: "/images/menu/Catering/Travelers.jpg",
       modifierGroupNames: ["Included Supplies"],
     });
     expect(hotChocolate.description).toBe(
@@ -105,6 +106,7 @@ describe("Catering coffee traveler seed", () => {
     expect(hotWater).toMatchObject({
       price: 19.99,
       allergens: [],
+      image: "/images/menu/Catering/Travelers.jpg",
       modifierGroupNames: ["Accessories (Optional)"],
     });
     expect(hotWater.description).toBe(
