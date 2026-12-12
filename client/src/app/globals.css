@@ -44,7 +44,6 @@ body {
     system-ui,
     -apple-system,
     sans-serif;
-  overflow-x: hidden;
   max-width: 100vw;
 }
 
