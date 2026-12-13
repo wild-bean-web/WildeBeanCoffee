@@ -37,6 +37,10 @@ import {
 } from "@/lib/pickupCoffeeFreshnessNote";
 import PickupArrivalNotice from "@/components/PickupArrivalNotice";
 import { STORE_TIME_ZONE } from "@/lib/dateTime";
+import {
+  contactFieldErrors,
+} from "@/lib/checkoutProfile";
+import { checkoutAccountBlock } from "@/lib/profileSettings";
 
 function formatInTimeZoneParts(date, timeZone) {
   const parts = new Intl.DateTimeFormat("en-US", {
@@ -126,6 +130,7 @@ function OrderPageContent() {
     email: "",
   });
   const [validationErrors, setValidationErrors] = useState({});
+  const [checkoutBlock, setCheckoutBlock] = useState(null);
 
   // Order details
   const [pickupTime, setPickupTime] = useState("");
@@ -915,60 +920,9 @@ function OrderPageContent() {
     }).format(price);
   };
 
-  // Validation functions
-  const validatePhone = (phone) => {
-    // Remove all non-digit characters for validation
-    const digitsOnly = phone.replace(/\D/g, "");
-    // Valid if it has 10 or more digits (allows country codes)
-    return digitsOnly.length >= 10;
-  };
-
-  const validateEmail = (email) => {
-    if (!email || email.trim() === "") return true; // Email is optional
-    // Simple email validation regex
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email);
-  };
-
   const validateForm = () => {
-    const errors = {};
+    const errors = user ? {} : contactFieldErrors(customerInfo);
 
-    // Only validate customer info if user is not signed in
-    if (!user) {
-      if (!customerInfo.firstName || !customerInfo.firstName.trim()) {
-        errors.firstName = "First name is required";
-      }
-      if (
-        !customerInfo.lastName?.trim() ||
-        customerInfo.lastName.trim().length < 2
-      ) {
-        errors.lastName = "Last name is required";
-      }
-
-      if (!customerInfo.phone || !customerInfo.phone.trim()) {
-        errors.phone = "Phone number is required";
-      } else if (!validatePhone(customerInfo.phone)) {
-        errors.phone = "Please enter a valid phone number (at least 10 digits)";
-      }
-
-      // Email is required for payment processing
-      if (!customerInfo.email || !customerInfo.email.trim()) {
-        errors.email = "Email is required";
-      } else if (!validateEmail(customerInfo.email)) {
-        errors.email = "Please enter a valid email address";
-      }
-    } else {
-      // If user is signed in, ensure they have email
-      if (!user.email && !customerInfo.email) {
-        errors.email = "Email is required";
-      }
-      const signedInLastName = (user.lastName || customerInfo.lastName || "").trim();
-      if (signedInLastName.length < 2) {
-        errors.lastName = "Last name is required";
-      }
-    }
-
-    // Validate pickup date and time
     if (!selectedDate) {
       errors.pickupDate = "Please select a pickup date";
     }
@@ -986,6 +940,24 @@ function OrderPageContent() {
       }
     }
 
+    const hasPickupError = Boolean(errors.pickupDate || errors.pickupTime);
+    const hasGuestContactError = !user && Object.keys(errors).some((key) => errors[key]);
+    if (hasPickupError || hasGuestContactError) {
+      setCheckoutBlock(null);
+      setValidationErrors(errors);
+      return Object.keys(errors).length === 0;
+    }
+
+    if (user) {
+      const block = checkoutAccountBlock(user);
+      if (block) {
+        setCheckoutBlock(block);
+        setValidationErrors({});
+        return false;
+      }
+    }
+
+    setCheckoutBlock(null);
     setValidationErrors(errors);
     return Object.keys(errors).length === 0;
   };
@@ -997,6 +969,11 @@ function OrderPageContent() {
 
     // Validate form
     if (!validateForm()) {
+      window.setTimeout(() => {
+        document
+          .querySelector("[data-checkout-field]")
+          ?.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 50);
       return;
     }
 
@@ -2299,28 +2276,42 @@ function OrderPageContent() {
               <h2 className="mb-6 text-2xl font-semibold text-[var(--coffee-brown)]">
                 {user ? "Order Details" : "Customer Information"}
               </h2>
-              {user && !(user.lastName || "").trim() && (
-                <div className="mb-4">
-                  <label className="mb-2 block text-sm font-medium text-[var(--coffee-brown)]">
-                    Last Name *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={customerInfo.lastName}
-                    onChange={(e) =>
-                      setCustomerInfo({ ...customerInfo, lastName: e.target.value })
-                    }
-                    className={`w-full rounded-lg border px-4 py-2 focus:outline-none focus:ring-2 ${
-                      validationErrors.lastName
-                        ? "border-red-500 focus:ring-red-500"
-                        : "border-gray-300 focus:border-[var(--lime-green)] focus:ring-[var(--lime-green)]"
-                    }`}
-                    placeholder="Doe"
-                  />
-                  {validationErrors.lastName && (
-                    <p className="mt-1 text-sm text-red-600">{validationErrors.lastName}</p>
-                  )}
+              {checkoutBlock && (
+                <div
+                  className="fixed inset-0 z-[200] flex items-center justify-center bg-black/40 px-4"
+                  role="presentation"
+                >
+                  <div
+                    role="dialog"
+                    aria-modal="true"
+                    aria-labelledby="checkout-account-block-title"
+                    className="w-full max-w-md rounded-lg bg-white p-6 shadow-lg"
+                  >
+                    <p
+                      id="checkout-account-block-title"
+                      className="text-base text-[var(--coffee-brown)]"
+                    >
+                      {checkoutBlock.message}
+                    </p>
+                    <div className="mt-6 flex flex-col gap-3">
+                      <button
+                        type="button"
+                        onClick={() => router.push(checkoutBlock.href)}
+                        className="w-full rounded-full bg-[var(--lime-green)] px-6 py-3 font-semibold text-white hover:bg-[var(--lime-green-dark)]"
+                      >
+                        {checkoutBlock.kind === "email"
+                          ? "Register a new account"
+                          : "Update profile"}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setCheckoutBlock(null)}
+                        className="w-full rounded-full border border-gray-300 px-6 py-3 text-sm text-[var(--coffee-brown)]"
+                      >
+                        Close
+                      </button>
+                    </div>
+                  </div>
                 </div>
               )}
 
@@ -2335,7 +2326,11 @@ function OrderPageContent() {
                 {!user && (
                   <>
                     <div className="grid grid-cols-2 gap-4">
-                      <div>
+                      <div
+                        {...(validationErrors.firstName
+                          ? { "data-checkout-field": "firstName" }
+                          : {})}
+                      >
                         <label className="mb-2 block text-sm font-medium text-[var(--coffee-brown)]">
                           First Name *
                         </label>
@@ -2369,7 +2364,11 @@ function OrderPageContent() {
                         )}
                       </div>
 
-                      <div>
+                      <div
+                        {...(validationErrors.lastName
+                          ? { "data-checkout-field": "lastName" }
+                          : {})}
+                      >
                         <label className="mb-2 block text-sm font-medium text-[var(--coffee-brown)]">
                           Last Name *
                         </label>
@@ -2403,7 +2402,11 @@ function OrderPageContent() {
                       </div>
                     </div>
 
-                    <div>
+                    <div
+                      {...(validationErrors.phone
+                        ? { "data-checkout-field": "phone" }
+                        : {})}
+                    >
                       <label className="mb-2 block text-sm font-medium text-[var(--coffee-brown)]">
                         Phone *
                       </label>
@@ -2437,7 +2440,11 @@ function OrderPageContent() {
                       )}
                     </div>
 
-                    <div>
+                    <div
+                      {...(validationErrors.email
+                        ? { "data-checkout-field": "email" }
+                        : {})}
+                    >
                       <label className="mb-2 block text-sm font-medium text-[var(--coffee-brown)]">
                         Email *
                       </label>
@@ -2484,7 +2491,13 @@ function OrderPageContent() {
                   )}
 
                   {/* Date Picker */}
-                  <div className="mb-3 relative" data-date-picker>
+                  <div
+                    className="mb-3 relative"
+                    data-date-picker
+                    {...(validationErrors.pickupDate
+                      ? { "data-checkout-field": "pickupDate" }
+                      : {})}
+                  >
                     <button
                       type="button"
                       onClick={() => {
@@ -2561,7 +2574,13 @@ function OrderPageContent() {
 
                   {/* Time Picker */}
                   {selectedDate && (
-                    <div className="relative" data-time-picker>
+                    <div
+                      className="relative"
+                      data-time-picker
+                      {...(validationErrors.pickupTime
+                        ? { "data-checkout-field": "pickupTime" }
+                        : {})}
+                    >
                       <button
                         type="button"
                         onClick={() => {
@@ -2691,6 +2710,23 @@ function OrderPageContent() {
 
                 {!showPayment ? (
                   <>
+                    {Object.values(validationErrors).some(Boolean) && (
+                      <div
+                        role="alert"
+                        className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
+                      >
+                        <p className="font-medium">
+                          We still need a few details before payment.
+                        </p>
+                        <ul className="mt-1 list-disc pl-5">
+                          {Object.values(validationErrors)
+                            .filter(Boolean)
+                            .map((message) => (
+                              <li key={message}>{message}</li>
+                            ))}
+                        </ul>
+                      </div>
+                    )}
                     <button
                       type="submit"
                       disabled={loading || !selectedDate || !selectedTime}

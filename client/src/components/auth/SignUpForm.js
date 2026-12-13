@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Lottie from "lottie-react";
+import { signupFieldErrors } from "@/lib/signupAccount";
 
 export default function SignUpForm({ onSuccess, onError, switchToSignIn }) {
   // Step management: 'email' -> 'code' -> 'signup'
@@ -183,12 +184,7 @@ export default function SignUpForm({ onSuccess, onError, switchToSignIn }) {
   const validateForm = () => {
     const newErrors = {};
 
-    if (!formData.firstName.trim()) {
-      newErrors.firstName = "First name is required";
-    }
-    if (!formData.lastName.trim()) {
-      newErrors.lastName = "Last name is required";
-    }
+    Object.assign(newErrors, signupFieldErrors(formData));
     if (!formData.password) {
       newErrors.password = "Password is required";
     } else {
@@ -202,10 +198,6 @@ export default function SignUpForm({ onSuccess, onError, switchToSignIn }) {
     } else if (formData.password !== formData.confirmPassword) {
       newErrors.confirmPassword = "Passwords do not match";
     }
-    if (!formData.phone.trim()) {
-      newErrors.phone = "Phone number is required";
-    }
-
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -508,7 +500,11 @@ export default function SignUpForm({ onSuccess, onError, switchToSignIn }) {
                 }`}
                 required
               />
-              {errors.lastName && <p className="mt-1 text-sm text-red-500">{errors.lastName}</p>}
+              {errors.lastName ? (
+                <p className="mt-1 text-sm text-red-500">{errors.lastName}</p>
+              ) : (
+                <p className="mt-1 text-xs text-gray-500">At least 2 letters.</p>
+              )}
             </div>
 
             {/* Password */}
@@ -653,7 +649,11 @@ export default function SignUpForm({ onSuccess, onError, switchToSignIn }) {
                 }`}
                 required
               />
-              {errors.phone && <p className="mt-1 text-sm text-red-500">{errors.phone}</p>}
+              {errors.phone ? (
+                <p className="mt-1 text-sm text-red-500">{errors.phone}</p>
+              ) : (
+                <p className="mt-1 text-xs text-gray-500">10 digits. Parentheses and dashes are fine.</p>
+              )}
             </div>
 
             {/* Submit Button */}

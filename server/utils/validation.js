@@ -31,6 +31,56 @@ export function isValidEmail(email) {
 }
 
 /**
+ * Phone digits payment will accept: exactly 10, after a leading 1 is removed.
+ */
+export function paymentPhoneDigits(phone) {
+  const digits = String(phone || "").replace(/\D/g, "");
+  return digits.length === 11 && digits.startsWith("1") ? digits.slice(1) : digits;
+}
+
+/**
+ * Problems that would make a new account fail payment later.
+ * Last name and phone match the Clover checkout checks.
+ */
+export function signupAccountProblems({ firstName, lastName, email, phone } = {}) {
+  const problems = [];
+  if (!String(firstName || "").trim()) {
+    problems.push("First name is required");
+  }
+  const last = String(lastName || "").trim();
+  if (last.length < 2 || last === "." || !/[A-Za-z]/.test(last)) {
+    problems.push("Last name must be at least 2 letters");
+  }
+  if (!String(email || "").trim()) {
+    problems.push("Email is required");
+  } else if (!isValidEmail(email)) {
+    problems.push("Invalid email format");
+  }
+  if (paymentPhoneDigits(phone).length !== 10) {
+    problems.push("A 10-digit phone number is required");
+  }
+  return problems;
+}
+
+/**
+ * Profile edits for first name, last name, and phone. Email is not accepted here.
+ */
+export function profileUpdateProblems({ firstName, lastName, phone } = {}) {
+  const problems = [];
+  if (!String(firstName || "").trim()) {
+    problems.push("First name is required");
+  }
+  const last = String(lastName || "").trim();
+  if (last.length < 2 || last === "." || !/[A-Za-z]/.test(last)) {
+    problems.push("Last name must be at least 2 letters");
+  }
+  if (paymentPhoneDigits(phone).length !== 10) {
+    problems.push("A 10-digit phone number is required");
+  }
+  return problems;
+}
+
+/**
  * Trim, lowercase, and fix common typos (e.g. consecutive dots in the local part)
  * so third-party payment APIs that validate strictly are less likely to reject checkout.
  * @param {string} email
