@@ -31,4 +31,5 @@ Thumbs.db
 .superpowers/
 .vercel/
 .cache/
+jest-results.json
 
