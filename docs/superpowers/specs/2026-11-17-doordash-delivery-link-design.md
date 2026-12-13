@@ -23,7 +23,7 @@ Offer delivery by sending the customer to the existing DoorDash store. Drinks on
 ## Appearance
 
 - Order Online stays the filled green pill.
-- DoorDash Delivery is an outline pill in DoorDash red, #ff3008. Hover fills the pill with that red and turns the label white.
+- DoorDash Delivery is an outline pill in the same coffee brown as Sign In, #3d2817. Hover fills the pill with that brown and turns the label white.
 
 ## What stays the same
 
