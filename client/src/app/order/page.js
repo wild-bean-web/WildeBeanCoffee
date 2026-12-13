@@ -38,10 +38,9 @@ import {
 import PickupArrivalNotice from "@/components/PickupArrivalNotice";
 import { STORE_TIME_ZONE } from "@/lib/dateTime";
 import {
-  accountFieldsToCollect,
   contactFieldErrors,
-  signedInContactErrors,
 } from "@/lib/checkoutProfile";
+import { checkoutAccountBlock } from "@/lib/profileSettings";
 
 function formatInTimeZoneParts(date, timeZone) {
   const parts = new Intl.DateTimeFormat("en-US", {
@@ -131,6 +130,7 @@ function OrderPageContent() {
     email: "",
   });
   const [validationErrors, setValidationErrors] = useState({});
+  const [checkoutBlock, setCheckoutBlock] = useState(null);
 
   // Order details
   const [pickupTime, setPickupTime] = useState("");
@@ -921,9 +921,7 @@ function OrderPageContent() {
   };
 
   const validateForm = () => {
-    const errors = user
-      ? signedInContactErrors(user, customerInfo, accountFieldsToCollect(user))
-      : contactFieldErrors(customerInfo);
+    const errors = user ? {} : contactFieldErrors(customerInfo);
 
     if (!selectedDate) {
       errors.pickupDate = "Please select a pickup date";
@@ -942,6 +940,24 @@ function OrderPageContent() {
       }
     }
 
+    const hasPickupError = Boolean(errors.pickupDate || errors.pickupTime);
+    const hasGuestContactError = !user && Object.keys(errors).some((key) => errors[key]);
+    if (hasPickupError || hasGuestContactError) {
+      setCheckoutBlock(null);
+      setValidationErrors(errors);
+      return Object.keys(errors).length === 0;
+    }
+
+    if (user) {
+      const block = checkoutAccountBlock(user);
+      if (block) {
+        setCheckoutBlock(block);
+        setValidationErrors({});
+        return false;
+      }
+    }
+
+    setCheckoutBlock(null);
     setValidationErrors(errors);
     return Object.keys(errors).length === 0;
   };
@@ -2260,64 +2276,44 @@ function OrderPageContent() {
               <h2 className="mb-6 text-2xl font-semibold text-[var(--coffee-brown)]">
                 {user ? "Order Details" : "Customer Information"}
               </h2>
-              {user &&
-                (() => {
-                  const missing = accountFieldsToCollect(user);
-                  const inputClass = (field) =>
-                    `w-full rounded-lg border px-4 py-2 focus:outline-none focus:ring-2 ${
-                      validationErrors[field]
-                        ? "border-red-500 focus:border-red-500 focus:ring-red-500"
-                        : "border-gray-300 focus:border-[var(--lime-green)] focus:ring-[var(--lime-green)]"
-                    }`;
-                  const clearField = (field) => (event) => {
-                    setCustomerInfo({
-                      ...customerInfo,
-                      [field]: event.target.value,
-                    });
-                    if (validationErrors[field]) {
-                      setValidationErrors({ ...validationErrors, [field]: "" });
-                    }
-                  };
-                  const fields = [
-                    missing.firstName && ["firstName", "First Name *", "text", "Ada"],
-                    missing.lastName && ["lastName", "Last Name *", "text", "Lovelace"],
-                    missing.phone && ["phone", "Phone *", "tel", "(555) 123-4567"],
-                    missing.email && ["email", "Email *", "email", "ada@example.com"],
-                  ].filter(Boolean);
-                  if (fields.length === 0) return null;
-                  return (
-                    <div className="mb-4 space-y-4">
-                      <p className="text-sm text-gray-600">
-                        We need these details from your account before payment.
-                      </p>
-                      {fields.map(([field, label, type, placeholder]) => (
-                        <div
-                          key={field}
-                          {...(validationErrors[field]
-                            ? { "data-checkout-field": field }
-                            : {})}
-                        >
-                          <label className="mb-2 block text-sm font-medium text-[var(--coffee-brown)]">
-                            {label}
-                          </label>
-                          <input
-                            type={type}
-                            required
-                            value={customerInfo[field]}
-                            onChange={clearField(field)}
-                            className={inputClass(field)}
-                            placeholder={placeholder}
-                          />
-                          {validationErrors[field] && (
-                            <p className="mt-1 text-sm text-red-600">
-                              {validationErrors[field]}
-                            </p>
-                          )}
-                        </div>
-                      ))}
+              {checkoutBlock && (
+                <div
+                  className="fixed inset-0 z-[200] flex items-center justify-center bg-black/40 px-4"
+                  role="presentation"
+                >
+                  <div
+                    role="dialog"
+                    aria-modal="true"
+                    aria-labelledby="checkout-account-block-title"
+                    className="w-full max-w-md rounded-lg bg-white p-6 shadow-lg"
+                  >
+                    <p
+                      id="checkout-account-block-title"
+                      className="text-base text-[var(--coffee-brown)]"
+                    >
+                      {checkoutBlock.message}
+                    </p>
+                    <div className="mt-6 flex flex-col gap-3">
+                      <button
+                        type="button"
+                        onClick={() => router.push(checkoutBlock.href)}
+                        className="w-full rounded-full bg-[var(--lime-green)] px-6 py-3 font-semibold text-white hover:bg-[var(--lime-green-dark)]"
+                      >
+                        {checkoutBlock.kind === "email"
+                          ? "Register a new account"
+                          : "Update profile"}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setCheckoutBlock(null)}
+                        className="w-full rounded-full border border-gray-300 px-6 py-3 text-sm text-[var(--coffee-brown)]"
+                      >
+                        Close
+                      </button>
                     </div>
-                  );
-                })()}
+                  </div>
+                </div>
+              )}
 
               {error && (
                 <div className="mb-4 rounded-lg bg-red-50 border border-red-200 p-3 text-sm text-red-700">
