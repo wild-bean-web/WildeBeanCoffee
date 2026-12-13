@@ -12,6 +12,7 @@ import CustomizationModal from "@/components/CustomizationModal";
 import BeanStampsPromo from "@/components/BeanStampsPromo";
 import { GRAND_OPENING_DATE, PASTRIES_ORDERING_ENABLED, PASTRIES_SECTION_NAME } from "@/lib/constants";
 import { getAddToCartLabel } from "@/lib/menuCustomizeLabel";
+import { filterMenuItemsByName } from "@/lib/menuSearch";
 
 const COFFEE_ESPRESSO_SECTION = "Coffee & Espresso";
 
@@ -537,6 +538,7 @@ function MenuItemCard({
 function MenuPageContent() {
   const searchParams = useSearchParams();
   const [selectedSection, setSelectedSection] = useState("");
+  const [menuQuery, setMenuQuery] = useState("");
   const [cart, setCart] = useState([]);
   const [selectedMenuItem, setSelectedMenuItem] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -591,14 +593,20 @@ function MenuPageContent() {
     return sectionDisplayNames[section] || section;
   };
 
-  // Filter menu items by section
-  const filteredItems = useMemo(
-    () =>
-      selectedSection
-        ? visibleMenuItems.filter((item) => item.section === selectedSection)
-        : visibleMenuItems,
-    [visibleMenuItems, selectedSection]
-  );
+  const menuQueryActive = menuQuery.trim().length > 0;
+
+  // A search looks across the whole menu. An empty search uses the section buttons.
+  const filteredItems = useMemo(() => {
+    if (menuQueryActive) return filterMenuItemsByName(visibleMenuItems, menuQuery);
+    return selectedSection
+      ? visibleMenuItems.filter((item) => item.section === selectedSection)
+      : visibleMenuItems;
+  }, [visibleMenuItems, selectedSection, menuQuery, menuQueryActive]);
+
+  const chooseSection = (section) => {
+    setSelectedSection(section);
+    setMenuQuery("");
+  };
 
   // Group items by section
   const groupedItems = useMemo(
@@ -833,14 +841,55 @@ function MenuPageContent() {
             </div>
           </div>
 
+          <div className="mx-auto mt-6 max-w-xl px-1">
+            <label htmlFor="menu-search" className="sr-only">
+              Search the menu
+            </label>
+            <div className="relative">
+              <svg
+                className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[var(--coffee-brown)]"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14z"
+                />
+              </svg>
+              <input
+                id="menu-search"
+                type="search"
+                value={menuQuery}
+                onChange={(event) => setMenuQuery(event.target.value)}
+                placeholder="Search the menu"
+                autoComplete="off"
+                className="w-full rounded-full border border-[var(--coffee-brown-light)] bg-white py-3 pl-11 pr-12 text-[var(--coffee-brown)] placeholder:text-gray-400 focus:border-[var(--lime-green)] focus:outline-none focus:ring-2 focus:ring-[var(--lime-green)]"
+              />
+              {menuQueryActive && (
+                <button
+                  type="button"
+                  onClick={() => setMenuQuery("")}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full px-2 py-1 text-sm text-[var(--coffee-brown)] hover:bg-gray-100"
+                  aria-label="Clear search"
+                >
+                  Clear
+                </button>
+              )}
+            </div>
+          </div>
+
           {/* Section Filter */}
           {sections.length > 0 && (
             <div className="mx-auto mt-6 flex max-w-4xl flex-wrap justify-center gap-x-2.5 gap-y-3 px-1 sm:mt-7 sm:gap-x-3 sm:gap-y-3 sm:px-0">
               <button
-                onClick={() => setSelectedSection("")}
+                onClick={() => chooseSection("")}
                 type="button"
                 className={`min-h-[2.75rem] rounded-full px-4 py-2 text-sm font-medium transition-colors sm:min-h-0 sm:px-5 sm:py-2.5 ${
-                  selectedSection === ""
+                  !menuQueryActive && selectedSection === ""
                     ? "bg-[var(--lime-green)] text-white"
                     : "bg-white text-[var(--coffee-brown)] hover:bg-gray-100"
                 }`}
@@ -851,9 +900,9 @@ function MenuPageContent() {
                 <button
                   key={section}
                   type="button"
-                  onClick={() => setSelectedSection(section)}
+                  onClick={() => chooseSection(section)}
                   className={`min-h-[2.75rem] rounded-full px-4 py-2 text-sm font-medium transition-colors sm:min-h-0 sm:px-5 sm:py-2.5 ${
-                    selectedSection === section
+                    !menuQueryActive && selectedSection === section
                       ? "bg-[var(--lime-green)] text-white"
                       : "bg-white text-[var(--coffee-brown)] hover:bg-gray-100"
                   }`}
@@ -982,9 +1031,15 @@ function MenuPageContent() {
         {/* Empty State */}
         {filteredItems.length === 0 && (
           <div className="rounded-lg bg-white p-12 text-center shadow-md">
-            <p className="text-lg text-gray-600">No menu items found.</p>
+            <p className="text-lg text-gray-600">
+              {menuQueryActive
+                ? `No menu items match “${menuQuery.trim()}”.`
+                : "No menu items found."}
+            </p>
             <p className="mt-2 text-sm text-gray-500">
-              Try selecting a different section.
+              {menuQueryActive
+                ? "Try a drink name, or clear the search to browse by section."
+                : "Try selecting a different section."}
             </p>
           </div>
         )}
