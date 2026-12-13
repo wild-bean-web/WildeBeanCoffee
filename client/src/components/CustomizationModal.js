@@ -682,7 +682,7 @@ export default function CustomizationModal({
             ) {
               defaultOption = group.options.find(
                 (opt) =>
-                  opt.name === "Sugar, Sweeteners, Stirrers & Napkins" &&
+                  opt.name === "Sugar, Sweeteners, Stirrers, Napkins & Cups w/lids" &&
                   opt.available,
               );
             }

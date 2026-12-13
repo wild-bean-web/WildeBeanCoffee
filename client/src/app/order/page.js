@@ -20,11 +20,16 @@ import { useAuth } from "@/hooks/useAuth";
 import Lottie from "lottie-react";
 import CustomizationModal from "@/components/CustomizationModal";
 import BeanStampsPromo from "@/components/BeanStampsPromo";
-import { ADMIN_ORDER_COMP_ENABLED, GRAND_OPENING_DATE } from "@/lib/constants";
+import { ADMIN_ORDER_COMP_ENABLED, GRAND_OPENING_DATE, PICKUP_MIN_LEAD_MINUTES } from "@/lib/constants";
 import {
   getPickupLeadTimeError,
   getPickupLeadTimeErrorFromIso,
 } from "@/lib/pickupValidation";
+import {
+  CATERING_PICKUP_LEAD_MINUTES,
+  cartHasCatering,
+  firstSlotAtLeastLeadFromNow,
+} from "@/lib/pickupSlots";
 import { clearPostCheckoutClientState } from "@/lib/checkoutClientState";
 import {
   PICKUP_COFFEE_FRESHNESS_NOTE,
@@ -359,9 +364,22 @@ function OrderPageContent() {
     }
   }, [cart, beanStampsRedeemCartKey, adminCompActive, taxRate, tipChip, user]);
 
+  const pickupLeadMinutes = cartHasCatering(cart)
+    ? CATERING_PICKUP_LEAD_MINUTES
+    : PICKUP_MIN_LEAD_MINUTES;
+
   // Calculate the first available time slot for today (next 10-min increment from now, but not before store open)
   const getFirstAvailableTime = () => {
     const now = new Date();
+    if (cartHasCatering(cart)) {
+      return firstSlotAtLeastLeadFromNow(now, {
+        leadMinutes: CATERING_PICKUP_LEAD_MINUTES,
+        openHour: storeHours.open,
+        openMinute: 0,
+        closeHour: storeHours.close,
+        closeMinute: storeHours.closeMinute ?? 0,
+      });
+    }
     const currentHour = now.getHours();
     const currentMinute = now.getMinutes();
 
@@ -599,7 +617,11 @@ function OrderPageContent() {
 
     const revalidateStalePickup = () => {
       if (!selectedDate || !selectedTime) return;
-      const msg = getPickupLeadTimeError(selectedDate, selectedTime);
+      const msg = getPickupLeadTimeError(
+        selectedDate,
+        selectedTime,
+        pickupLeadMinutes,
+      );
       if (!msg) return;
       setSelectedTime("");
       setPickupTime("");
@@ -620,7 +642,42 @@ function OrderPageContent() {
       window.removeEventListener("focus", onWinFocus);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [selectedDate, selectedTime]);
+  }, [selectedDate, selectedTime, pickupLeadMinutes]);
+
+  // A regular pickup time is too soon once a catering item is in the cart.
+  useEffect(() => {
+    if (!cartHasCatering(cart) || !selectedDate) return;
+    const slots = getTimeSlotsForDate(selectedDate);
+    const cateringMessage =
+      "Catering needs 5 hours to prepare. Choose a pickup time at least 5 hours from now.";
+    if (slots.length === 0) {
+      const next = getAvailableDates().find(
+        (date) => getTimeSlotsForDate(date.value).length > 0,
+      );
+      if (selectedTime) {
+        setSelectedTime("");
+        setPickupTime("");
+      }
+      if (next?.value && next.value !== selectedDate) {
+        setSelectedDate(next.value);
+      }
+      setValidationErrors((prev) =>
+        prev.pickupTime === cateringMessage
+          ? prev
+          : { ...prev, pickupTime: cateringMessage },
+      );
+      return;
+    }
+    if (selectedTime && !slots.some((slot) => slot.value === selectedTime)) {
+      setSelectedTime("");
+      setPickupTime("");
+      setValidationErrors((prev) =>
+        prev.pickupTime === cateringMessage
+          ? prev
+          : { ...prev, pickupTime: cateringMessage },
+      );
+    }
+  }, [cart, selectedDate, selectedTime, storeHours, locationHours]);
 
   // Close dropdowns when clicking outside
   useEffect(() => {
@@ -919,7 +976,11 @@ function OrderPageContent() {
     if (!selectedTime) {
       errors.pickupTime = "Please select a pickup time";
     } else if (selectedDate) {
-      const leadErr = getPickupLeadTimeError(selectedDate, selectedTime);
+      const leadErr = getPickupLeadTimeError(
+        selectedDate,
+        selectedTime,
+        pickupLeadMinutes,
+      );
       if (leadErr) {
         errors.pickupTime = leadErr;
       }
@@ -1227,7 +1288,10 @@ function OrderPageContent() {
     setPaymentProcessing(true);
     setError(null);
 
-    const isoLeadErr = getPickupLeadTimeErrorFromIso(pickupTime);
+    const isoLeadErr = getPickupLeadTimeErrorFromIso(
+      pickupTime,
+      pickupLeadMinutes,
+    );
     if (isoLeadErr) {
       setValidationErrors((prev) => ({ ...prev, pickupTime: isoLeadErr }));
       setPaymentProcessing(false);
@@ -2413,6 +2477,11 @@ function OrderPageContent() {
                   <label className="mb-2 block text-sm font-medium text-[var(--coffee-brown)]">
                     Preferred Pickup Time *
                   </label>
+                  {cartHasCatering(cart) && (
+                    <p className="mb-2 text-sm text-gray-600">
+                      Catering needs 5 hours to prepare. Choose a pickup time at least 5 hours from now.
+                    </p>
+                  )}
 
                   {/* Date Picker */}
                   <div className="mb-3 relative" data-date-picker>
@@ -2501,6 +2570,7 @@ function OrderPageContent() {
                             const msg = getPickupLeadTimeError(
                               selectedDate,
                               selectedTime,
+                              pickupLeadMinutes,
                             );
                             if (msg) {
                               setSelectedTime("");
