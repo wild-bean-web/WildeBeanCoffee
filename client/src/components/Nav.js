@@ -19,7 +19,7 @@ function DoorDashDeliveryLink({ className = "", onClick }) {
     <a
       href={DOORDASH_STORE_URL}
       onClick={onClick}
-      className={`inline-flex items-center justify-center gap-1.5 rounded-full border-2 border-[#ff3008] px-4 py-1.5 text-center font-semibold text-[#ff3008] transition-colors hover:bg-[#ff3008] hover:text-white ${className}`}
+      className={`inline-flex items-center justify-center gap-1.5 rounded-full border-2 border-[var(--coffee-brown)] px-4 py-1.5 text-center font-semibold text-[var(--coffee-brown)] transition-colors hover:bg-[var(--coffee-brown)] hover:text-white ${className}`}
     >
       DoorDash Delivery
       <svg
