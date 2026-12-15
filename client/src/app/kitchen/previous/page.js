@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ordersApi } from "@/lib/api";
+import ErrorDisplay from "@/components/ErrorDisplay";
 import {
   toLocalDateString,
   parseLocalDate,
@@ -19,6 +20,7 @@ export default function PreviousKitchenOrders() {
   const todayStr = toLocalDateString(new Date());
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [showAll, setShowAll] = useState(false);
   const [filterPreset, setFilterPreset] = useState("today");
   const [startDate, setStartDate] = useState(todayStr);
@@ -31,6 +33,7 @@ export default function PreviousKitchenOrders() {
 
   const loadOrders = async () => {
     setLoading(true);
+    setError(null);
     try {
       const data = await ordersApi.getPreviousKitchenOrders(
         showAll ? null : startDate,
@@ -38,8 +41,10 @@ export default function PreviousKitchenOrders() {
         showAll
       );
       setOrders(data);
-    } catch (error) {
-      console.error("Failed to load previous orders:", error);
+    } catch (loadError) {
+      console.error("Failed to load previous orders:", loadError);
+      setOrders([]);
+      setError(loadError.message || "Failed to load previous orders.");
     } finally {
       setLoading(false);
     }
@@ -268,6 +273,8 @@ export default function PreviousKitchenOrders() {
             <div className="rounded-lg bg-white p-12 text-center shadow-md">
               <p className="text-lg text-gray-500">Loading orders...</p>
             </div>
+          ) : error ? (
+            <ErrorDisplay message={error} />
           ) : orders.length === 0 ? (
             <div className="rounded-lg bg-white p-12 text-center shadow-md">
               <p className="text-lg text-gray-500">No orders found for the selected date range</p>
