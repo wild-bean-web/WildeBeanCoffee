@@ -116,8 +116,7 @@ describe("Shop page", () => {
     expect(window.localStorage.getItem("cart")).toBeNull();
   });
 
-  it("adds an in-stock bag and leaves coming-soon and in-store bags unchanged", async () => {
-    const user = userEvent.setup();
+  it("does not sell an in-stock bag from the grid", async () => {
     useProducts.mockReturnValue({
       products: [
         YIRGACHEFFE,
@@ -147,21 +146,12 @@ describe("Shop page", () => {
 
     expect(await screen.findByRole("heading", { name: "Ethiopian Yirgacheffe" })).toBeInTheDocument();
     expect(screen.getAllByRole("heading", { name: "Ethiopian Yirgacheffe" })).toHaveLength(1);
+    expect(await screen.findByRole("link", { name: /get it shipped/i })).toHaveAttribute("href", "/shop/ship");
     expect(screen.getByRole("heading", { name: "Sidama" })).toBeInTheDocument();
     expect(screen.getAllByText("Coming Soon").length).toBeGreaterThan(0);
+    expect(screen.queryByRole("heading", { name: "Guji" })).not.toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Kochere" })).not.toBeInTheDocument();
-
-    await user.click(screen.getByRole("button", { name: "Add to Cart" }));
-
-    const cart = JSON.parse(window.localStorage.getItem("cart"));
-    expect(cart).toEqual([
-      expect.objectContaining({
-        _id: "guji-1",
-        name: "Guji",
-        price: 18,
-        quantity: 1,
-        itemType: "product",
-      }),
-    ]);
+    expect(screen.queryByRole("button", { name: "Add to Cart" })).not.toBeInTheDocument();
+    expect(window.localStorage.getItem("cart")).toBeNull();
   });
 });
