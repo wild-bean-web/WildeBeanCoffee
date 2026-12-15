@@ -59,9 +59,12 @@ export default function ShopPage() {
   );
 
   // Apply filters and sorting (client-side for complex search)
-  // Featured retail beans (e.g. Yirgacheffe) stay in the top showcase only.
+  // Featured retail beans (e.g. Yirgacheffe) stay in the top showcase.
+  // The grid lists bags a customer can buy, and beans that are not for sale yet.
   const filteredProducts = useMemo(() => {
-    let filtered = products.filter((p) => p.comingSoon);
+    let filtered = products.filter(
+      (p) => p.comingSoon || (p.inStock && !p.inStoreOnly),
+    );
 
     // Search filter
     if (searchQuery) {
@@ -339,14 +342,15 @@ export default function ShopPage() {
           </>
         )}
 
-        {/* Unavailable / coming-soon beans only — featured retail is above */}
         {filteredProducts.length > 0 && (
           <div className="mb-6">
             <h2 className="text-xl font-bold text-[var(--coffee-brown)] sm:text-2xl">
               More beans
             </h2>
             <p className="mt-1 text-sm text-gray-600">
-              Additional single-origin options — not yet available for bag sale
+              {filteredProducts.some((p) => p.inStock && !p.comingSoon && !p.inStoreOnly)
+                ? "Add an in-stock bag to your cart. Beans marked coming soon are not for sale yet."
+                : "Additional single-origin options — not yet available for bag sale"}
             </p>
           </div>
         )}
