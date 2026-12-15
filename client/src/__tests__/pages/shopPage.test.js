@@ -115,4 +115,53 @@ describe("Shop page", () => {
     expect(screen.queryByRole("button", { name: "Add to Cart" })).not.toBeInTheDocument();
     expect(window.localStorage.getItem("cart")).toBeNull();
   });
+
+  it("adds an in-stock bag and leaves coming-soon and in-store bags unchanged", async () => {
+    const user = userEvent.setup();
+    useProducts.mockReturnValue({
+      products: [
+        YIRGACHEFFE,
+        SIDAMA,
+        {
+          _id: "guji-1",
+          name: "Guji",
+          price: 18,
+          comingSoon: false,
+          inStock: true,
+          inStoreOnly: false,
+        },
+        {
+          _id: "kochere-1",
+          name: "Kochere",
+          price: 19,
+          comingSoon: false,
+          inStock: true,
+          inStoreOnly: true,
+        },
+      ],
+      loading: false,
+      error: null,
+      refetch: jest.fn(),
+    });
+    render(<ShopPage />);
+
+    expect(await screen.findByRole("heading", { name: "Ethiopian Yirgacheffe" })).toBeInTheDocument();
+    expect(screen.getAllByRole("heading", { name: "Ethiopian Yirgacheffe" })).toHaveLength(1);
+    expect(screen.getByRole("heading", { name: "Sidama" })).toBeInTheDocument();
+    expect(screen.getAllByText("Coming Soon").length).toBeGreaterThan(0);
+    expect(screen.queryByRole("heading", { name: "Kochere" })).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Add to Cart" }));
+
+    const cart = JSON.parse(window.localStorage.getItem("cart"));
+    expect(cart).toEqual([
+      expect.objectContaining({
+        _id: "guji-1",
+        name: "Guji",
+        price: 18,
+        quantity: 1,
+        itemType: "product",
+      }),
+    ]);
+  });
 });
