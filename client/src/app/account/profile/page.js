@@ -150,6 +150,10 @@ function ProfileSettingsContent() {
           </p>
         )}
 
+        <p className="mb-3 text-sm text-gray-600">
+          Saving updates the name and phone we use for your orders. We do not
+          use this form for marketing.
+        </p>
         <button
           type="submit"
           disabled={!canSave || saving}

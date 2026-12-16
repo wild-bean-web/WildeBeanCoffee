@@ -656,7 +656,11 @@ export default function SignUpForm({ onSuccess, onError, switchToSignIn }) {
               )}
             </div>
 
-            {/* Submit Button */}
+            <p className="mb-3 text-sm text-gray-600">
+              Creating an account saves your name, email, phone, and password so
+              you can sign in and place orders. We do not use this form for
+              marketing.
+            </p>
             <button
               type="submit"
               disabled={loading}

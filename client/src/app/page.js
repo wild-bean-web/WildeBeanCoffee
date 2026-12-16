@@ -99,9 +99,9 @@ export default function Home() {
     {
       id: 1,
       title: "Wild Bean Coffee",
-      subtitle: "Premium Coffee & Handcrafted Beverages",
+      subtitle: "Coffee and handcrafted drinks",
       description:
-        "Experience the perfect blend of quality beans and artisanal craftsmanship.",
+        "Coffee, drinks, and food from our Rockville cafe.",
       cta: "View Menu",
       ctaLink: "/menu",
       cta2: "Order Online",
@@ -110,8 +110,8 @@ export default function Home() {
     },
     {
       id: 2,
-      title: "Premium Coffee Beans",
-      subtitle: "Ethiopian Yirgacheffe · Fresh Roasted Whole Beans",
+      title: "Coffee Beans",
+      subtitle: "Ethiopian Yirgacheffe · Whole Beans",
       description:
         "Take home our single-origin Arabica as whole beans — 12 oz bags in store for $17.53.",
       cta: "Browse Shop",
@@ -137,7 +137,7 @@ export default function Home() {
       title: "Visit Our Cafe",
       subtitle: "Experience the Atmosphere",
       description:
-        "Come visit us at 1532 Rockville Pike for an unforgettable coffee experience.",
+        "Come visit us at 1532 Rockville Pike.",
       cta: "Get Directions",
       ctaLink: "/location",
       cta2: "Order Online",
@@ -511,9 +511,9 @@ export default function Home() {
               <h3 className="text-xl font-bold text-[var(--lime-green)] sm:text-2xl">
                 Yirgacheffe
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-white/90 sm:text-base">
-                Specialty Arabica from high-altitude farms (1,700–2,200+ m) in southern Ethiopia — bright, fragrant, and light-bodied. Look for floral jasmine, citrus and bergamot acidity, and fruit notes like blueberry and peach. We use it as our house coffee for every drink at the cafe — and 12 oz bags of freshly roasted whole beans are available in store for $17.53.
-              </p>
+            <p className="mt-2 text-sm leading-relaxed text-white/90 sm:text-base">
+              Ethiopian Yirgacheffe. Bright and light-bodied, with floral, citrus, and fruit notes. We use it as our house coffee, and 12 oz bags are $17.53 in the store.
+            </p>
             </motion.div>
             <motion.div
               initial={{ opacity: 0, y: 16 }}
@@ -526,7 +526,7 @@ export default function Home() {
                 Vegan Bowl &amp; Signature Bowl
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-white/90 sm:text-base">
-                Our Vegan Bowl is packed with fruit-forward ingredients, healthy fats, and fiber-rich toppings for clean energy and a satisfying finish. Our Signature Bowl adds a balanced mix of fruit, granola, and nutrient-dense add-ons for a wholesome, feel-good meal any time of day.
+                Our Vegan Bowl is a fruit bowl with toppings. Our Signature Bowl adds fruit and granola.
               </p>
             </motion.div>
             <motion.div
@@ -540,7 +540,7 @@ export default function Home() {
                 Villa Dolce Gelato
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-white/90 sm:text-base">
-                We now serve premium Villa Dolce gelato in customer favorites like Tiramisu, Madagascar Vanilla Bean, and Dark Chocolate. Try our Tiramisu Affogato: creamy tiramisu gelato served with a double shot of espresso for the perfect rich-and-bold dessert experience.
+                We serve Villa Dolce gelato in Tiramisu, Madagascar Vanilla Bean, and Dark Chocolate. The Tiramisu Affogato is tiramisu gelato with a double shot of espresso.
               </p>
             </motion.div>
           </div>
@@ -611,7 +611,7 @@ export default function Home() {
                 icon: "/animations/fresh-roasted.json",
                 title: "Roasted Fresh In House",
                 description:
-                  "We roast our Ethiopian single-origin coffee in house, so every cup is fresh and full of flavor.",
+                  "We roast our Ethiopian coffee in house.",
                 enterFrom: "left", // From left side of screen
               },
               {

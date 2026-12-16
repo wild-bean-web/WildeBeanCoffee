@@ -32,7 +32,11 @@ describe('Footer', () => {
 
   it('renders contact section', () => {
     render(<Footer />)
-    expect(screen.getByText('Contact')).toBeInTheDocument()
+    expect(screen.getByText("1532 Rockville Pike, Rockville, MD 20852")).toBeInTheDocument();
+    expect(screen.getByText("Mon–Sat 7 AM–6 PM, Sun 8 AM–6 PM")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Cookie Policy" })).toHaveAttribute("href", "/privacy#cookies");
+    expect(screen.getByRole("link", { name: "Accessibility" })).toHaveAttribute("href", "/accessibility");
+    expect(screen.getByText(/Opens a Google Form/)).toBeInTheDocument();
   })
 
   it('has correct link hrefs', () => {

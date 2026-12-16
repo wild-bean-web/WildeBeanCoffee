@@ -1,5 +1,4 @@
 import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { PICKUP_ARRIVAL_NOTE } from "@/lib/pickupCoffeeFreshnessNote";
 import PickupArrivalNotice from "@/components/PickupArrivalNotice";
 import CookieNotice from "@/components/CookieNotice";
@@ -32,36 +31,9 @@ describe("Pickup arrival notice", () => {
 });
 
 describe("Cookie notice", () => {
-  const saved = {};
-
-  beforeEach(() => {
-    Object.keys(saved).forEach((key) => delete saved[key]);
-    if (jest.isMockFunction(localStorage.getItem)) {
-      localStorage.getItem.mockImplementation((key) => saved[key] ?? null);
-      localStorage.setItem.mockImplementation((key, value) => {
-        saved[key] = String(value);
-      });
-    } else {
-      window.localStorage.removeItem("cookieNoticeAccepted");
-    }
-  });
-
-  it("asks for acceptance and remembers it", async () => {
-    const user = userEvent.setup();
-    const { unmount } = render(<CookieNotice />);
-
-    expect(await screen.findByRole("button", { name: "Accept cookies and continue" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Privacy Policy" })).toHaveAttribute("href", "/privacy");
-
-    await user.click(screen.getByRole("button", { name: "Accept cookies and continue" }));
-    expect(screen.queryByText(/We use cookies/)).not.toBeInTheDocument();
-    const accepted = jest.isMockFunction(localStorage.getItem)
-      ? localStorage.getItem("cookieNoticeAccepted")
-      : window.localStorage.getItem("cookieNoticeAccepted");
-    expect(accepted).toBe("true");
-    unmount();
-
+  it("does not show a consent banner", () => {
     render(<CookieNotice />);
     expect(screen.queryByRole("button", { name: "Accept cookies and continue" })).not.toBeInTheDocument();
+    expect(screen.queryByText(/We use cookies/)).not.toBeInTheDocument();
   });
 });

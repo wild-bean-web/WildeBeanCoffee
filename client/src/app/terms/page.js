@@ -44,7 +44,7 @@ export default function TermsOfUsePage() {
                 2. Description of Services
               </h2>
               <p className="mb-4 leading-relaxed">
-                Our Site allows you to browse our menu, customize orders, and place orders for pickup. <strong>Ordering is conducted through our website.</strong> Payment for orders is processed by a third-party payment processor, Clover (Clover Network, LLC). When you complete a purchase, you are agreeing to our ordering terms and to Clover's payment terms and processing. We do not store your full payment card details on our servers; payment data is handled by Clover in accordance with their policies and applicable payment card industry standards.
+                Our Site lets you browse the menu and place two kinds of orders. Drinks and food are pickup at the cafe. Ethiopian Yirgacheffe whole beans can be shipped in the United States by UPS Ground. Other bags are not sold online. <strong>Payment is processed by Clover (Clover Network, LLC).</strong> We do not store your full payment card details on our servers. Payment data is handled by Clover.
               </p>
               <p className="leading-relaxed">
                 We reserve the right to modify, suspend, or discontinue the Site or any part of the Services at any time, with or without notice.
@@ -89,7 +89,7 @@ export default function TermsOfUsePage() {
                 5.1 Placing Orders
               </h3>
               <p className="mb-4 leading-relaxed">
-                Orders placed through our Site are offers to purchase products for pickup at our location. We reserve the right to accept or decline any order for any reason, including product availability, errors in pricing or product information, or suspected fraud. Order confirmation (by email or on-screen) does not guarantee acceptance; we may contact you to verify or cancel an order.
+                Drinks and food ordered on the Site are for pickup at our cafe. A bean shipment is an offer to buy Ethiopian Yirgacheffe whole beans for delivery to the address you give us. We may accept or decline any order, including when an item is unavailable, a price is wrong, or we suspect fraud. An on-screen or email confirmation does not guarantee that we have accepted the order.
               </p>
               <h3 className="mb-3 text-xl font-semibold text-[var(--coffee-brown)]">
                 5.2 Payment Processing (Clover)
@@ -101,7 +101,7 @@ export default function TermsOfUsePage() {
                 5.3 Pricing and Availability
               </h3>
               <p className="mb-4 leading-relaxed">
-                We strive to display accurate pricing and product information. We do not warrant that descriptions, pricing, or other content on the Site are accurate, complete, or current. We reserve the right to correct errors and to change or update information at any time. If an order is placed at an incorrect price due to an error, we may cancel the order or contact you to confirm the correct price.
+                Prices on the Site can change, and we may correct a price error by canceling the order or asking you to confirm the corrected price. Drinks and food include Maryland sales tax. Checkout shows that tax before you pay. The rate charged at checkout is 6%. Shipped whole beans are not charged sales tax. The shipping page shows the bag price and the UPS Ground charge before you pay. A shipment can take longer than expected. A delay is handled under the refund policy below.
               </p>
               <h3 className="mb-3 text-xl font-semibold text-[var(--coffee-brown)]">
                 5.4 Product and Menu Images (Visual Depictions)
@@ -116,13 +116,10 @@ export default function TermsOfUsePage() {
                 We strive to present accurate information about our menu, products, and services. However, <strong>marketing copy, descriptions, and other content on the Site (including taglines, promotional text, and third-party or search listings that derive from our Site) are for general information only</strong>. We do not guarantee that any such content is accurate, complete, current, or free of errors. Product names, descriptions, ingredients, allergens, pricing, and availability may change without notice. <strong>Nothing on the Site shall be construed as a guarantee, warranty, or legally binding representation</strong> except as expressly stated in these Terms (e.g., our obligations regarding orders you have placed). To the extent any general statements about our offerings could be read as promises (e.g., quality or sourcing), they reflect our goals and standards only and do not create additional legal obligations beyond these Terms and applicable law.
               </p>
               <h3 className="mb-3 text-xl font-semibold text-[var(--coffee-brown)]">
-                5.6 Refunds, Cancellations, and Payment or Order Failures
+                5.6 Refunds
               </h3>
               <p className="mb-4 leading-relaxed">
-                <strong>Refunds and cancellations:</strong> Our refund and order-cancellation policy is as follows. You may request to cancel an order before it is prepared; we will attempt to accommodate such requests but are not obligated to do so. If you have already paid and we cancel the order or cannot fulfill it, we will refund you in accordance with our policy and applicable law. Refunds for orders placed online are processed through our payment processor (Clover) or otherwise at our discretion; refund timing may depend on your financial institution. We do not guarantee a refund in every circumstance (e.g., if you simply change your mind after pickup time has passed or the order has been prepared).
-              </p>
-              <p className="mb-4 leading-relaxed">
-                <strong>Payment succeeded but order not created:</strong> In the rare event that your payment is processed successfully but your order is not recorded in our system (e.g., due to a technical failure after payment), contact us immediately with your payment confirmation or transaction details. We will work in good faith to either fulfill your order or arrange a refund. Your sole remedy in such a situation is to contact us; we are not liable for any consequential or other damages beyond fulfilling the order or refunding the amount paid.
+                <strong>Refunds:</strong> Pickup orders: if something is wrong with your order, contact us the same day and we will remake it or refund you. Shipped beans: if your order is damaged, wrong, or delayed, contact us and we will replace it or refund you.
               </p>
             </section>
 
@@ -131,7 +128,7 @@ export default function TermsOfUsePage() {
                 6. Food Allergen and Cross-Contamination Notice
               </h2>
               <p className="mb-4 leading-relaxed">
-                Many of our menu items contain or may contain allergens (including but not limited to dairy, eggs, tree nuts, peanuts, wheat/gluten, soy, and coconut). We provide allergen information on our menu and in product descriptions for general customer awareness only. This information may not be complete or current, and we do not guarantee its accuracy.
+                Drinks and food prepared in the cafe may contain dairy, nuts, soy, and gluten, and may also contain eggs, peanuts, or coconut. Shipped bags are whole coffee beans. We do not guarantee that any item is free of a particular allergen. Cross-contact is possible because the cafe uses shared equipment.
               </p>
               <p className="mb-4 leading-relaxed">
                 <strong>Cross-contamination is possible in our establishment.</strong> We use shared equipment, prep areas, and storage. We cannot guarantee that any item is free of any particular allergen or that it has not come into contact with allergens during preparation, handling, or serving. If you have a food allergy or sensitivity, you should be aware of these risks and make your own decision about ordering. We do not assume any liability for allergic reactions or other adverse effects resulting from consumption of our products.
@@ -143,13 +140,7 @@ export default function TermsOfUsePage() {
                 7. Accessibility
               </h2>
               <p className="mb-4 leading-relaxed">
-                Wild Bean Coffee is committed to ensuring digital accessibility for people with disabilities. We strive to make our Site and Services accessible and usable by everyone, including users who rely on assistive technologies such as screen readers, keyboard navigation, or voice control. We follow applicable accessibility standards and guidelines where practicable, including aspects of the Web Content Accessibility Guidelines (WCAG).
-              </p>
-              <p className="mb-4 leading-relaxed">
-                We continue to improve the accessibility of our Site. If you encounter any barrier to accessing the Site or our online ordering services—such as an inaccessible page, feature, or content—please contact us. We will work with you to provide the information, item, or transaction you need through an alternative method, and we will consider your feedback as we work to improve our accessibility.
-              </p>
-              <p className="leading-relaxed">
-                <strong>Contact for accessibility issues:</strong> Email us at{" "}
+                Wild Bean Coffee wants people with disabilities to be able to use this website. If you hit a barrier, email{" "}
                 <a
                   href="mailto:info@wildbeancoffeeshop.com"
                   className="text-[var(--lime-green)] underline hover:text-[var(--lime-green-dark)]"
@@ -163,7 +154,14 @@ export default function TermsOfUsePage() {
                 >
                   227-280-7062
                 </a>
-                . We aim to respond to accessibility feedback in a timely manner.
+                . The full statement is on our{" "}
+                <Link
+                  href="/accessibility"
+                  className="text-[var(--lime-green)] underline hover:text-[var(--lime-green-dark)]"
+                >
+                  Accessibility
+                </Link>{" "}
+                page.
               </p>
             </section>
 

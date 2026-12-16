@@ -59,15 +59,31 @@ export default function PrivacyPolicyPage() {
               <ul className="mb-4 ml-6 list-disc space-y-2">
                 <li>
                   Create an account: name, email address, phone number, and
-                  password
+                  password. We use this to sign you in and to attach pickup
+                  orders to your account. We do not use account forms for
+                  marketing.
                 </li>
                 <li>
-                  Place an order: name, phone number, email address (optional),
-                  pickup time preferences, and special instructions
+                  Place a pickup order for drinks or food: name, phone number,
+                  email address when you provide one, pickup time, and special
+                  instructions. We use this to make the order and tell you when
+                  it is ready.
                 </li>
                 <li>
-                  Contact us: any information you provide when reaching out to
-                  us
+                  Ship Ethiopian Yirgacheffe whole beans: name, phone number,
+                  email address, and shipping address (street, optional unit,
+                  city, state, and ZIP). We use this to ship the bags and to
+                  contact you about the shipment. If address suggestions are
+                  turned on, the street text you type is sent to Google to
+                  complete the address.
+                </li>
+                <li>
+                  Apply for a job: the Careers link opens a Google Form that
+                  is not part of this website. Google receives what you submit
+                  there.
+                </li>
+                <li>
+                  Email or call us: whatever you include in that message.
                 </li>
               </ul>
 
@@ -75,16 +91,13 @@ export default function PrivacyPolicyPage() {
                 2.2 Automatically Collected Information
               </h3>
               <p className="mb-4 leading-relaxed">
-                When you visit our website, we automatically collect certain
-                information about your device and browsing behavior, including:
+                This website does not use analytics or advertising trackers,
+                and it does not record which pages you view or how long you
+                stay. Our hosting providers may keep ordinary server logs,
+                such as an IP address and the time of a request, to operate and
+                protect the site. We do not use those logs to build a profile
+                of your browsing.
               </p>
-              <ul className="mb-4 ml-6 list-disc space-y-2">
-                <li>IP address</li>
-                <li>Browser type and version</li>
-                <li>Pages you visit on our website</li>
-                <li>Time and date of your visit</li>
-                <li>Time spent on pages</li>
-              </ul>
             </section>
 
             <section>
@@ -125,13 +138,14 @@ export default function PrivacyPolicyPage() {
               </ul>
             </section>
 
-            <section>
+            <section id="cookies">
               <h2 className="mb-4 text-2xl font-semibold text-[var(--coffee-brown)]">
                 4. Cookies and Local Storage
               </h2>
               <p className="mb-4 leading-relaxed">
-                We use cookies and local storage technologies to enhance your
-                experience on our website. Here's what you need to know:
+                The site stores only what it needs to sign you in, keep a cart,
+                and finish an order. There is no advertising or analytics
+                cookie, so we do not show a cookie consent banner.
               </p>
 
               <h3 className="mb-3 text-xl font-semibold text-[var(--coffee-brown)]">
@@ -156,17 +170,34 @@ export default function PrivacyPolicyPage() {
                 </p>
                 <ul className="ml-6 list-disc space-y-1 text-sm">
                   <li>
-                    <strong>Authentication Cookies:</strong> We use secure,
-                    httpOnly cookies to maintain your login session. These
-                    cookies are essential for keeping you logged in and
-                    protecting your account. They expire after 7 days of
-                    inactivity.
+                    <strong>Sign-in cookie:</strong> A secure, httpOnly cookie
+                    named token keeps you signed in. It expires after 7 days.
                   </li>
                   <li>
-                    <strong>Shopping Cart Storage:</strong> We use browser local
-                    storage to remember items in your shopping cart. This
-                    allows you to add items to your cart and continue shopping
-                    without losing your selections.
+                    <strong>token and user:</strong> The browser also stores
+                    your sign-in token and a copy of your account name, email,
+                    and phone so the site can show you as signed in.
+                  </li>
+                  <li>
+                    <strong>cart:</strong> Items you have not checked out yet.
+                  </li>
+                  <li>
+                    <strong>pendingOrder:</strong> A short-lived copy of an
+                    order while payment is finishing, so the confirmation page
+                    can load if you return from checkout.
+                  </li>
+                  <li>
+                    <strong>menuSelectedSection:</strong> The menu category you
+                    last opened, on this browser only.
+                  </li>
+                  <li>
+                    <strong>wildbean_digitalmenu_fullscreen_hint_dismissed:</strong>{" "}
+                    Remembers that the in-store menu screen already showed its
+                    full-screen hint.
+                  </li>
+                  <li>
+                    <strong>kitchen-audio-enabled:</strong> A staff-only setting
+                    for the kitchen order sound. Customers do not use it.
                   </li>
                 </ul>
               </div>
@@ -201,28 +232,10 @@ export default function PrivacyPolicyPage() {
                 website:
               </p>
 
-              <h3 className="mb-3 text-xl font-semibold text-[var(--coffee-brown)]">
-                5.1 Payment Processing
-              </h3>
-              <p className="mb-4 leading-relaxed">
-                We use Clover, a secure payment processing service, to handle
-                all online payments. When you make a payment:
-              </p>
               <ul className="mb-4 ml-6 list-disc space-y-2">
                 <li>
-                  Your payment information is processed securely through Clover's
-                  payment system
-                </li>
-                <li>
-                  We do not store your full credit card information on our
-                  servers
-                </li>
-                <li>
-                  Clover may use cookies and other technologies to process your
-                  payment securely
-                </li>
-                <li>
-                  Please review{" "}
+                  Clover receives card payments for pickup orders and shipped
+                  beans. We do not store your full card number. Please review{" "}
                   <a
                     href="https://www.clover.com/privacy-policy"
                     target="_blank"
@@ -230,10 +243,23 @@ export default function PrivacyPolicyPage() {
                     className="text-[var(--lime-green)] hover:underline"
                   >
                     Clover's Privacy Policy
-                  </a>{" "}
-                  for information about how they handle your payment data
+                  </a>
+                  .
+                </li>
+                <li>
+                  UPS receives the shipping address when we send a bean
+                  shipment by UPS Ground.
+                </li>
+                <li>
+                  Google receives a job application if you open the Careers
+                  form, and it receives street-address text only when
+                  shipping-address suggestions are turned on.
                 </li>
               </ul>
+              <p className="leading-relaxed">
+                We do not store your full credit card information on our
+                servers. Clover may use its own cookies on the payment page.
+              </p>
             </section>
 
             <section>

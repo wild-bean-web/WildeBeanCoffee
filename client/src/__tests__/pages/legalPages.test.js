@@ -3,6 +3,7 @@ import { LOYALTY_FREE_ITEM_MAX_PRE_TAX } from "@/lib/loyaltyConstants";
 import PrivacyPage from "@/app/privacy/page";
 import TermsPage from "@/app/terms/page";
 import RewardsTermsPage from "@/app/rewards/terms/page";
+import AccessibilityPage from "@/app/accessibility/page";
 
 jest.mock("framer-motion", () => {
   const React = require("react");
@@ -36,7 +37,8 @@ describe("Privacy policy", () => {
     expect(screen.getByRole("heading", { name: "Privacy Policy" })).toBeInTheDocument();
     expect(screen.getByText(`Last updated: ${updatedToday()}`)).toBeInTheDocument();
     expect(screen.getByText(/name, email address, phone number, and password/)).toBeInTheDocument();
-    expect(screen.getByText(/do not store your full credit card information/)).toBeInTheDocument();
+    expect(screen.getAllByText(/shipping address/).length).toBeGreaterThan(0);
+    expect(screen.getByText(/do not show a cookie consent banner/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Clover's Privacy Policy" })).toHaveAttribute(
       "href",
       "https://www.clover.com/privacy-policy",
@@ -62,9 +64,10 @@ describe("Terms of use", () => {
     expect(screen.getByText(`Last updated: ${updatedToday()}`)).toBeInTheDocument();
     expect(screen.getByText(/at least 18 years of age/)).toBeInTheDocument();
     expect(screen.getByText(/do not store your full payment card details/)).toBeInTheDocument();
-    expect(
-      screen.getByText(/request to cancel an order before it is prepared/),
-    ).toBeInTheDocument();
+    expect(screen.getByText(/Pickup orders: if something is wrong with your order/)).toBeInTheDocument();
+    expect(screen.getByText(/Shipped beans: if your order is damaged, wrong, or delayed/)).toBeInTheDocument();
+    expect(screen.getByText(/The rate charged at checkout is 6%/)).toBeInTheDocument();
+    expect(screen.getByText(/may contain dairy, nuts, soy, and gluten/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "clover.com/terms" })).toHaveAttribute(
       "href",
       "https://www.clover.com/terms",
@@ -76,6 +79,22 @@ describe("Terms of use", () => {
     expect(screen.getAllByRole("link", { name: "info@wildbeancoffeeshop.com" }).length).toBeGreaterThan(0);
     expect(screen.getByRole("link", { name: "Location" })).toHaveAttribute("href", "/location");
     expect(screen.getByRole("link", { name: "← Back to Home" })).toHaveAttribute("href", "/");
+  });
+});
+
+describe("Accessibility statement", () => {
+  it("gives a contact method for access barriers", () => {
+    render(<AccessibilityPage />);
+    expect(screen.getByRole("heading", { name: "Accessibility" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "info@wildbeancoffeeshop.com" })).toHaveAttribute(
+      "href",
+      "mailto:info@wildbeancoffeeshop.com",
+    );
+    expect(screen.getByRole("link", { name: "+1 227-280-7062" })).toHaveAttribute(
+      "href",
+      "tel:+12272807062",
+    );
+    expect(screen.getByText(/1532 Rockville Pike, Rockville, MD 20852/)).toBeInTheDocument();
   });
 });
 

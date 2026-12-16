@@ -50,7 +50,7 @@ describe("Home page", () => {
 
     await user.click(screen.getByRole("button", { name: "Next slide" }));
 
-    expect(screen.getByRole("heading", { name: "Premium Coffee Beans" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Coffee Beans" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Browse Shop" })).toHaveAttribute("href", "/shop");
     expect(screen.getByRole("link", { name: "Visit Us" })).toHaveAttribute("href", "/location");
 

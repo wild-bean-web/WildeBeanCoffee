@@ -920,7 +920,7 @@ function MenuPageContent() {
         <div className="mx-auto flex max-w-4xl flex-col gap-2.5 text-center sm:gap-3">
           <p className="text-sm font-medium leading-relaxed text-[var(--coffee-brown)] sm:text-base">
             <span className="font-semibold text-[var(--lime-green)]">Our coffee:</span>{" "}
-            Yirgacheffe — specialty Ethiopian Arabica from high-altitude farms; bright, light-bodied, with floral jasmine, citrus &amp; bergamot, and fruit notes. Our house bean for drinks at the cafe.
+            Yirgacheffe — Ethiopian Arabica. Bright and light-bodied, with floral jasmine, citrus and bergamot, and fruit notes. Our house bean for drinks at the cafe.
           </p>
           <p className="text-sm font-medium leading-relaxed text-[var(--coffee-brown)] sm:text-base">
             <span className="font-semibold text-[var(--lime-green)]">In store:</span>{" "}

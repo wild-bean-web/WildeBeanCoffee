@@ -41,6 +41,32 @@ export default function LocationPage() {
 
   // Fetch location using custom hook
   const { location: store, loading, error } = useLocation();
+  const businessSchema = useMemo(() => {
+    if (!store?.address1) return null;
+    return {
+      "@context": "https://schema.org",
+      "@type": "CafeOrCoffeeShop",
+      name: store.name || "Wild Bean Coffee",
+      telephone: store.phone || "+1-227-280-7062",
+      email: store.email || "info@wildbeancoffeeshop.com",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: [store.address1, store.address2].filter(Boolean).join(", "),
+        addressLocality: store.city,
+        addressRegion: store.state,
+        postalCode: store.postalCode,
+        addressCountry: store.country || "US",
+      },
+      openingHoursSpecification: (store.hours || [])
+        .filter((day) => !day.closed && day.opens && day.closes)
+        .map((day) => ({
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: day.day,
+          opens: day.opens,
+          closes: day.closes,
+        })),
+    };
+  }, [store]);
 
   // Load Google Review Lottie animation
   useEffect(() => {
@@ -208,6 +234,12 @@ export default function LocationPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
+      {businessSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(businessSchema) }}
+        />
+      )}
       {/* Header - Full Width */}
       <div className="bg-[var(--coffee-brown-very-light)] py-8">
         <div className="mx-auto max-w-6xl px-6">
@@ -255,7 +287,7 @@ export default function LocationPage() {
 
       <div className="border-y border-[var(--lime-green)]/30 bg-gradient-to-r from-[var(--coffee-brown)]/10 to-[var(--lime-green)]/10 py-3 px-4 text-center sm:px-6">
         <p className="mx-auto max-w-3xl text-sm font-medium text-[var(--coffee-brown)] sm:text-base">
-          <span className="font-semibold text-[var(--lime-green)]">Now in store:</span> Organic açaí bowls and premium ice cream — chocolate, real vanilla bean, and vegan pistachio. Stop by the cafe to enjoy them with our full menu.
+          <span className="font-semibold text-[var(--lime-green)]">Now in store:</span> Açaí bowls and ice cream — chocolate, vanilla bean, and vegan pistachio. Stop by the cafe to enjoy them with our full menu.
         </p>
       </div>
 
