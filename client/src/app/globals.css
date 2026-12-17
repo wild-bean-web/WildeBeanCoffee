@@ -10,6 +10,10 @@
   --lime-green: #7cb342;
   --lime-green-light: #9ccc65;
   --lime-green-dark: #558b2f;
+  /* Darker greens that meet WCAG AA (4.5:1) on white and light backgrounds.
+     Use for white-on-green buttons and green text on light backgrounds. */
+  --lime-green-ink: #467526;
+  --lime-green-ink-dark: #3a6120;
   --background: #ffffff;
   --foreground: var(--coffee-brown);
   --accent: var(--lime-green);
@@ -27,6 +31,8 @@
   --color-lime-green: var(--lime-green);
   --color-lime-green-light: var(--lime-green-light);
   --color-lime-green-dark: var(--lime-green-dark);
+  --color-lime-green-ink: var(--lime-green-ink);
+  --color-lime-green-ink-dark: var(--lime-green-ink-dark);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }

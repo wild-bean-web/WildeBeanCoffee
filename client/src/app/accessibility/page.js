@@ -17,14 +17,14 @@ export default function AccessibilityPage() {
           Email{" "}
           <a
             href="mailto:info@wildbeancoffeeshop.com"
-            className="text-[var(--lime-green)] underline hover:text-[var(--lime-green-dark)]"
+            className="text-[var(--lime-green-ink)] underline hover:text-[var(--lime-green-ink-dark)]"
           >
             info@wildbeancoffeeshop.com
           </a>{" "}
           or call{" "}
           <a
             href="tel:+12272807062"
-            className="text-[var(--lime-green)] underline hover:text-[var(--lime-green-dark)]"
+            className="text-[var(--lime-green-ink)] underline hover:text-[var(--lime-green-ink-dark)]"
           >
             +1 227-280-7062
           </a>
@@ -32,7 +32,7 @@ export default function AccessibilityPage() {
         </p>
         <Link
           href="/"
-          className="text-[var(--lime-green)] font-medium underline hover:text-[var(--lime-green-dark)]"
+          className="text-[var(--lime-green-ink)] font-medium underline hover:text-[var(--lime-green-ink-dark)]"
         >
           ← Back to Home
         </Link>

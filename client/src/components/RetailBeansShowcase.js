@@ -70,7 +70,7 @@ export default function RetailBeansShowcase({ variant = "home", shippingEnabled 
               viewport={{ once: true }}
               transition={{ duration: 0.55, delay: 0.08 }}
             >
-              <p className="mb-2 text-xs font-bold uppercase tracking-[0.22em] text-[var(--lime-green-dark)]">
+              <p className="mb-2 text-xs font-bold uppercase tracking-[0.22em] text-[var(--lime-green-ink)]">
                 Fresh roasted whole beans
               </p>
               <h2
@@ -121,7 +121,7 @@ export default function RetailBeansShowcase({ variant = "home", shippingEnabled 
                 </div>
                 <Link
                   href={shippingEnabled ? "/shop/ship" : "/location"}
-                  className="inline-flex items-center gap-2 rounded-full bg-[var(--lime-green)] px-6 py-3 text-sm font-bold text-white shadow-md transition hover:bg-[var(--lime-green-dark)] hover:shadow-lg"
+                  className="inline-flex items-center gap-2 rounded-full bg-[var(--lime-green-ink)] px-6 py-3 text-sm font-bold text-white shadow-md transition hover:bg-[var(--lime-green-ink-dark)] hover:shadow-lg"
                 >
                   {shippingEnabled ? "Get it Shipped" : "Visit us in store"}
                   <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
@@ -310,7 +310,9 @@ export default function RetailBeansShowcase({ variant = "home", shippingEnabled 
             </motion.div>
 
             <p className="mt-5 text-sm text-white/50">
-              Fresh roasted whole beans. Sold exclusively in store at 1532 Rockville Pike.
+              {shippingEnabled
+                ? "Fresh roasted whole beans. In store at 1532 Rockville Pike, or shipped in the US by UPS Ground."
+                : "Fresh roasted whole beans. Sold in store at 1532 Rockville Pike."}
             </p>
           </div>
         </div>

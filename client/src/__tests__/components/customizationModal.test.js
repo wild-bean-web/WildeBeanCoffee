@@ -67,4 +67,40 @@ describe("Customization modal", () => {
     expect(trigger).toHaveFocus();
     trigger.remove();
   });
+  it("closes only an open dropdown on Escape, then the modal on a second Escape", async () => {
+    const user = userEvent.setup();
+    const onClose = jest.fn();
+    render(
+      <CustomizationModal
+        isOpen
+        onClose={onClose}
+        onAddToCart={jest.fn()}
+        menuItem={{
+          _id: "latte",
+          name: "Latte",
+          price: 5,
+          modifierGroups: [
+            {
+              name: "Milk Choice",
+              options: [
+                { name: "Whole Milk", price: 0, available: true },
+                { name: "Oat Milk", price: 0.75, available: true },
+              ],
+            },
+          ],
+        }}
+      />,
+    );
+
+    const milk = screen.getByRole("button", { name: /Milk options/i });
+    await user.click(milk);
+    expect(milk).toHaveAttribute("aria-expanded", "true");
+
+    await user.keyboard("{Escape}");
+    expect(milk).toHaveAttribute("aria-expanded", "false");
+    expect(onClose).not.toHaveBeenCalled();
+
+    await user.keyboard("{Escape}");
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
 });

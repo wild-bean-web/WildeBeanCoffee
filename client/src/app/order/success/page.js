@@ -221,7 +221,7 @@ function OrderSuccessContent() {
             <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
               <a
                 href={`mailto:${SHOP_CONTACT_EMAIL}?subject=Online order help`}
-                className="rounded-full bg-[var(--lime-green)] px-6 py-3 text-center text-white font-semibold transition-colors hover:bg-[var(--lime-green-dark)]"
+                className="rounded-full bg-[var(--lime-green-ink)] px-6 py-3 text-center text-white font-semibold transition-colors hover:bg-[var(--lime-green-ink-dark)]"
               >
                 Email the shop
               </a>
@@ -297,7 +297,7 @@ function OrderSuccessContent() {
           <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
             <Link
               href="/shop"
-              className="rounded-full bg-[var(--lime-green)] px-6 py-3 text-white font-semibold transition-colors hover:bg-[var(--lime-green-dark)]"
+              className="rounded-full bg-[var(--lime-green-ink)] px-6 py-3 text-white font-semibold transition-colors hover:bg-[var(--lime-green-ink-dark)]"
             >
               Continue Shopping
             </Link>

@@ -186,7 +186,7 @@ export default function ShopPage() {
           <ErrorDisplay message={`Error: ${error}`} />
           <button
             onClick={() => window.location.reload()}
-            className="mt-4 rounded-full bg-[var(--lime-green)] px-6 py-2 text-white hover:bg-[var(--lime-green-dark)]"
+            className="mt-4 rounded-full bg-[var(--lime-green-ink)] px-6 py-2 text-white hover:bg-[var(--lime-green-ink-dark)]"
           >
             Retry
           </button>
@@ -422,7 +422,7 @@ export default function ShopPage() {
                         </span>
                       )}
                       {product.bagSize && (
-                        <span className="inline-block rounded-full bg-[var(--lime-green)]/15 px-2 py-1 text-xs font-medium text-[var(--lime-green-dark)]">
+                        <span className="inline-block rounded-full bg-[var(--lime-green)]/15 px-2 py-1 text-xs font-medium text-[var(--lime-green-ink)]">
                           {product.bagSize}
                         </span>
                       )}
@@ -439,7 +439,7 @@ export default function ShopPage() {
                         <Link
                           href="/location"
                           onClick={(e) => e.stopPropagation()}
-                          className="rounded-full bg-[var(--lime-green)] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[var(--lime-green-dark)]"
+                          className="rounded-full bg-[var(--lime-green-ink)] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[var(--lime-green-ink-dark)]"
                         >
                           Visit store
                         </Link>
@@ -529,7 +529,7 @@ export default function ShopPage() {
                       </span>
                     )}
                     {selectedProduct.bagSize && (
-                      <span className="inline-block rounded-full bg-[var(--lime-green)]/15 px-3 py-1 text-sm font-medium text-[var(--lime-green-dark)]">
+                      <span className="inline-block rounded-full bg-[var(--lime-green)]/15 px-3 py-1 text-sm font-medium text-[var(--lime-green-ink)]">
                         {selectedProduct.bagSize}
                       </span>
                     )}
@@ -586,11 +586,11 @@ export default function ShopPage() {
                           Not yet for sale
                         </p>
                       ) : selectedProduct.inStoreOnly ? (
-                        <p className="mt-1 text-sm font-medium text-[var(--lime-green-dark)]">
+                        <p className="mt-1 text-sm font-medium text-[var(--lime-green-ink)]">
                           Available in store · not sold online
                         </p>
                       ) : selectedProduct.inStock ? (
-                        <p className="mt-1 text-sm text-[var(--lime-green)]">
+                        <p className="mt-1 text-sm text-[var(--lime-green-ink)]">
                           ✓ In Stock
                         </p>
                       ) : (
@@ -606,7 +606,7 @@ export default function ShopPage() {
                     ) : selectedProduct.inStoreOnly ? (
                       <Link
                         href="/location"
-                        className="rounded-full bg-[var(--lime-green)] px-8 py-3 text-lg font-semibold text-white transition hover:bg-[var(--lime-green-dark)]"
+                        className="rounded-full bg-[var(--lime-green-ink)] px-8 py-3 text-lg font-semibold text-white transition hover:bg-[var(--lime-green-ink-dark)]"
                       >
                         Visit store
                       </Link>
@@ -652,7 +652,7 @@ export default function ShopPage() {
                 {process.env.NEXT_PUBLIC_ONLINE_ORDERING_ENABLED === 'true' ? (
                   <Link
                     href="/order"
-                    className="rounded-full bg-[var(--lime-green)] px-6 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--lime-green-dark)]"
+                    className="rounded-full bg-[var(--lime-green-ink)] px-6 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--lime-green-ink-dark)]"
                   >
                     Checkout
                   </Link>

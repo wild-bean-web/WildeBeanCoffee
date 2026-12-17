@@ -157,7 +157,7 @@ function ProfileSettingsContent() {
         <button
           type="submit"
           disabled={!canSave || saving}
-          className="w-full rounded-full bg-[var(--lime-green)] px-6 py-3 font-semibold text-white transition-colors hover:bg-[var(--lime-green-dark)] disabled:cursor-not-allowed disabled:opacity-50"
+          className="w-full rounded-full bg-[var(--lime-green-ink)] px-6 py-3 font-semibold text-white transition-colors hover:bg-[var(--lime-green-ink-dark)] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {saving ? "Saving..." : "Save"}
         </button>

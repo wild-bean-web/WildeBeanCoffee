@@ -95,11 +95,13 @@ function useDropdown() {
 
     document.addEventListener("mousedown", handlePointerDown);
     document.addEventListener("touchstart", handlePointerDown);
-    document.addEventListener("keydown", handleKeyDown);
+    // Capture phase runs before the modal's own Escape handler, so Escape
+    // closes only the open dropdown and leaves the modal open.
+    document.addEventListener("keydown", handleKeyDown, { capture: true });
     return () => {
       document.removeEventListener("mousedown", handlePointerDown);
       document.removeEventListener("touchstart", handlePointerDown);
-      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("keydown", handleKeyDown, { capture: true });
     };
   }, [open]);
 
@@ -1525,7 +1527,7 @@ export default function CustomizationModal({
               <button
                 onClick={handleAddToCart}
                 disabled={!canAddToCart || !canOrderOnline}
-                className="w-full rounded-lg bg-[var(--lime-green)] px-6 py-3 text-white font-semibold hover:bg-[var(--lime-green-dark)] transition-colors shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full rounded-lg bg-[var(--lime-green-ink)] px-6 py-3 text-white font-semibold hover:bg-[var(--lime-green-ink-dark)] transition-colors shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {existingCartItem ? "Update Cart" : "Add to Cart"}
               </button>

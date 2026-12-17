@@ -68,7 +68,7 @@ export default function RewardsPage() {
             <p className="mt-4 text-gray-600">Bean Stamps are not available here right now.</p>
             <Link
               href="/"
-              className="mt-6 inline-block rounded-full bg-[var(--lime-green)] px-6 py-3 font-semibold text-white hover:bg-[var(--lime-green-dark)]"
+              className="mt-6 inline-block rounded-full bg-[var(--lime-green-ink)] px-6 py-3 font-semibold text-white hover:bg-[var(--lime-green-ink-dark)]"
             >
               Back home
             </Link>
@@ -79,7 +79,7 @@ export default function RewardsPage() {
     return (
       <div className="min-h-screen bg-gray-50 px-4 py-16">
         <div className="mx-auto max-w-lg rounded-2xl border-2 border-[var(--lime-green)]/30 bg-gradient-to-b from-white to-[var(--lime-green-light)]/20 p-8 text-center shadow-lg">
-          <p className="text-xs font-bold uppercase tracking-widest text-[var(--lime-green-dark)]">
+          <p className="text-xs font-bold uppercase tracking-widest text-[var(--lime-green-ink)]">
             Wild Bean rewards
           </p>
           <h1 className="mt-2 text-2xl font-bold text-[var(--coffee-brown)] sm:text-3xl">
@@ -92,7 +92,7 @@ export default function RewardsPage() {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
             <Link
               href="/auth?signup=1"
-              className="inline-flex items-center justify-center rounded-full bg-[var(--lime-green)] px-6 py-3 text-sm font-bold text-white shadow-md transition hover:bg-[var(--lime-green-dark)]"
+              className="inline-flex items-center justify-center rounded-full bg-[var(--lime-green-ink)] px-6 py-3 text-sm font-bold text-white shadow-md transition hover:bg-[var(--lime-green-ink-dark)]"
             >
               Join free — start earning
             </Link>
@@ -170,7 +170,7 @@ export default function RewardsPage() {
         <div className="mt-8 rounded-2xl bg-white p-6 shadow-lg">
           {rewardReady ? (
             <div className="text-center">
-              <p className="text-xl font-bold text-[var(--lime-green-dark)]">
+              <p className="text-xl font-bold text-[var(--lime-green-ink)]">
                 You have a reward ready!
               </p>
               <p className="mt-2 text-gray-600">
@@ -242,7 +242,7 @@ export default function RewardsPage() {
             <button
               type="button"
               onClick={() => router.push("/order")}
-              className="rounded-full bg-[var(--lime-green)] px-8 py-3 font-semibold text-white hover:bg-[var(--lime-green-dark)]"
+              className="rounded-full bg-[var(--lime-green-ink)] px-8 py-3 font-semibold text-white hover:bg-[var(--lime-green-ink-dark)]"
             >
               Order online
             </button>

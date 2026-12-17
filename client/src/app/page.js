@@ -13,6 +13,7 @@ import Lottie from "lottie-react";
 import SocialMediaGallery from "@/components/SocialMediaGallery";
 import BeanStampsPromo from "@/components/BeanStampsPromo";
 import RetailBeansShowcase from "@/components/RetailBeansShowcase";
+import { shippingApi } from "@/lib/api";
 import { GRAND_OPENING_DATE, getGrandOpeningLabel, GOOGLE_REVIEW_URL } from "@/lib/constants";
 
 function getTimeLeft(now) {
@@ -29,6 +30,14 @@ export default function Home() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [prevSlide, setPrevSlide] = useState(0);
   const [direction, setDirection] = useState(1);
+  const [shippingEnabled, setShippingEnabled] = useState(false);
+
+  useEffect(() => {
+    shippingApi
+      .getOffer()
+      .then((offer) => setShippingEnabled(Boolean(offer?.enabled)))
+      .catch(() => setShippingEnabled(false));
+  }, []);
   const heroRef = useRef(null);
   const [freshRoastedAnimation, setFreshRoastedAnimation] = useState(null);
   const [artOfBrewingAnimation, setArtOfBrewingAnimation] = useState(null);
@@ -361,7 +370,7 @@ export default function Home() {
                     >
                       <Link
                         href={slide.ctaLink}
-                        className="group relative overflow-hidden rounded-full bg-[var(--lime-green)] px-8 py-4 text-lg font-semibold text-white transition-all duration-300 hover:bg-[var(--lime-green-dark)] hover:scale-105 hover:shadow-lg"
+                        className="group relative overflow-hidden rounded-full bg-[var(--lime-green-ink)] px-8 py-4 text-lg font-semibold text-white transition-all duration-300 hover:bg-[var(--lime-green-ink-dark)] hover:scale-105 hover:shadow-lg"
                       >
                         <span className="relative z-10">{slide.cta}</span>
                         <div className="absolute inset-0 -translate-x-full bg-white/20 transition-transform duration-300 group-hover:translate-x-0"></div>
@@ -475,7 +484,7 @@ export default function Home() {
         </motion.div>
       </section>
 
-      <RetailBeansShowcase variant="home" />
+      <RetailBeansShowcase variant="home" shippingEnabled={shippingEnabled} />
 
       <BeanStampsPromo variant="home" />
 
@@ -758,7 +767,7 @@ export default function Home() {
               href={GOOGLE_REVIEW_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 rounded-xl bg-[var(--lime-green)] px-6 py-4 text-center font-semibold text-white shadow-lg transition-all hover:bg-[var(--lime-green-dark)] hover:shadow-xl active:scale-[0.98]"
+              className="flex items-center justify-center gap-2 rounded-xl bg-[var(--lime-green-ink)] px-6 py-4 text-center font-semibold text-white shadow-lg transition-all hover:bg-[var(--lime-green-ink-dark)] hover:shadow-xl active:scale-[0.98]"
             >
               <svg className="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
                 <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>

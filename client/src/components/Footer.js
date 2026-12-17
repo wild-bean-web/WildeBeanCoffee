@@ -255,9 +255,9 @@ export default function Footer() {
         <div className="mt-8 border-t border-gray-700 pt-8 pb-[60px] text-center text-sm text-gray-400">
           <p className="mb-1">
             &copy; {currentYear} Wild Bean Coffee. All rights reserved.
-            <span className="ml-2 text-xs text-gray-500">v{APP_VERSION}</span>
+            <span className="ml-2 text-xs text-gray-400">v{APP_VERSION}</span>
           </p>
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-gray-400">
             Menu and product images are illustrative only. They may be digitally created, generated, or stock imagery and do not represent actual items.             See{" "}
             <Link href="/terms" className="text-gray-400 underline hover:text-[var(--lime-green)]">
               Terms of Use

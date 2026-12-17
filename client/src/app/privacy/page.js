@@ -240,7 +240,7 @@ export default function PrivacyPolicyPage() {
                     href="https://www.clover.com/privacy-policy"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[var(--lime-green)] hover:underline"
+                    className="text-[var(--lime-green-ink)] underline hover:text-[var(--lime-green-ink-dark)]"
                   >
                     Clover's Privacy Policy
                   </a>
@@ -387,7 +387,7 @@ export default function PrivacyPolicyPage() {
                   Email:{" "}
                   <a
                     href="mailto:info@wildbeancoffeeshop.com"
-                    className="text-[var(--lime-green)] hover:underline"
+                    className="text-[var(--lime-green-ink)] underline hover:text-[var(--lime-green-ink-dark)]"
                   >
                     info@wildbeancoffeeshop.com
                   </a>
@@ -396,7 +396,7 @@ export default function PrivacyPolicyPage() {
                   Phone:{" "}
                   <a
                     href="tel:+12272807062"
-                    className="text-[var(--lime-green)] hover:underline"
+                    className="text-[var(--lime-green-ink)] underline hover:text-[var(--lime-green-ink-dark)]"
                   >
                     +1 227-280-7062
                   </a>
@@ -405,7 +405,7 @@ export default function PrivacyPolicyPage() {
                   Visit our{" "}
                   <Link
                     href="/location"
-                    className="text-[var(--lime-green)] hover:underline"
+                    className="text-[var(--lime-green-ink)] underline hover:text-[var(--lime-green-ink-dark)]"
                   >
                     Location & Hours
                   </Link>{" "}
@@ -429,7 +429,7 @@ export default function PrivacyPolicyPage() {
           <div className="mt-8 flex justify-center">
             <Link
               href="/"
-              className="rounded-full bg-[var(--lime-green)] px-6 py-3 text-white font-semibold transition-colors hover:bg-[var(--lime-green-dark)]"
+              className="rounded-full bg-[var(--lime-green-ink)] px-6 py-3 text-white font-semibold transition-colors hover:bg-[var(--lime-green-ink-dark)]"
             >
               Return to Home
             </Link>

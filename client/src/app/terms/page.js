@@ -143,21 +143,21 @@ export default function TermsOfUsePage() {
                 Wild Bean Coffee wants people with disabilities to be able to use this website. If you hit a barrier, email{" "}
                 <a
                   href="mailto:info@wildbeancoffeeshop.com"
-                  className="text-[var(--lime-green)] underline hover:text-[var(--lime-green-dark)]"
+                  className="text-[var(--lime-green-ink)] underline hover:text-[var(--lime-green-ink-dark)]"
                 >
                   info@wildbeancoffeeshop.com
                 </a>{" "}
                 or call{" "}
                 <a
                   href="tel:+12272807062"
-                  className="text-[var(--lime-green)] underline hover:text-[var(--lime-green-dark)]"
+                  className="text-[var(--lime-green-ink)] underline hover:text-[var(--lime-green-ink-dark)]"
                 >
                   227-280-7062
                 </a>
                 . The full statement is on our{" "}
                 <Link
                   href="/accessibility"
-                  className="text-[var(--lime-green)] underline hover:text-[var(--lime-green-dark)]"
+                  className="text-[var(--lime-green-ink)] underline hover:text-[var(--lime-green-ink-dark)]"
                 >
                   Accessibility
                 </Link>{" "}
@@ -217,7 +217,7 @@ export default function TermsOfUsePage() {
                   href="https://www.clover.com/terms"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[var(--lime-green)] underline hover:text-[var(--lime-green-dark)]"
+                  className="text-[var(--lime-green-ink)] underline hover:text-[var(--lime-green-ink-dark)]"
                 >
                   clover.com/terms
                 </a>{" "}
@@ -226,7 +226,7 @@ export default function TermsOfUsePage() {
                   href="https://www.clover.com/privacy-policy"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[var(--lime-green)] underline hover:text-[var(--lime-green-dark)]"
+                  className="text-[var(--lime-green-ink)] underline hover:text-[var(--lime-green-ink-dark)]"
                 >
                   clover.com/privacy-policy
                 </a>.
@@ -282,7 +282,7 @@ export default function TermsOfUsePage() {
                   Email:{" "}
                   <a
                     href="mailto:info@wildbeancoffeeshop.com"
-                    className="text-[var(--lime-green)] underline hover:text-[var(--lime-green-dark)]"
+                    className="text-[var(--lime-green-ink)] underline hover:text-[var(--lime-green-ink-dark)]"
                   >
                     info@wildbeancoffeeshop.com
                   </a>
@@ -291,12 +291,12 @@ export default function TermsOfUsePage() {
                   Phone:{" "}
                   <a
                     href="tel:+12272807062"
-                    className="text-[var(--lime-green)] underline hover:text-[var(--lime-green-dark)]"
+                    className="text-[var(--lime-green-ink)] underline hover:text-[var(--lime-green-ink-dark)]"
                   >
                     +1 227-280-7062
                   </a>
                 </li>
-                <li>Visit our <Link href="/location" className="text-[var(--lime-green)] underline hover:text-[var(--lime-green-dark)]">Location</Link> page for address, hours, and more contact information</li>
+                <li>Visit our <Link href="/location" className="text-[var(--lime-green-ink)] underline hover:text-[var(--lime-green-ink-dark)]">Location</Link> page for address, hours, and more contact information</li>
               </ul>
               <p className="leading-relaxed">
                 By using our website and online ordering services, you acknowledge that you have read, understood, and agree to be bound by these Terms of Use.
@@ -307,7 +307,7 @@ export default function TermsOfUsePage() {
           <div className="mt-10 border-t border-gray-200 pt-6">
             <Link
               href="/"
-              className="text-[var(--lime-green)] font-medium hover:text-[var(--lime-green-dark)] underline"
+              className="text-[var(--lime-green-ink)] font-medium hover:text-[var(--lime-green-ink-dark)] underline"
             >
               ← Back to Home
             </Link>
