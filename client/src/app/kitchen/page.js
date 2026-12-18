@@ -788,7 +788,7 @@ export default function KitchenDashboard() {
                      handleRetryCheckoutOrder(checkoutIssueModal.checkoutSessionId)
                    }
                    disabled={checkoutActionBusy(checkoutIssueModal.checkoutSessionId)}
-                   className="w-full rounded-xl bg-[var(--lime-green)] px-6 py-3 text-base font-bold text-white transition-all hover:bg-[var(--lime-green-dark)] disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-amber-400 focus:ring-offset-2"
+                   className="w-full rounded-xl bg-[var(--lime-green-ink)] px-6 py-3 text-base font-bold text-white transition-all hover:bg-[var(--lime-green-ink-dark)] disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-amber-400 focus:ring-offset-2"
                  >
                    {checkoutRetryBusyId === checkoutIssueModal.checkoutSessionId
                      ? "Creating order…"
@@ -976,7 +976,7 @@ export default function KitchenDashboard() {
                {!audioInitialized && !audioEnabled ? (
                  <button
                    onClick={handleEnableAudio}
-                   className="w-full rounded-lg bg-[var(--lime-green)] px-4 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-[var(--lime-green-dark)] flex items-center justify-center gap-2"
+                   className="w-full rounded-lg bg-[var(--lime-green-ink)] px-4 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-[var(--lime-green-ink-dark)] flex items-center justify-center gap-2"
                  >
                    <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
@@ -988,7 +988,7 @@ export default function KitchenDashboard() {
                    onClick={toggleAudio}
                    className={`w-full rounded-lg px-4 py-2.5 text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 ${
                      audioEnabled
-                       ? "bg-[var(--lime-green)] text-white hover:bg-[var(--lime-green-dark)]"
+                       ? "bg-[var(--lime-green-ink)] text-white hover:bg-[var(--lime-green-ink-dark)]"
                        : "bg-white/10 text-white/60 hover:bg-white/15"
                    }`}
                  >
@@ -1055,7 +1055,7 @@ export default function KitchenDashboard() {
                {!audioInitialized && !audioEnabled ? (
                  <button
                    onClick={handleEnableAudio}
-                   className="rounded-lg bg-[var(--lime-green)] px-4 py-2 text-sm font-semibold text-white transition-all duration-200 hover:bg-[var(--lime-green-dark)] flex items-center gap-2"
+                   className="rounded-lg bg-[var(--lime-green-ink)] px-4 py-2 text-sm font-semibold text-white transition-all duration-200 hover:bg-[var(--lime-green-ink-dark)] flex items-center gap-2"
                    title="Enable sound alerts"
                  >
                    <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1068,7 +1068,7 @@ export default function KitchenDashboard() {
                    onClick={toggleAudio}
                    className={`rounded-lg px-4 py-2 text-sm font-semibold transition-all duration-200 flex items-center gap-2 ${
                      audioEnabled
-                       ? "bg-[var(--lime-green)] text-white hover:bg-[var(--lime-green-dark)]"
+                       ? "bg-[var(--lime-green-ink)] text-white hover:bg-[var(--lime-green-ink-dark)]"
                        : "bg-white/10 text-white/60 hover:bg-white/15"
                    }`}
                    title={audioEnabled ? "Disable sound alerts" : "Enable sound alerts"}
@@ -1467,7 +1467,7 @@ export default function KitchenDashboard() {
                             type="button"
                             onClick={() => handleRetryCheckoutOrder(alert.checkoutSessionId)}
                             disabled={checkoutActionBusy(alert.checkoutSessionId)}
-                            className="w-full rounded-lg bg-[var(--lime-green)] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--lime-green-dark)] disabled:cursor-not-allowed disabled:opacity-50"
+                            className="w-full rounded-lg bg-[var(--lime-green-ink)] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--lime-green-ink-dark)] disabled:cursor-not-allowed disabled:opacity-50"
                           >
                             {checkoutRetryBusyId === alert.checkoutSessionId
                               ? "Creating order…"
@@ -1554,7 +1554,7 @@ function OrderCard({
         <motion.div
           initial={{ scale: 0 }}
           animate={{ scale: 1 }}
-          className="absolute -right-2 -top-2 rounded-full bg-[var(--lime-green)] px-3 py-1 text-xs font-bold text-white shadow-lg"
+          className="absolute -right-2 -top-2 rounded-full bg-[var(--lime-green-ink)] px-3 py-1 text-xs font-bold text-white shadow-lg"
         >
           NEW
         </motion.div>
@@ -1573,7 +1573,7 @@ function OrderCard({
             <div
               className={`inline-block rounded-full px-3 py-1 text-xs font-semibold ${
                 isReady
-                  ? "bg-[var(--lime-green)] text-white"
+                  ? "bg-[var(--lime-green-ink)] text-white"
                   : order.status === "preparing"
                     ? "bg-yellow-100 text-yellow-800"
                     : "bg-blue-100 text-blue-800"
@@ -1726,7 +1726,7 @@ function OrderCard({
          <button
            onClick={handleMarkPickedUpClick}
            disabled={isMarkingPickedUp}
-           className="w-full rounded-lg bg-[var(--lime-green)] px-4 py-3 font-semibold text-white transition-all duration-200 hover:bg-[var(--lime-green-dark)] disabled:opacity-50 disabled:cursor-not-allowed"
+           className="w-full rounded-lg bg-[var(--lime-green-ink)] px-4 py-3 font-semibold text-white transition-all duration-200 hover:bg-[var(--lime-green-ink-dark)] disabled:opacity-50 disabled:cursor-not-allowed"
          >
            {isMarkingPickedUp ? "Marking..." : "Mark shipped"}
          </button>
@@ -1735,7 +1735,7 @@ function OrderCard({
          <button
            onClick={handleMarkReadyClick}
            disabled={isMarkingReady}
-           className="w-full rounded-lg bg-[var(--lime-green)] px-4 py-3 font-semibold text-white transition-all duration-200 hover:bg-[var(--lime-green-dark)] disabled:opacity-50 disabled:cursor-not-allowed"
+           className="w-full rounded-lg bg-[var(--lime-green-ink)] px-4 py-3 font-semibold text-white transition-all duration-200 hover:bg-[var(--lime-green-ink-dark)] disabled:opacity-50 disabled:cursor-not-allowed"
          >
            {isMarkingReady ? "Marking..." : "Mark Ready for Pickup"}
          </button>

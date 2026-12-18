@@ -218,6 +218,7 @@ export default function SocialMediaGallery() {
           <div className="mt-8 flex items-center justify-center gap-8">
             <motion.a
               href={SOCIAL_MEDIA_LINKS.instagram}
+              aria-label="Wild Bean Coffee on Instagram"
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.15 }}
@@ -238,6 +239,7 @@ export default function SocialMediaGallery() {
 
             <motion.a
               href={SOCIAL_MEDIA_LINKS.facebook}
+              aria-label="Wild Bean Coffee on Facebook"
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.15 }}
@@ -258,6 +260,7 @@ export default function SocialMediaGallery() {
 
             <motion.a
               href={SOCIAL_MEDIA_LINKS.tiktok}
+              aria-label="Wild Bean Coffee on TikTok"
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.15 }}

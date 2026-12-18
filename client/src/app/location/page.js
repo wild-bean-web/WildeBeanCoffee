@@ -41,6 +41,32 @@ export default function LocationPage() {
 
   // Fetch location using custom hook
   const { location: store, loading, error } = useLocation();
+  const businessSchema = useMemo(() => {
+    if (!store?.address1) return null;
+    return {
+      "@context": "https://schema.org",
+      "@type": "CafeOrCoffeeShop",
+      name: store.name || "Wild Bean Coffee",
+      telephone: store.phone || "+1-227-280-7062",
+      email: store.email || "info@wildbeancoffeeshop.com",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: [store.address1, store.address2].filter(Boolean).join(", "),
+        addressLocality: store.city,
+        addressRegion: store.state,
+        postalCode: store.postalCode,
+        addressCountry: store.country || "US",
+      },
+      openingHoursSpecification: (store.hours || [])
+        .filter((day) => !day.closed && day.opens && day.closes)
+        .map((day) => ({
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: day.day,
+          opens: day.opens,
+          closes: day.closes,
+        })),
+    };
+  }, [store]);
 
   // Load Google Review Lottie animation
   useEffect(() => {
@@ -208,6 +234,12 @@ export default function LocationPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
+      {businessSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(businessSchema) }}
+        />
+      )}
       {/* Header - Full Width */}
       <div className="bg-[var(--coffee-brown-very-light)] py-8">
         <div className="mx-auto max-w-6xl px-6">
@@ -239,7 +271,7 @@ export default function LocationPage() {
             transition={{ duration: 0.9, ease: "easeOut" }}
             className="space-y-3 text-center"
           >
-            <p className="text-sm font-semibold uppercase tracking-wider text-[var(--lime-green)]">
+            <p className="text-sm font-semibold uppercase tracking-wider text-[var(--lime-green-ink)]">
               Visit Us
             </p>
             <h1 className="text-4xl font-bold text-[var(--coffee-brown)] sm:text-5xl">
@@ -255,7 +287,7 @@ export default function LocationPage() {
 
       <div className="border-y border-[var(--lime-green)]/30 bg-gradient-to-r from-[var(--coffee-brown)]/10 to-[var(--lime-green)]/10 py-3 px-4 text-center sm:px-6">
         <p className="mx-auto max-w-3xl text-sm font-medium text-[var(--coffee-brown)] sm:text-base">
-          <span className="font-semibold text-[var(--lime-green)]">Now in store:</span> Organic açaí bowls and premium ice cream — chocolate, real vanilla bean, and vegan pistachio. Stop by the cafe to enjoy them with our full menu.
+          <span className="font-semibold text-[var(--lime-green-ink)]">Now in store:</span> Açaí bowls and ice cream — chocolate, vanilla bean, and vegan pistachio. Stop by the cafe to enjoy them with our full menu.
         </p>
       </div>
 
@@ -305,7 +337,7 @@ export default function LocationPage() {
                   {/* Navigation Button Overlay */}
                   <button
                     onClick={handleNavigate}
-                    className="absolute bottom-4 right-4 z-10 flex items-center gap-2 rounded-full bg-[var(--lime-green)] px-4 py-2 text-sm font-semibold text-white shadow-lg transition-all hover:bg-[var(--lime-green-dark)] hover:scale-105 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-[var(--lime-green)] focus:ring-offset-2"
+                    className="absolute bottom-4 right-4 z-10 flex items-center gap-2 rounded-full bg-[var(--lime-green-ink)] px-4 py-2 text-sm font-semibold text-white shadow-lg transition-all hover:bg-[var(--lime-green-ink-dark)] hover:scale-105 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-[var(--lime-green)] focus:ring-offset-2"
                     aria-label="Navigate to store"
                   >
                     <svg
@@ -351,7 +383,7 @@ export default function LocationPage() {
                     </span>
                   </div>
                   {distance && (
-                    <div className="flex items-center gap-2 text-sm font-semibold text-[var(--lime-green)]">
+                    <div className="flex items-center gap-2 text-sm font-semibold text-[var(--lime-green-ink)]">
                       <svg
                         className="h-5 w-5"
                         fill="none"
@@ -396,7 +428,7 @@ export default function LocationPage() {
                   <button
                     type="button"
                     onClick={handleUseMyLocation}
-                    className="w-full rounded-full bg-[var(--lime-green)] px-6 py-3 text-base font-semibold text-white shadow-lg transition-all hover:bg-[var(--lime-green-dark)] hover:shadow-xl hover:scale-105 focus:outline-none focus:ring-2 focus:ring-[var(--lime-green)] focus:ring-offset-2"
+                    className="w-full rounded-full bg-[var(--lime-green-ink)] px-6 py-3 text-base font-semibold text-white shadow-lg transition-all hover:bg-[var(--lime-green-ink-dark)] hover:shadow-xl hover:scale-105 focus:outline-none focus:ring-2 focus:ring-[var(--lime-green)] focus:ring-offset-2"
                   >
                     {distanceLoading ? (
                       <span className="flex items-center justify-center gap-2">
@@ -616,7 +648,7 @@ export default function LocationPage() {
                         {h.closed ? (
                           <span className="text-red-600">Closed</span>
                         ) : (
-                          <span className="font-semibold text-[var(--lime-green)]">
+                          <span className="font-semibold text-[var(--lime-green-ink)]">
                             {formatTime12Hour(h.opens)} -{" "}
                             {formatTime12Hour(h.closes)}
                           </span>
@@ -654,7 +686,7 @@ export default function LocationPage() {
                   href={GOOGLE_REVIEW_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 rounded-xl bg-[var(--lime-green)] px-6 py-4 text-center font-semibold text-white shadow-lg transition-all hover:bg-[var(--lime-green-dark)] hover:shadow-xl active:scale-[0.98]"
+                  className="flex items-center justify-center gap-2 rounded-xl bg-[var(--lime-green-ink)] px-6 py-4 text-center font-semibold text-white shadow-lg transition-all hover:bg-[var(--lime-green-ink-dark)] hover:shadow-xl active:scale-[0.98]"
                 >
                   <svg className="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
                     <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
@@ -671,7 +703,7 @@ export default function LocationPage() {
                   href={store.mapsUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center justify-center gap-2 rounded-xl border-2 border-[var(--lime-green)] bg-white px-6 py-3 text-center font-semibold text-[var(--lime-green)] transition-all hover:bg-[var(--lime-green)] hover:text-white hover:shadow-lg"
+                  className="flex items-center justify-center gap-2 rounded-xl border-2 border-[var(--lime-green)] bg-white px-6 py-3 text-center font-semibold text-[var(--lime-green-ink)] transition-all hover:bg-[var(--lime-green)] hover:text-white hover:shadow-lg"
                 >
                   <svg
                     className="h-5 w-5"

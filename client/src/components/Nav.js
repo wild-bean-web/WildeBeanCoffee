@@ -89,9 +89,9 @@ export default function Nav() {
     const baseClass =
       "text-sm font-medium transition-colors relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:transition-all";
     if (isActive(path)) {
-      return `${baseClass} text-[var(--lime-green)] after:w-full after:bg-[var(--lime-green)]`;
+      return `${baseClass} text-[var(--lime-green-ink)] after:w-full after:bg-[var(--lime-green)]`;
     }
-    return `${baseClass} text-[var(--coffee-brown)] hover:text-[var(--lime-green)] after:w-0 after:bg-[var(--lime-green)] hover:after:w-full`;
+    return `${baseClass} text-[var(--coffee-brown)] hover:text-[var(--lime-green-ink)] after:w-0 after:bg-[var(--lime-green)] hover:after:w-full`;
   };
 
   const beanStampsIcon = (
@@ -107,7 +107,7 @@ export default function Nav() {
 
   const beanStampsPillBase =
     "inline-flex items-center gap-1.5 rounded-full border-2 px-3 py-1.5 font-semibold transition-colors shadow-sm";
-  const beanStampsNavActive = `${beanStampsPillBase} border-[var(--lime-green)] bg-[var(--lime-green)]/15 text-[var(--lime-green)]`;
+  const beanStampsNavActive = `${beanStampsPillBase} border-[var(--lime-green)] bg-[var(--lime-green)]/15 text-[var(--lime-green-ink)]`;
   const beanStampsNavIdle = `${beanStampsPillBase} border-amber-400/70 bg-gradient-to-r from-amber-50 to-lime-50 text-[var(--coffee-brown)] hover:border-[var(--lime-green)] hover:from-lime-50 hover:to-amber-50 hover:shadow`;
 
   const handleSignOutSuccess = (errorMessage) => {
@@ -181,8 +181,8 @@ export default function Nav() {
                 href="/order"
                 className={`rounded-full px-4 py-2 text-center text-sm font-semibold text-white transition-colors ${
                   isActive("/order")
-                    ? "bg-[var(--lime-green-dark)]"
-                    : "bg-[var(--lime-green)] hover:bg-[var(--lime-green-dark)]"
+                    ? "bg-[var(--lime-green-ink-dark)]"
+                    : "bg-[var(--lime-green-ink)] hover:bg-[var(--lime-green-ink-dark)]"
                 }`}
               >
                 {orderNavLabel}
@@ -268,8 +268,8 @@ export default function Nav() {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className={`text-base font-medium transition-colors ${
                   isActive("/")
-                    ? "text-[var(--lime-green)]"
-                    : "text-[var(--coffee-brown)] hover:text-[var(--lime-green)]"
+                    ? "text-[var(--lime-green-ink)]"
+                    : "text-[var(--coffee-brown)] hover:text-[var(--lime-green-ink)]"
                 }`}
               >
                 Home
@@ -279,8 +279,8 @@ export default function Nav() {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className={`text-base font-medium transition-colors ${
                   isActive("/shop")
-                    ? "text-[var(--lime-green)]"
-                    : "text-[var(--coffee-brown)] hover:text-[var(--lime-green)]"
+                    ? "text-[var(--lime-green-ink)]"
+                    : "text-[var(--coffee-brown)] hover:text-[var(--lime-green-ink)]"
                 }`}
               >
                 Shop
@@ -290,8 +290,8 @@ export default function Nav() {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className={`text-base font-medium transition-colors ${
                   isActive("/menu")
-                    ? "text-[var(--lime-green)]"
-                    : "text-[var(--coffee-brown)] hover:text-[var(--lime-green)]"
+                    ? "text-[var(--lime-green-ink)]"
+                    : "text-[var(--coffee-brown)] hover:text-[var(--lime-green-ink)]"
                 }`}
               >
                 Menu
@@ -301,8 +301,8 @@ export default function Nav() {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className={`text-base font-medium transition-colors ${
                   isActive("/location")
-                    ? "text-[var(--lime-green)]"
-                    : "text-[var(--coffee-brown)] hover:text-[var(--lime-green)]"
+                    ? "text-[var(--lime-green-ink)]"
+                    : "text-[var(--coffee-brown)] hover:text-[var(--lime-green-ink)]"
                 }`}
               >
                 Location
@@ -324,8 +324,8 @@ export default function Nav() {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className={`mt-2 rounded-full px-4 py-2 text-center text-base font-semibold text-white transition-colors ${
                   isActive("/order")
-                    ? "bg-[var(--lime-green-dark)]"
-                    : "bg-[var(--lime-green)] hover:bg-[var(--lime-green-dark)]"
+                    ? "bg-[var(--lime-green-ink-dark)]"
+                    : "bg-[var(--lime-green-ink)] hover:bg-[var(--lime-green-ink-dark)]"
                 }`}
               >
                 {orderNavLabel}

@@ -1465,7 +1465,7 @@ function OrderPageContent() {
             <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
               <Link
                 href="/shop"
-                className="rounded-full bg-[var(--lime-green)] px-6 py-3 text-white font-semibold transition-colors hover:bg-[var(--lime-green-dark)]"
+                className="rounded-full bg-[var(--lime-green-ink)] px-6 py-3 text-white font-semibold transition-colors hover:bg-[var(--lime-green-ink-dark)]"
               >
                 Continue Shopping
               </Link>
@@ -1515,7 +1515,7 @@ function OrderPageContent() {
             <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
               <Link
                 href="/menu"
-                className="rounded-full bg-[var(--lime-green)] px-6 py-3 text-white font-semibold transition-colors hover:bg-[var(--lime-green-dark)]"
+                className="rounded-full bg-[var(--lime-green-ink)] px-6 py-3 text-white font-semibold transition-colors hover:bg-[var(--lime-green-ink-dark)]"
               >
                 View Menu
               </Link>
@@ -1592,7 +1592,7 @@ function OrderPageContent() {
             <div className="space-y-3">
               <Link
                 href={`/orders?orderId=${orderId}`}
-                className="block rounded-full bg-[var(--lime-green)] px-6 py-3 text-white font-semibold transition-colors hover:bg-[var(--lime-green-dark)]"
+                className="block rounded-full bg-[var(--lime-green-ink)] px-6 py-3 text-white font-semibold transition-colors hover:bg-[var(--lime-green-ink-dark)]"
               >
                 Track Order
               </Link>
@@ -1724,7 +1724,7 @@ function OrderPageContent() {
                     )}
                   </div>
                   {loyalty?.rewardReady && (
-                    <span className="inline-flex items-center rounded-full bg-[var(--lime-green)] px-3 py-1 text-xs font-bold text-white shadow-sm sm:text-sm">
+                    <span className="inline-flex items-center rounded-full bg-[var(--lime-green-ink)] px-3 py-1 text-xs font-bold text-white shadow-sm sm:text-sm">
                       Reward ready
                     </span>
                   )}
@@ -1790,7 +1790,7 @@ function OrderPageContent() {
                 <div className="mb-4 rounded-xl border-2 border-[var(--lime-green)] bg-[var(--lime-green-light)]/40 px-4 py-3 text-sm text-[var(--coffee-brown)]">
                   <span className="font-semibold">Bean Stamps</span>
                   {loyalty.rewardReady ? (
-                    <span className="ml-2 font-bold text-[var(--lime-green-dark)]">
+                    <span className="ml-2 font-bold text-[var(--lime-green-ink)]">
                       Reward ready — use <strong>Apply reward</strong> on an eligible item before checkout.
                     </span>
                   ) : (
@@ -2026,8 +2026,8 @@ function OrderPageContent() {
                                     }
                                     className={`inline-flex items-center gap-1.5 rounded-lg border-2 px-2.5 py-1.5 text-xs font-semibold transition-colors ${
                                       beanStampsRedeemCartKey === itemKey
-                                        ? "border-[var(--lime-green)] bg-[var(--lime-green)] text-white"
-                                        : "border-[var(--coffee-brown)] text-[var(--coffee-brown)] hover:bg-[var(--lime-green-light)]"
+                                        ? "border-[var(--lime-green)] bg-[var(--lime-green-ink)] text-white"
+                                        : "border-[var(--coffee-brown)] text-[var(--coffee-brown)] hover:bg-[var(--lime-green-ink-dark)]"
                                     }`}
                                   >
                                     {beanStampsRedeemCartKey === itemKey ? (
@@ -2078,7 +2078,7 @@ function OrderPageContent() {
               <div className="mt-6 border-t border-gray-200 pt-4">
                 <div className="space-y-2">
                   {BEAN_STAMPS_ENABLED && beanStampsRedeemCartKey && (
-                    <div className="flex justify-between text-sm text-[var(--lime-green-dark)] font-semibold">
+                    <div className="flex justify-between text-sm text-[var(--lime-green-ink)] font-semibold">
                       <span>Bean Stamps reward</span>
                       <span className="text-right max-w-[65%]">
                         {beanStampsRewardLineName
@@ -2258,7 +2258,7 @@ function OrderPageContent() {
                     </p>
                   )}
                   {isRewardZeroCheckout && (
-                    <p className="text-xs text-center text-[var(--lime-green-dark)] font-medium mt-2">
+                    <p className="text-xs text-center text-[var(--lime-green-ink)] font-medium mt-2">
                       Your Bean Stamps reward covers this order — no payment required.
                     </p>
                   )}
@@ -2297,7 +2297,7 @@ function OrderPageContent() {
                       <button
                         type="button"
                         onClick={() => router.push(checkoutBlock.href)}
-                        className="w-full rounded-full bg-[var(--lime-green)] px-6 py-3 font-semibold text-white hover:bg-[var(--lime-green-dark)]"
+                        className="w-full rounded-full bg-[var(--lime-green-ink)] px-6 py-3 font-semibold text-white hover:bg-[var(--lime-green-ink-dark)]"
                       >
                         {checkoutBlock.kind === "email"
                           ? "Register a new account"
@@ -2561,7 +2561,7 @@ function OrderPageContent() {
                             onClick={() => handleDateSelect(date.value)}
                             className={`w-full px-4 py-2 text-left hover:bg-gray-100 transition-colors ${
                               selectedDate === date.value
-                                ? "bg-[var(--lime-green)] text-white hover:bg-[var(--lime-green-dark)]"
+                                ? "bg-[var(--lime-green-ink)] text-white hover:bg-[var(--lime-green-ink-dark)]"
                                 : "text-[var(--coffee-brown)]"
                             }`}
                           >
@@ -2663,7 +2663,7 @@ function OrderPageContent() {
                                 onClick={() => handleTimeSelect(slot.value)}
                                 className={`w-full px-4 py-2 text-left hover:bg-gray-100 transition-colors ${
                                   selectedTime === slot.value
-                                    ? "bg-[var(--lime-green)] text-white hover:bg-[var(--lime-green-dark)]"
+                                    ? "bg-[var(--lime-green-ink)] text-white hover:bg-[var(--lime-green-ink-dark)]"
                                     : "text-[var(--coffee-brown)]"
                                 }`}
                               >
@@ -2730,7 +2730,7 @@ function OrderPageContent() {
                     <button
                       type="submit"
                       disabled={loading || !selectedDate || !selectedTime}
-                      className="w-full rounded-full bg-[var(--lime-green)] px-6 py-3 text-white font-semibold transition-colors hover:bg-[var(--lime-green-dark)] disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="w-full rounded-full bg-[var(--lime-green-ink)] px-6 py-3 text-white font-semibold transition-colors hover:bg-[var(--lime-green-ink-dark)] disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {adminCompActive
                         ? "Place Order"
@@ -2761,7 +2761,7 @@ function OrderPageContent() {
                           type="button"
                           onClick={handleCreateCheckout}
                           disabled={paymentProcessing || loading}
-                          className="w-full rounded-full bg-[var(--lime-green)] px-6 py-3 text-white font-semibold transition-colors hover:bg-[var(--lime-green-dark)] disabled:opacity-50 disabled:cursor-not-allowed"
+                          className="w-full rounded-full bg-[var(--lime-green-ink)] px-6 py-3 text-white font-semibold transition-colors hover:bg-[var(--lime-green-ink-dark)] disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                           {paymentProcessing ? "Processing..." : "Place Order"}
                         </button>
@@ -2782,7 +2782,7 @@ function OrderPageContent() {
                             type="button"
                             onClick={handleCreateCheckout}
                             disabled={paymentProcessing || loading}
-                            className="w-full rounded-full bg-[var(--lime-green)] px-6 py-3 text-white font-semibold transition-colors hover:bg-[var(--lime-green-dark)] disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="w-full rounded-full bg-[var(--lime-green-ink)] px-6 py-3 text-white font-semibold transition-colors hover:bg-[var(--lime-green-ink-dark)] disabled:opacity-50 disabled:cursor-not-allowed"
                           >
                             {paymentProcessing
                               ? "Processing..."

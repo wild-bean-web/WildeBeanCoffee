@@ -72,8 +72,8 @@ export default function Footer() {
           <div>
             <h3 className="mb-4 text-lg font-semibold">Wild Bean Coffee</h3>
             <p className="text-sm text-gray-300">
-              Premium coffee and handcrafted beverages. Visit us in
-              store or order online for pickup.
+              Coffee, food, and drinks for pickup. Yirgacheffe bags can be
+              shipped.
             </p>
           </div>
           <div>
@@ -120,6 +120,10 @@ export default function Footer() {
                 >
                   Careers
                 </a>
+                <p className="mt-1 text-xs text-gray-400">
+                  Opens a Google Form. Google collects what you submit there.
+                  We do not add you to a marketing list.
+                </p>
               </li>
             </ul>
           </div>
@@ -144,7 +148,15 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="/terms#accessibility"
+                  href="/privacy#cookies"
+                  className="text-gray-300 transition-colors hover:text-[var(--lime-green)]"
+                >
+                  Cookie Policy
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/accessibility"
                   className="text-gray-300 transition-colors hover:text-[var(--lime-green)]"
                 >
                   Accessibility
@@ -154,6 +166,12 @@ export default function Footer() {
           </div>
           <div>
             <h3 className="mb-4 text-lg font-semibold">Contact</h3>
+            <p className="mb-2 text-sm text-gray-300">
+              1532 Rockville Pike, Rockville, MD 20852
+            </p>
+            <p className="mb-2 text-sm text-gray-300">
+              Mon–Sat 7 AM–6 PM, Sun 8 AM–6 PM
+            </p>
             <p className="mb-2 text-sm text-gray-300">
               <a href="tel:+12272807062" className="transition-colors hover:text-[var(--lime-green)]">
                 +1 227-280-7062
@@ -237,9 +255,9 @@ export default function Footer() {
         <div className="mt-8 border-t border-gray-700 pt-8 pb-[60px] text-center text-sm text-gray-400">
           <p className="mb-1">
             &copy; {currentYear} Wild Bean Coffee. All rights reserved.
-            <span className="ml-2 text-xs text-gray-500">v{APP_VERSION}</span>
+            <span className="ml-2 text-xs text-gray-400">v{APP_VERSION}</span>
           </p>
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-gray-400">
             Menu and product images are illustrative only. They may be digitally created, generated, or stock imagery and do not represent actual items.             See{" "}
             <Link href="/terms" className="text-gray-400 underline hover:text-[var(--lime-green)]">
               Terms of Use

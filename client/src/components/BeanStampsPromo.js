@@ -80,7 +80,7 @@ export default function BeanStampsPromo({ variant = "menu" }) {
                 {user ? (
                   <Link
                     href={cardHref}
-                    className="inline-flex items-center justify-center rounded-full bg-[var(--lime-green)] px-6 py-3 text-center text-sm font-bold text-white shadow-md transition hover:bg-[var(--lime-green-dark)] hover:shadow-lg"
+                    className="inline-flex items-center justify-center rounded-full bg-[var(--lime-green-ink)] px-6 py-3 text-center text-sm font-bold text-white shadow-md transition hover:bg-[var(--lime-green-ink-dark)] hover:shadow-lg"
                   >
                     View my Bean Stamps
                   </Link>
@@ -88,7 +88,7 @@ export default function BeanStampsPromo({ variant = "menu" }) {
                   <>
                     <Link
                       href={joinHref}
-                      className="inline-flex items-center justify-center rounded-full bg-[var(--lime-green)] px-6 py-3 text-center text-sm font-bold text-white shadow-md transition hover:bg-[var(--lime-green-dark)] hover:shadow-lg"
+                      className="inline-flex items-center justify-center rounded-full bg-[var(--lime-green-ink)] px-6 py-3 text-center text-sm font-bold text-white shadow-md transition hover:bg-[var(--lime-green-ink-dark)] hover:shadow-lg"
                     >
                       Join free &amp; start earning
                     </Link>
@@ -152,7 +152,7 @@ export default function BeanStampsPromo({ variant = "menu" }) {
           <div className="flex w-full shrink-0 flex-col gap-4 border-t border-[var(--coffee-brown)]/10 pt-5 sm:gap-3 sm:border-t-0 sm:pt-0 lg:w-auto lg:max-w-[20rem] lg:items-end lg:self-start">
             <Link
               href={joinHref}
-              className="inline-flex min-h-[3rem] w-full items-center justify-center rounded-full bg-[var(--lime-green)] px-6 text-center text-sm font-bold text-white transition hover:bg-[var(--lime-green-dark)] lg:min-h-0 lg:w-auto lg:px-7 lg:py-3"
+              className="inline-flex min-h-[3rem] w-full items-center justify-center rounded-full bg-[var(--lime-green-ink)] px-6 text-center text-sm font-bold text-white transition hover:bg-[var(--lime-green-ink-dark)] lg:min-h-0 lg:w-auto lg:px-7 lg:py-3"
             >
               Sign up free
             </Link>
@@ -199,7 +199,7 @@ export default function BeanStampsPromo({ variant = "menu" }) {
             />
           </span>
           <div className="min-w-0">
-            <p className="text-xs font-bold uppercase tracking-wide text-[var(--lime-green-dark)]">
+            <p className="text-xs font-bold uppercase tracking-wide text-[var(--lime-green-ink)]">
               Bean Stamps rewards
             </p>
             <p className="mt-1 text-sm leading-relaxed text-[var(--coffee-brown)] sm:text-base">
@@ -230,7 +230,7 @@ export default function BeanStampsPromo({ variant = "menu" }) {
               <>
                 <Link
                   href={joinHref}
-                  className="inline-flex min-h-[2.875rem] w-full flex-1 items-center justify-center whitespace-nowrap rounded-full bg-[var(--lime-green)] px-6 py-2.5 text-center text-sm font-bold leading-none text-white transition hover:bg-[var(--lime-green-dark)] sm:w-auto sm:min-h-[2.75rem] sm:flex-initial"
+                  className="inline-flex min-h-[2.875rem] w-full flex-1 items-center justify-center whitespace-nowrap rounded-full bg-[var(--lime-green-ink)] px-6 py-2.5 text-center text-sm font-bold leading-none text-white transition hover:bg-[var(--lime-green-ink-dark)] sm:w-auto sm:min-h-[2.75rem] sm:flex-initial"
                 >
                   Join free
                 </Link>
@@ -243,7 +243,7 @@ export default function BeanStampsPromo({ variant = "menu" }) {
               </>
             )}
           </div>
-          <p className="text-center text-[0.7rem] leading-relaxed text-[var(--coffee-brown)]/60 sm:text-right">
+          <p className="text-center text-[0.7rem] leading-relaxed text-[var(--coffee-brown)]/75 sm:text-right">
             <Link href="/rewards/terms" className="underline underline-offset-2 hover:text-[var(--lime-green-dark)]">
               See program terms
             </Link>

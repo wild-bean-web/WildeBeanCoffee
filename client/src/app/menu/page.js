@@ -173,7 +173,7 @@ function CoffeeSubsectionDivider({ label, variant }) {
           <span
             className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${
               isShaken
-                ? "bg-[var(--lime-green)]/15 text-[var(--lime-green)]"
+                ? "bg-[var(--lime-green)]/15 text-[var(--lime-green-ink)]"
                 : "bg-[var(--coffee-brown)]/10 text-[var(--coffee-brown)]"
             }`}
           >
@@ -182,7 +182,7 @@ function CoffeeSubsectionDivider({ label, variant }) {
           <h4
             className={`text-sm font-extrabold uppercase tracking-[0.14em] sm:text-[15px] ${
               isShaken
-                ? "text-[var(--lime-green)]"
+                ? "text-[var(--lime-green-ink)]"
                 : "text-[var(--coffee-brown)]"
             }`}
           >
@@ -269,8 +269,8 @@ function AddToCartControl({
         }}
         className={
           isRow
-            ? "rounded-full border border-[var(--lime-green)] bg-white px-4 py-1.5 text-xs font-semibold text-[var(--lime-green)] transition-colors hover:bg-[var(--lime-green)] hover:text-white"
-            : "w-full rounded-full bg-[var(--lime-green)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--lime-green-dark)]"
+            ? "rounded-full border border-[var(--lime-green)] bg-white px-4 py-1.5 text-xs font-semibold text-[var(--lime-green-ink)] transition-colors hover:bg-[var(--lime-green-ink)] hover:text-white"
+            : "w-full rounded-full bg-[var(--lime-green-ink)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--lime-green-ink-dark)]"
         }
       >
         {isRow ? "Add" : cardLabel}
@@ -481,7 +481,7 @@ function MenuItemCard({
       <div className="flex flex-1 flex-col p-4">
         <div className="mb-3 flex items-start justify-between">
           <div className="flex-1">
-            <h3 className="mb-1 text-lg font-semibold text-[var(--lime-green)]">
+            <h3 className="mb-1 text-lg font-semibold text-[var(--lime-green-ink)]">
               {item.name}
             </h3>
             <p className="text-sm text-gray-600">{item.description}</p>
@@ -815,7 +815,7 @@ function MenuPageContent() {
           <ErrorDisplay message={`Error: ${error}`} />
           <button
             onClick={() => window.location.reload()}
-            className="mt-4 rounded-full bg-[var(--lime-green)] px-6 py-2 text-white hover:bg-[var(--lime-green-dark)]"
+            className="mt-4 rounded-full bg-[var(--lime-green-ink)] px-6 py-2 text-white hover:bg-[var(--lime-green-ink-dark)]"
           >
             Retry
           </button>
@@ -890,7 +890,7 @@ function MenuPageContent() {
                 type="button"
                 className={`min-h-[2.75rem] rounded-full px-4 py-2 text-sm font-medium transition-colors sm:min-h-0 sm:px-5 sm:py-2.5 ${
                   !menuQueryActive && selectedSection === ""
-                    ? "bg-[var(--lime-green)] text-white"
+                    ? "bg-[var(--lime-green-ink)] text-white"
                     : "bg-white text-[var(--coffee-brown)] hover:bg-gray-100"
                 }`}
               >
@@ -903,7 +903,7 @@ function MenuPageContent() {
                   onClick={() => chooseSection(section)}
                   className={`min-h-[2.75rem] rounded-full px-4 py-2 text-sm font-medium transition-colors sm:min-h-0 sm:px-5 sm:py-2.5 ${
                     !menuQueryActive && selectedSection === section
-                      ? "bg-[var(--lime-green)] text-white"
+                      ? "bg-[var(--lime-green-ink)] text-white"
                       : "bg-white text-[var(--coffee-brown)] hover:bg-gray-100"
                   }`}
                 >
@@ -919,11 +919,11 @@ function MenuPageContent() {
       <div className="border-y border-[var(--lime-green)]/30 bg-gradient-to-r from-[var(--coffee-brown)]/10 to-[var(--lime-green)]/10 py-3 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto flex max-w-4xl flex-col gap-2.5 text-center sm:gap-3">
           <p className="text-sm font-medium leading-relaxed text-[var(--coffee-brown)] sm:text-base">
-            <span className="font-semibold text-[var(--lime-green)]">Our coffee:</span>{" "}
-            Yirgacheffe — specialty Ethiopian Arabica from high-altitude farms; bright, light-bodied, with floral jasmine, citrus &amp; bergamot, and fruit notes. Our house bean for drinks at the cafe.
+            <span className="font-semibold text-[var(--lime-green-ink)]">Our coffee:</span>{" "}
+            Yirgacheffe — Ethiopian Arabica. Bright and light-bodied, with floral jasmine, citrus and bergamot, and fruit notes. Our house bean for drinks at the cafe.
           </p>
           <p className="text-sm font-medium leading-relaxed text-[var(--coffee-brown)] sm:text-base">
-            <span className="font-semibold text-[var(--lime-green)]">In store:</span>{" "}
+            <span className="font-semibold text-[var(--lime-green-ink)]">In store:</span>{" "}
             Villa Dolce gelato favorites including Tiramisu, Madagascar Vanilla Bean, and Dark Chocolate. Our Tiramisu Affogato is served with a double shot of espresso.
           </p>
         </div>
@@ -1086,7 +1086,7 @@ function MenuPageContent() {
                   </div>
                   <Link
                     href={selectedSection ? `/order?fromSection=${encodeURIComponent(selectedSection)}` : "/order"}
-                    className="rounded-full bg-[var(--lime-green)] px-6 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[var(--lime-green-dark)] hover:shadow-md active:scale-95"
+                    className="rounded-full bg-[var(--lime-green-ink)] px-6 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[var(--lime-green-ink-dark)] hover:shadow-md active:scale-95"
                   >
                     Checkout
                   </Link>
@@ -1259,7 +1259,7 @@ function MenuPageContent() {
                             Not available for online order — selection varies daily.
                           </p>
                         ) : (
-                        <p className="text-sm text-[var(--lime-green)]">
+                        <p className="text-sm text-[var(--lime-green-ink)]">
                           ✓ Available
                         </p>
                         )
@@ -1275,7 +1275,7 @@ function MenuPageContent() {
                       (selectedMenuItem.modifierGroups && selectedMenuItem.modifierGroups.length > 0) || getCartQuantity(selectedMenuItem._id) === 0 ? (
                         <button
                           onClick={() => handleAddToCartClick(selectedMenuItem)}
-                          className="rounded-full bg-[var(--lime-green)] px-8 py-3 text-lg font-semibold text-white transition-colors hover:bg-[var(--lime-green-dark)]"
+                          className="rounded-full bg-[var(--lime-green-ink)] px-8 py-3 text-lg font-semibold text-white transition-colors hover:bg-[var(--lime-green-ink-dark)]"
                         >
                           {getAddToCartLabel(selectedMenuItem)}
                         </button>

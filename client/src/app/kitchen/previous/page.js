@@ -189,7 +189,7 @@ export default function PreviousKitchenOrders() {
             ) : (
               <button
                 onClick={handleShowAll}
-                className="rounded-lg bg-[var(--lime-green)] px-4 py-2 text-sm font-semibold text-white transition-all duration-200 hover:bg-[var(--lime-green-dark)]"
+                className="rounded-lg bg-[var(--lime-green-ink)] px-4 py-2 text-sm font-semibold text-white transition-all duration-200 hover:bg-[var(--lime-green-ink-dark)]"
               >
                 Show All Orders
               </button>

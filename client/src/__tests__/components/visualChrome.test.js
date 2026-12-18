@@ -87,7 +87,7 @@ describe("App chrome", () => {
     const { rerender } = render(<AppChrome>Home</AppChrome>);
     expect(screen.getByText("Site nav")).toBeInTheDocument();
     expect(screen.getByText("Site footer")).toBeInTheDocument();
-    expect(screen.getByText("Cookie notice")).toBeInTheDocument();
+    expect(screen.queryByText("Cookie notice")).not.toBeInTheDocument();
     expect(screen.getByText("Home")).toBeInTheDocument();
 
     usePathname.mockReturnValue("/digitalmenu/coffee");

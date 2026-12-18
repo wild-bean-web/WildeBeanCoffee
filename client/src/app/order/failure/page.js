@@ -44,7 +44,7 @@ function OrderFailureContent() {
           <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
             <Link
               href="/order"
-              className="rounded-full bg-[var(--lime-green)] px-6 py-3 text-white font-semibold transition-colors hover:bg-[var(--lime-green-dark)]"
+              className="rounded-full bg-[var(--lime-green-ink)] px-6 py-3 text-white font-semibold transition-colors hover:bg-[var(--lime-green-ink-dark)]"
             >
               Try Again
             </Link>

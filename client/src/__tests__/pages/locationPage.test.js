@@ -83,6 +83,9 @@ describe("Location page", () => {
 
     expect(screen.getByRole("heading", { name: "Wild Bean Coffee" })).toBeInTheDocument();
     expect(screen.getAllByText(/1532 Rockville Pike/).length).toBeGreaterThan(0);
+    expect(document.querySelector('script[type="application/ld+json"]')?.textContent).toContain(
+      "CafeOrCoffeeShop",
+    );
     expect(screen.getByRole("link", { name: "2272807062" })).toHaveAttribute("href", "tel:2272807062");
     expect(screen.getByRole("link", { name: "info@wildbeancoffeeshop.com" })).toHaveAttribute(
       "href",

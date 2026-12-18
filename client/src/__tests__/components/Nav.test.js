@@ -98,7 +98,7 @@ describe('Nav', () => {
     render(<Nav />)
 
     const homeLink = screen.getAllByText('Home')[0]
-    expect(homeLink).toHaveClass('text-[var(--lime-green)]')
+    expect(homeLink).toHaveClass('text-[var(--lime-green-ink)]')
   })
 
   it('highlights active link for shop page', () => {
@@ -106,7 +106,7 @@ describe('Nav', () => {
     render(<Nav />)
 
     const shopLink = screen.getAllByText('Shop')[0]
-    expect(shopLink).toHaveClass('text-[var(--lime-green)]')
+    expect(shopLink).toHaveClass('text-[var(--lime-green-ink)]')
   })
 
   it('highlights active link for menu page', () => {
@@ -114,7 +114,7 @@ describe('Nav', () => {
     render(<Nav />)
 
     const menuLink = screen.getAllByText('Menu')[0]
-    expect(menuLink).toHaveClass('text-[var(--lime-green)]')
+    expect(menuLink).toHaveClass('text-[var(--lime-green-ink)]')
   })
 
   it('has correct hrefs for all links', () => {

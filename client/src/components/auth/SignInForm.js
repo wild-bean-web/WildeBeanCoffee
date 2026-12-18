@@ -171,7 +171,7 @@ export default function SignInForm({ onSuccess, onError, switchToSignUp, switchT
       <button
         type="submit"
         disabled={loading}
-        className="w-full rounded-lg bg-[var(--lime-green)] px-6 py-3 text-white font-semibold transition-all hover:bg-[var(--lime-green-dark)] disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full rounded-lg bg-[var(--lime-green-ink)] px-6 py-3 text-white font-semibold transition-all hover:bg-[var(--lime-green-ink-dark)] disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {loading ? "Signing In..." : "Sign In"}
       </button>

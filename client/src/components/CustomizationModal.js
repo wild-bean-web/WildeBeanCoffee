@@ -87,16 +87,21 @@ function useDropdown() {
       if (!containerRef.current?.contains(event.target)) setOpen(false);
     };
     const handleKeyDown = (event) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        event.stopImmediatePropagation();
+        setOpen(false);
+      }
     };
 
     document.addEventListener("mousedown", handlePointerDown);
     document.addEventListener("touchstart", handlePointerDown);
-    document.addEventListener("keydown", handleKeyDown);
+    // Capture phase runs before the modal's own Escape handler, so Escape
+    // closes only the open dropdown and leaves the modal open.
+    document.addEventListener("keydown", handleKeyDown, { capture: true });
     return () => {
       document.removeEventListener("mousedown", handlePointerDown);
       document.removeEventListener("touchstart", handlePointerDown);
-      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("keydown", handleKeyDown, { capture: true });
     };
   }, [open]);
 
@@ -591,6 +596,46 @@ export default function CustomizationModal({
   const [selectedModifiers, setSelectedModifiers] = useState({});
   const [modifierQuantities, setModifierQuantities] = useState({}); // Store quantities for each selected option
   const [validationErrors, setValidationErrors] = useState({});
+  const dialogRef = useRef(null);
+  const closeButtonRef = useRef(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const previouslyFocused = document.activeElement;
+    closeButtonRef.current?.focus();
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onCloseRef.current();
+        return;
+      }
+      if (event.key !== "Tab" || !dialogRef.current) return;
+      const items = Array.from(
+        dialogRef.current.querySelectorAll(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      );
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      if (previouslyFocused && typeof previouslyFocused.focus === "function") {
+        previouslyFocused.focus();
+      }
+    };
+  }, [isOpen]);
 
   // Initialize modifiers from existing cart item or reset with defaults
   useEffect(() => {
@@ -1043,6 +1088,10 @@ export default function CustomizationModal({
           onClick={onClose}
         >
           <motion.div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="customize-item-title"
             initial={{ y: "100%", opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: "100%", opacity: 0 }}
@@ -1054,7 +1103,7 @@ export default function CustomizationModal({
             <div className="sticky top-0 bg-white border-b border-gray-200 px-4 sm:px-6 py-4 z-10">
               <div className="flex items-center justify-between">
                 <div className="flex-1">
-                  <h2 className="text-xl font-bold text-gray-900">
+                  <h2 id="customize-item-title" className="text-xl font-bold text-gray-900">
                     {menuItem.name}
                   </h2>
                   {menuItem.description && (
@@ -1064,6 +1113,8 @@ export default function CustomizationModal({
                   )}
                 </div>
                 <button
+                  ref={closeButtonRef}
+                  type="button"
                   onClick={onClose}
                   className="ml-4 p-2 hover:bg-gray-100 rounded-full transition-colors"
                   aria-label="Close"
@@ -1476,7 +1527,7 @@ export default function CustomizationModal({
               <button
                 onClick={handleAddToCart}
                 disabled={!canAddToCart || !canOrderOnline}
-                className="w-full rounded-lg bg-[var(--lime-green)] px-6 py-3 text-white font-semibold hover:bg-[var(--lime-green-dark)] transition-colors shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full rounded-lg bg-[var(--lime-green-ink)] px-6 py-3 text-white font-semibold hover:bg-[var(--lime-green-ink-dark)] transition-colors shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {existingCartItem ? "Update Cart" : "Add to Cart"}
               </button>

@@ -150,10 +150,14 @@ function ProfileSettingsContent() {
           </p>
         )}
 
+        <p className="mb-3 text-sm text-gray-600">
+          Saving updates the name and phone we use for your orders. We do not
+          use this form for marketing.
+        </p>
         <button
           type="submit"
           disabled={!canSave || saving}
-          className="w-full rounded-full bg-[var(--lime-green)] px-6 py-3 font-semibold text-white transition-colors hover:bg-[var(--lime-green-dark)] disabled:cursor-not-allowed disabled:opacity-50"
+          className="w-full rounded-full bg-[var(--lime-green-ink)] px-6 py-3 font-semibold text-white transition-colors hover:bg-[var(--lime-green-ink-dark)] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {saving ? "Saving..." : "Save"}
         </button>

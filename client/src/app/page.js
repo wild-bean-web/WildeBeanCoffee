@@ -13,6 +13,7 @@ import Lottie from "lottie-react";
 import SocialMediaGallery from "@/components/SocialMediaGallery";
 import BeanStampsPromo from "@/components/BeanStampsPromo";
 import RetailBeansShowcase from "@/components/RetailBeansShowcase";
+import { shippingApi } from "@/lib/api";
 import { GRAND_OPENING_DATE, getGrandOpeningLabel, GOOGLE_REVIEW_URL } from "@/lib/constants";
 
 function getTimeLeft(now) {
@@ -29,6 +30,14 @@ export default function Home() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [prevSlide, setPrevSlide] = useState(0);
   const [direction, setDirection] = useState(1);
+  const [shippingEnabled, setShippingEnabled] = useState(false);
+
+  useEffect(() => {
+    shippingApi
+      .getOffer()
+      .then((offer) => setShippingEnabled(Boolean(offer?.enabled)))
+      .catch(() => setShippingEnabled(false));
+  }, []);
   const heroRef = useRef(null);
   const [freshRoastedAnimation, setFreshRoastedAnimation] = useState(null);
   const [artOfBrewingAnimation, setArtOfBrewingAnimation] = useState(null);
@@ -99,9 +108,9 @@ export default function Home() {
     {
       id: 1,
       title: "Wild Bean Coffee",
-      subtitle: "Premium Coffee & Handcrafted Beverages",
+      subtitle: "Coffee and handcrafted drinks",
       description:
-        "Experience the perfect blend of quality beans and artisanal craftsmanship.",
+        "Coffee, drinks, and food from our Rockville cafe.",
       cta: "View Menu",
       ctaLink: "/menu",
       cta2: "Order Online",
@@ -110,8 +119,8 @@ export default function Home() {
     },
     {
       id: 2,
-      title: "Premium Coffee Beans",
-      subtitle: "Ethiopian Yirgacheffe · Fresh Roasted Whole Beans",
+      title: "Coffee Beans",
+      subtitle: "Ethiopian Yirgacheffe · Whole Beans",
       description:
         "Take home our single-origin Arabica as whole beans — 12 oz bags in store for $17.53.",
       cta: "Browse Shop",
@@ -137,7 +146,7 @@ export default function Home() {
       title: "Visit Our Cafe",
       subtitle: "Experience the Atmosphere",
       description:
-        "Come visit us at 1532 Rockville Pike for an unforgettable coffee experience.",
+        "Come visit us at 1532 Rockville Pike.",
       cta: "Get Directions",
       ctaLink: "/location",
       cta2: "Order Online",
@@ -361,7 +370,7 @@ export default function Home() {
                     >
                       <Link
                         href={slide.ctaLink}
-                        className="group relative overflow-hidden rounded-full bg-[var(--lime-green)] px-8 py-4 text-lg font-semibold text-white transition-all duration-300 hover:bg-[var(--lime-green-dark)] hover:scale-105 hover:shadow-lg"
+                        className="group relative overflow-hidden rounded-full bg-[var(--lime-green-ink)] px-8 py-4 text-lg font-semibold text-white transition-all duration-300 hover:bg-[var(--lime-green-ink-dark)] hover:scale-105 hover:shadow-lg"
                       >
                         <span className="relative z-10">{slide.cta}</span>
                         <div className="absolute inset-0 -translate-x-full bg-white/20 transition-transform duration-300 group-hover:translate-x-0"></div>
@@ -475,7 +484,7 @@ export default function Home() {
         </motion.div>
       </section>
 
-      <RetailBeansShowcase variant="home" />
+      <RetailBeansShowcase variant="home" shippingEnabled={shippingEnabled} />
 
       <BeanStampsPromo variant="home" />
 
@@ -511,9 +520,9 @@ export default function Home() {
               <h3 className="text-xl font-bold text-[var(--lime-green)] sm:text-2xl">
                 Yirgacheffe
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-white/90 sm:text-base">
-                Specialty Arabica from high-altitude farms (1,700–2,200+ m) in southern Ethiopia — bright, fragrant, and light-bodied. Look for floral jasmine, citrus and bergamot acidity, and fruit notes like blueberry and peach. We use it as our house coffee for every drink at the cafe — and 12 oz bags of freshly roasted whole beans are available in store for $17.53.
-              </p>
+            <p className="mt-2 text-sm leading-relaxed text-white/90 sm:text-base">
+              Ethiopian Yirgacheffe. Bright and light-bodied, with floral, citrus, and fruit notes. We use it as our house coffee, and 12 oz bags are $17.53 in the store.
+            </p>
             </motion.div>
             <motion.div
               initial={{ opacity: 0, y: 16 }}
@@ -526,7 +535,7 @@ export default function Home() {
                 Vegan Bowl &amp; Signature Bowl
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-white/90 sm:text-base">
-                Our Vegan Bowl is packed with fruit-forward ingredients, healthy fats, and fiber-rich toppings for clean energy and a satisfying finish. Our Signature Bowl adds a balanced mix of fruit, granola, and nutrient-dense add-ons for a wholesome, feel-good meal any time of day.
+                Our Vegan Bowl is a fruit bowl with toppings. Our Signature Bowl adds fruit and granola.
               </p>
             </motion.div>
             <motion.div
@@ -540,7 +549,7 @@ export default function Home() {
                 Villa Dolce Gelato
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-white/90 sm:text-base">
-                We now serve premium Villa Dolce gelato in customer favorites like Tiramisu, Madagascar Vanilla Bean, and Dark Chocolate. Try our Tiramisu Affogato: creamy tiramisu gelato served with a double shot of espresso for the perfect rich-and-bold dessert experience.
+                We serve Villa Dolce gelato in Tiramisu, Madagascar Vanilla Bean, and Dark Chocolate. The Tiramisu Affogato is tiramisu gelato with a double shot of espresso.
               </p>
             </motion.div>
           </div>
@@ -611,7 +620,7 @@ export default function Home() {
                 icon: "/animations/fresh-roasted.json",
                 title: "Roasted Fresh In House",
                 description:
-                  "We roast our Ethiopian single-origin coffee in house, so every cup is fresh and full of flavor.",
+                  "We roast our Ethiopian coffee in house.",
                 enterFrom: "left", // From left side of screen
               },
               {
@@ -758,7 +767,7 @@ export default function Home() {
               href={GOOGLE_REVIEW_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 rounded-xl bg-[var(--lime-green)] px-6 py-4 text-center font-semibold text-white shadow-lg transition-all hover:bg-[var(--lime-green-dark)] hover:shadow-xl active:scale-[0.98]"
+              className="flex items-center justify-center gap-2 rounded-xl bg-[var(--lime-green-ink)] px-6 py-4 text-center font-semibold text-white shadow-lg transition-all hover:bg-[var(--lime-green-ink-dark)] hover:shadow-xl active:scale-[0.98]"
             >
               <svg className="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
                 <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>

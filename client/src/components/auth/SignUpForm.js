@@ -347,7 +347,7 @@ export default function SignUpForm({ onSuccess, onError, switchToSignIn }) {
               <button
                 type="submit"
                 disabled={sendingCode}
-                className="w-full rounded-lg bg-[var(--lime-green)] px-6 py-3 text-white font-semibold transition-all hover:bg-[var(--lime-green-dark)] disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full rounded-lg bg-[var(--lime-green-ink)] px-6 py-3 text-white font-semibold transition-all hover:bg-[var(--lime-green-ink-dark)] disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {sendingCode ? "Sending Code..." : "Send Verification Code"}
               </button>
@@ -420,7 +420,7 @@ export default function SignUpForm({ onSuccess, onError, switchToSignIn }) {
               <button
                 type="submit"
                 disabled={verifyingCode || verificationCode.length !== 6}
-                className="w-full rounded-lg bg-[var(--lime-green)] px-6 py-3 text-white font-semibold transition-all hover:bg-[var(--lime-green-dark)] disabled:opacity-50 disabled:cursor-not-allowed mb-3"
+                className="w-full rounded-lg bg-[var(--lime-green-ink)] px-6 py-3 text-white font-semibold transition-all hover:bg-[var(--lime-green-ink-dark)] disabled:opacity-50 disabled:cursor-not-allowed mb-3"
               >
                 {verifyingCode ? "Verifying..." : "Verify Code"}
               </button>
@@ -656,11 +656,15 @@ export default function SignUpForm({ onSuccess, onError, switchToSignIn }) {
               )}
             </div>
 
-            {/* Submit Button */}
+            <p className="mb-3 text-sm text-gray-600">
+              Creating an account saves your name, email, phone, and password so
+              you can sign in and place orders. We do not use this form for
+              marketing.
+            </p>
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-lg bg-[var(--lime-green)] px-6 py-3 text-white font-semibold transition-all hover:bg-[var(--lime-green-dark)] disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full rounded-lg bg-[var(--lime-green-ink)] px-6 py-3 text-white font-semibold transition-all hover:bg-[var(--lime-green-ink-dark)] disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? "Creating Account..." : "Sign Up"}
             </button>
