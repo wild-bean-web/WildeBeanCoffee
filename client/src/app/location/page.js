@@ -11,6 +11,11 @@ import { locationApi } from "@/lib/api";
 import { GOOGLE_REVIEW_URL } from "@/lib/constants";
 import LoadingSpinner from "@/components/LoadingSpinner";
 import ErrorDisplay from "@/components/ErrorDisplay";
+import { useHolidayTheme } from "@/context/HolidayThemeContext";
+
+import { useHolidayModule } from "@/lib/useHolidayModule";
+
+const loadHolidayLocationBits = async () => (await import("@/components/holiday/HolidayPageBits")).HolidayLocationBits;
 
 const Map = dynamic(() => import("pigeon-maps").then((m) => m.Map), {
   ssr: false,
@@ -31,6 +36,8 @@ const formatTime12Hour = (time24) => {
 
 export default function LocationPage() {
   const router = useRouter();
+  const { enabled: holidayOn } = useHolidayTheme();
+  const HolidayLocationBits = useHolidayModule(loadHolidayLocationBits);
   const [userCoords, setUserCoords] = useState(null);
   const [distance, setDistance] = useState(null);
   const [geoError, setGeoError] = useState(null);
@@ -306,9 +313,11 @@ export default function LocationPage() {
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.9, delay: 0.2, ease: "easeOut" }}
-                className="overflow-hidden rounded-2xl border-2 border-gray-200 bg-white shadow-lg transition-shadow hover:shadow-xl"
+                className={`${holidayOn ? "relative " : ""}overflow-hidden rounded-2xl border-2 border-gray-200 bg-white shadow-lg transition-shadow hover:shadow-xl`}
               >
                 <div className="relative h-[400px] w-full">
+                  {/* eslint-disable-next-line react-hooks/static-components */}
+                  {HolidayLocationBits ? <HolidayLocationBits /> : null}
                   <Map
                     height={400}
                     center={center}
@@ -618,7 +627,7 @@ export default function LocationPage() {
               </div>
 
               {/* Hours Card */}
-              <div className="rounded-xl border-2 border-gray-200 bg-white p-6 shadow-md transition-shadow hover:shadow-lg">
+              <div className={`rounded-xl border-2 border-gray-200 bg-white p-6 shadow-md transition-shadow hover:shadow-lg ${holidayOn ? "holiday-hours-snow" : ""}`}>
                 <h2 className="mb-4 flex items-center gap-2 text-xl font-bold text-[var(--coffee-brown)]">
                   <svg
                     className="h-6 w-6 text-[var(--lime-green)]"

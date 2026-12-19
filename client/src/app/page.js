@@ -14,6 +14,10 @@ import SocialMediaGallery from "@/components/SocialMediaGallery";
 import BeanStampsPromo from "@/components/BeanStampsPromo";
 import RetailBeansShowcase from "@/components/RetailBeansShowcase";
 import { shippingApi } from "@/lib/api";
+import { useHolidayModule } from "@/lib/useHolidayModule";
+
+const loadHolidayHome = () => import("@/components/holiday/HolidayHome");
+const loadHolidaySleigh = async () => (await import("@/components/holiday/HolidayHome")).HolidaySleigh;
 import { GRAND_OPENING_DATE, getGrandOpeningLabel, GOOGLE_REVIEW_URL } from "@/lib/constants";
 
 function getTimeLeft(now) {
@@ -39,6 +43,8 @@ export default function Home() {
       .catch(() => setShippingEnabled(false));
   }, []);
   const heroRef = useRef(null);
+  const HolidayHome = useHolidayModule(loadHolidayHome);
+  const HolidaySleigh = useHolidayModule(loadHolidaySleigh);
   const [freshRoastedAnimation, setFreshRoastedAnimation] = useState(null);
   const [artOfBrewingAnimation, setArtOfBrewingAnimation] = useState(null);
   const [googleReviewAnimation, setGoogleReviewAnimation] = useState(null);
@@ -257,6 +263,8 @@ export default function Home() {
         ref={heroRef}
         className="relative flex min-h-[90vh] w-full max-w-full items-center justify-center overflow-hidden px-4 py-20 sm:px-6 lg:px-8"
       >
+        {/* eslint-disable-next-line react-hooks/static-components */}
+        {HolidaySleigh ? <HolidaySleigh /> : null}
         <AnimatePresence initial={false} custom={direction}>
           {slides.map((slide, index) => {
             const isActive = index === currentSlide;
@@ -483,6 +491,9 @@ export default function Home() {
           </motion.div>
         </motion.div>
       </section>
+
+      {/* eslint-disable-next-line react-hooks/static-components */}
+      {HolidayHome ? <HolidayHome /> : null}
 
       <RetailBeansShowcase variant="home" shippingEnabled={shippingEnabled} />
 

@@ -6,6 +6,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useMenu } from "@/hooks/useMenu";
+import { useHolidayTheme } from "@/context/HolidayThemeContext";
+import { useHolidayModule } from "@/lib/useHolidayModule";
+
+const loadHolidayMenuElf = async () => (await import("@/components/holiday/HolidayPageBits")).HolidayMenuElf;
 import LoadingSpinner from "@/components/LoadingSpinner";
 import ErrorDisplay from "@/components/ErrorDisplay";
 import CustomizationModal from "@/components/CustomizationModal";
@@ -152,7 +156,7 @@ function ShakenEspressoIcon() {
   );
 }
 
-function CoffeeSubsectionDivider({ label, variant }) {
+function CoffeeSubsectionDivider({ label, variant, holidayOn = false }) {
   const isNested = variant === "shaken" || variant === "iced-other";
 
   if (isNested) {
@@ -195,7 +199,7 @@ function CoffeeSubsectionDivider({ label, variant }) {
 
   return (
     <div
-      className="col-span-full mb-3 mt-10 first:mt-0"
+      className={`col-span-full mb-3 mt-10 first:mt-0 ${holidayOn ? "holiday-menu-divider" : ""}`}
       role="separator"
       aria-label={label}
     >
@@ -537,6 +541,8 @@ function MenuItemCard({
 
 function MenuPageContent() {
   const searchParams = useSearchParams();
+  const { enabled: holidayOn } = useHolidayTheme();
+  const HolidayMenuElf = useHolidayModule(loadHolidayMenuElf);
   const [selectedSection, setSelectedSection] = useState("");
   const [menuQuery, setMenuQuery] = useState("");
   const [cart, setCart] = useState([]);
@@ -884,13 +890,15 @@ function MenuPageContent() {
 
           {/* Section Filter */}
           {sections.length > 0 && (
-            <div className="mx-auto mt-6 flex max-w-4xl flex-wrap justify-center gap-x-2.5 gap-y-3 px-1 sm:mt-7 sm:gap-x-3 sm:gap-y-3 sm:px-0">
+            <div className={`${holidayOn ? "relative " : ""}mx-auto mt-6 flex max-w-4xl flex-wrap justify-center gap-x-2.5 gap-y-3 px-1 sm:mt-7 sm:gap-x-3 sm:gap-y-3 sm:px-0`}>
+              {/* eslint-disable-next-line react-hooks/static-components */}
+              {HolidayMenuElf ? <HolidayMenuElf /> : null}
               <button
                 onClick={() => chooseSection("")}
                 type="button"
                 className={`min-h-[2.75rem] rounded-full px-4 py-2 text-sm font-medium transition-colors sm:min-h-0 sm:px-5 sm:py-2.5 ${
                   !menuQueryActive && selectedSection === ""
-                    ? "bg-[var(--lime-green-ink)] text-white"
+                    ? `bg-[var(--lime-green-ink)] text-white ${holidayOn ? "holiday-category-active" : ""}`
                     : "bg-white text-[var(--coffee-brown)] hover:bg-gray-100"
                 }`}
               >
@@ -903,7 +911,7 @@ function MenuPageContent() {
                   onClick={() => chooseSection(section)}
                   className={`min-h-[2.75rem] rounded-full px-4 py-2 text-sm font-medium transition-colors sm:min-h-0 sm:px-5 sm:py-2.5 ${
                     !menuQueryActive && selectedSection === section
-                      ? "bg-[var(--lime-green-ink)] text-white"
+                      ? `bg-[var(--lime-green-ink)] text-white ${holidayOn ? "holiday-category-active" : ""}`
                       : "bg-white text-[var(--coffee-brown)] hover:bg-gray-100"
                   }`}
                 >
@@ -1005,6 +1013,7 @@ function MenuPageContent() {
                         key={entry.key}
                         label={entry.label}
                         variant={entry.variant}
+                        holidayOn={holidayOn}
                       />
                     );
                   }
