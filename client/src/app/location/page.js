@@ -627,7 +627,7 @@ export default function LocationPage() {
               </div>
 
               {/* Hours Card */}
-              <div className={`rounded-xl border-2 border-gray-200 bg-white p-6 shadow-md transition-shadow hover:shadow-lg${holidayOn ? " holiday-hours-snow" : ""}`}>
+              <div className={`rounded-xl border-2 border-gray-200 bg-white p-6 shadow-md transition-shadow hover:shadow-lg ${holidayOn ? "holiday-hours-snow" : ""}`}>
                 <h2 className="mb-4 flex items-center gap-2 text-xl font-bold text-[var(--coffee-brown)]">
                   <svg
                     className="h-6 w-6 text-[var(--lime-green)]"

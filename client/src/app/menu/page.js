@@ -199,7 +199,7 @@ function CoffeeSubsectionDivider({ label, variant, holidayOn = false }) {
 
   return (
     <div
-      className={`col-span-full mb-3 mt-10 first:mt-0${holidayOn ? " holiday-menu-divider" : ""}`}
+      className={`col-span-full mb-3 mt-10 first:mt-0 ${holidayOn ? "holiday-menu-divider" : ""}`}
       role="separator"
       aria-label={label}
     >
@@ -898,7 +898,7 @@ function MenuPageContent() {
                 type="button"
                 className={`min-h-[2.75rem] rounded-full px-4 py-2 text-sm font-medium transition-colors sm:min-h-0 sm:px-5 sm:py-2.5 ${
                   !menuQueryActive && selectedSection === ""
-                    ? `bg-[var(--lime-green-ink)] text-white${holidayOn ? " holiday-category-active" : ""}`
+                    ? `bg-[var(--lime-green-ink)] text-white ${holidayOn ? "holiday-category-active" : ""}`
                     : "bg-white text-[var(--coffee-brown)] hover:bg-gray-100"
                 }`}
               >
@@ -911,7 +911,7 @@ function MenuPageContent() {
                   onClick={() => chooseSection(section)}
                   className={`min-h-[2.75rem] rounded-full px-4 py-2 text-sm font-medium transition-colors sm:min-h-0 sm:px-5 sm:py-2.5 ${
                     !menuQueryActive && selectedSection === section
-                      ? `bg-[var(--lime-green-ink)] text-white${holidayOn ? " holiday-category-active" : ""}`
+                      ? `bg-[var(--lime-green-ink)] text-white ${holidayOn ? "holiday-category-active" : ""}`
                       : "bg-white text-[var(--coffee-brown)] hover:bg-gray-100"
                   }`}
                 >
