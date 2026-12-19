@@ -519,17 +519,6 @@ export const siteSettingsApi = {
     const result = await fetchJson("/api/site-settings/public");
     return result.holidayTheme;
   },
-  getHolidayTheme: async () => {
-    const result = await fetchJson("/api/site-settings/holiday-theme");
-    return result.holidayTheme;
-  },
-  updateHolidayTheme: async (body) => {
-    const result = await fetchJson("/api/site-settings/holiday-theme", {
-      method: "PATCH",
-      body: JSON.stringify(body),
-    });
-    return result.holidayTheme;
-  },
 };
 
 export const paymentsApi = {
