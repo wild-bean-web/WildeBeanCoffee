@@ -4,11 +4,17 @@ import { useEffect, useState } from "react";
 import { siteSettingsApi } from "@/lib/api";
 import { useConfirmAlert } from "@/context/ConfirmAlertContext";
 
+/** The auto-off calendar day as the store sees it (New York), as YYYY-MM-DD. */
 function toDateInput(value) {
   if (!value) return "";
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "";
-  return date.toISOString().slice(0, 10);
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/New_York",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(date);
 }
 
 export default function HolidayThemeAdminCard() {
@@ -39,10 +45,10 @@ export default function HolidayThemeAdminCard() {
     setBusy(true);
     setError("");
     try {
-      const autoOffAt = date ? new Date(`${date}T23:59:00`).toISOString() : undefined;
+      // Send the plain date; the server reads it as 11:59 PM New York time.
       const next = await siteSettingsApi.updateHolidayTheme({
         enabled,
-        ...(enabled ? { autoOffAt: autoOffAt || null } : {}),
+        ...(enabled ? { autoOffAt: date || null } : {}),
       });
       setTheme(next);
       setDate(toDateInput(next?.autoOffAt));
@@ -88,6 +94,16 @@ export default function HolidayThemeAdminCard() {
               className="ml-2 rounded border border-gray-300 px-2 py-1"
             />
           </label>
+          {theme?.enabled && date !== toDateInput(theme.autoOffAt) && (
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => save(true)}
+              className="rounded-full bg-[var(--lime-green-ink)] px-3 py-1 text-sm font-semibold text-white hover:bg-[var(--lime-green-ink-dark)]"
+            >
+              Save date
+            </button>
+          )}
           <button
             type="button"
             role="switch"

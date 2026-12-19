@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import Snowfall from "./Snowfall";
 import HolidayRibbon from "./HolidayRibbon";
 
@@ -14,6 +15,10 @@ function setFavicon(href) {
 }
 
 export default function HolidayChrome() {
+  const pathname = usePathname();
+  // Keep checkout calm: no falling snow over the order form.
+  const showSnow = pathname !== "/order";
+
   useEffect(() => {
     setFavicon(HOLIDAY_FAVICON);
     return () => setFavicon(DEFAULT_FAVICON);
@@ -21,7 +26,7 @@ export default function HolidayChrome() {
 
   return (
     <>
-      <Snowfall />
+      {showSnow ? <Snowfall /> : null}
       <HolidayRibbon />
     </>
   );

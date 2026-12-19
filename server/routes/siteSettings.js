@@ -6,6 +6,7 @@ import SiteSetting from "../models/siteSetting.js";
 import {
   defaultHolidayAutoOffAt,
   holidayThemeIsActive,
+  newYorkWallTime,
 } from "../lib/holidayTheme.js";
 
 const router = express.Router();
@@ -60,9 +61,16 @@ router.patch("/holiday-theme", authenticate, requireKitchenAdmin, async (req, re
     }
     let nextAutoOff = null;
     if (typeof autoOffAt === "string" && autoOffAt.trim()) {
-      const parsed = new Date(autoOffAt);
+      const dateOnly = /^(\d{4})-(\d{2})-(\d{2})$/.exec(autoOffAt.trim());
+      // A plain calendar date means the end of that day at the store (11:59 PM New York).
+      const parsed = dateOnly
+        ? newYorkWallTime(Number(dateOnly[1]), Number(dateOnly[2]), Number(dateOnly[3]), 23, 59)
+        : new Date(autoOffAt);
       if (Number.isNaN(parsed.getTime())) {
         return errorResponse(res, 400, "autoOffAt must be a valid date");
+      }
+      if (enabled && parsed <= new Date()) {
+        return errorResponse(res, 400, "Pick a turn-off date in the future.");
       }
       nextAutoOff = parsed;
     } else if (enabled && (autoOffAt === undefined || autoOffAt === null || autoOffAt === "")) {
