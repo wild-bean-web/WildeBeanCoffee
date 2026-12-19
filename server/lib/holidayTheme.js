@@ -1,3 +1,5 @@
+import { holidayThemeConfig } from "../config/holidayThemeConfig.js";
+
 const ZONE = "America/New_York";
 
 function zoneParts(date) {
@@ -40,19 +42,7 @@ export function defaultHolidayAutoOffAt(now = new Date()) {
   return newYorkWallTime(year + 1, 1, 6, 23, 59);
 }
 
-export function holidayForceOverride() {
-  const value = String(process.env.HOLIDAY_THEME_FORCE || "").trim().toLowerCase();
-  if (value === "on") return true;
-  if (value === "off") return false;
-  return null;
-}
-
-// The public flag reader lives in config/featureFlags.js.
-export { holidayThemeForce } from "../config/featureFlags.js";
-
-export function holidayThemeIsActive(theme, now = new Date()) {
-  const forced = holidayForceOverride();
-  if (forced !== null) return forced;
+export function holidayThemeIsActive(theme = holidayThemeConfig, now = new Date()) {
   if (!theme?.enabled) return false;
   if (theme.autoOffAt && new Date(theme.autoOffAt) <= now) return false;
   return true;

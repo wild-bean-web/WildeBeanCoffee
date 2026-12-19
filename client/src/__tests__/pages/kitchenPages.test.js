@@ -61,10 +61,6 @@ jest.mock("@/lib/api", () => ({
   locationApi: {
     getLocation: jest.fn(),
   },
-  siteSettingsApi: {
-    getHolidayTheme: jest.fn(() => Promise.resolve({ enabled: false, updatedBy: "", updatedAt: null })),
-    updateHolidayTheme: jest.fn(),
-  },
   menuAdminApi: {
     search: jest.fn(),
     listUnavailable: jest.fn(),
@@ -121,6 +117,13 @@ describe("Kitchen", () => {
       user: { email: "ada@example.com" },
       loading: false,
     });
+  });
+
+  it("does not show a holiday theme switch", async () => {
+    render(<KitchenPage />);
+    expect(await screen.findByRole("button", { name: "Mark Ready for Pickup" })).toBeInTheDocument();
+    expect(screen.queryByRole("switch", { name: "Holiday theme" })).not.toBeInTheDocument();
+    expect(screen.queryByText("Holiday theme")).not.toBeInTheDocument();
   });
 
   it("marks a pickup order ready", async () => {
