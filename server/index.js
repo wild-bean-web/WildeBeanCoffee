@@ -41,6 +41,7 @@ import emailVerificationRoutes from "./routes/emailVerification.js";
 import loyaltyRoutes from "./routes/loyalty.js";
 import specialsRoutes from "./routes/specials.js";
 import shippingRoutes from "./routes/shipping.js";
+import siteSettingsRoutes from "./routes/siteSettings.js";
 import {
   resolveMongoUri,
   getDatabaseNameFromUri,
@@ -175,6 +176,7 @@ app.use("/api/email-verification", emailVerificationRoutes);
 app.use("/api/loyalty", loyaltyRoutes);
 app.use("/api/specials", specialsRoutes);
 app.use("/api/shipping", shippingRoutes);
+app.use("/api/site-settings", siteSettingsRoutes);
 
 app.get("/health", (_req, res) => {
   res.json({

@@ -10,6 +10,10 @@ import ProfileDropdown from "./ProfileDropdown";
 import Lottie from "lottie-react";
 import Toast from "./Toast";
 import { BEAN_STAMPS_ENABLED } from "@/lib/loyaltyConstants";
+import { useHolidayTheme } from "@/context/HolidayThemeContext";
+import { useHolidayModule } from "@/lib/useHolidayModule";
+
+const loadLogoSantaHat = () => import("@/components/holiday/LogoSantaHat");
 
 const DOORDASH_STORE_URL =
   "https://www.doordash.com/store/41513961?utm_source=mx_share";
@@ -51,6 +55,8 @@ export default function Nav() {
   const [toast, setToast] = useState(null);
 
   const isAdmin = Boolean(user?.email && isKitchenAdminEmail(user.email));
+  const { enabled: holidayOn } = useHolidayTheme();
+  const LogoSantaHat = useHolidayModule(loadLogoSantaHat);
 
   // Load userAvatar animation
   useEffect(() => {
@@ -143,16 +149,32 @@ export default function Nav() {
     <nav className="sticky top-0 z-50 w-full max-w-full bg-white shadow-md">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 min-w-0 items-center justify-between gap-2 lg:h-auto lg:min-h-16 lg:py-2">
-          <Link href="/" className="flex h-16 flex-shrink-0 items-center gap-2 overflow-hidden">
-            <Image
-              src="/images/logo/LogoWtext.png"
-              alt="Wild Bean Coffee"
-              width={400}
-              height={128}
-              className="h-32 w-auto"
-              priority
-              unoptimized
-            />
+          <Link href="/" className={`relative flex h-16 flex-shrink-0 items-center gap-2 ${holidayOn ? "overflow-visible" : "overflow-hidden"}`}>
+            {/* eslint-disable-next-line react-hooks/static-components */}
+            {LogoSantaHat ? <LogoSantaHat /> : null}
+            {holidayOn ? (
+              <span className="flex h-16 items-center overflow-hidden">
+                <Image
+                  src="/images/logo/LogoWtext.png"
+                  alt="Wild Bean Coffee"
+                  width={400}
+                  height={128}
+                  className="h-32 w-auto"
+                  priority
+                  unoptimized
+                />
+              </span>
+            ) : (
+              <Image
+                src="/images/logo/LogoWtext.png"
+                alt="Wild Bean Coffee"
+                width={400}
+                height={128}
+                className="h-32 w-auto"
+                priority
+                unoptimized
+              />
+            )}
           </Link>
           <div className="hidden lg:flex lg:items-center lg:gap-6 lg:flex-shrink-0">
             <Link href="/" className={linkClass("/")}>

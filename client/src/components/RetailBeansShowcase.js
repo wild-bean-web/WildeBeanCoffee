@@ -4,6 +4,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import { useHolidayModule } from "@/lib/useHolidayModule";
+
+const loadHolidayShopBits = async () => (await import("@/components/holiday/HolidayPageBits")).HolidayShopBits;
+const loadHolidayPickRibbon = async () => (await import("@/components/holiday/HolidayPageBits")).HolidayPickRibbon;
 import {
   RETAIL_YIRGACHEFFE,
   formatRetailPrice,
@@ -15,6 +19,8 @@ import {
  */
 export default function RetailBeansShowcase({ variant = "home", shippingEnabled = false }) {
   const bean = RETAIL_YIRGACHEFFE;
+  const HolidayShopBits = useHolidayModule(loadHolidayShopBits);
+  const HolidayPickRibbon = useHolidayModule(loadHolidayPickRibbon);
   const sectionRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -58,6 +64,8 @@ export default function RetailBeansShowcase({ variant = "home", shippingEnabled 
             className="relative min-h-[220px] overflow-hidden bg-white sm:min-h-[280px] lg:col-span-5 lg:min-h-[320px]"
           >
             {productImage}
+            {/* eslint-disable-next-line react-hooks/static-components */}
+            {HolidayPickRibbon ? <HolidayPickRibbon /> : null}
             <div className="absolute left-4 top-4 z-10 rounded-full bg-[var(--coffee-brown)]/90 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
               {shippingEnabled ? "Ships in the US" : "In store only"}
             </div>
@@ -129,6 +137,8 @@ export default function RetailBeansShowcase({ variant = "home", shippingEnabled 
                   </svg>
                 </Link>
               </div>
+              {/* eslint-disable-next-line react-hooks/static-components */}
+              {HolidayShopBits ? <HolidayShopBits /> : null}
             </motion.div>
           </div>
         </div>

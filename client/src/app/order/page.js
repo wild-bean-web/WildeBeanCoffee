@@ -6,6 +6,10 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { locationApi, ordersApi, paymentsApi, menuApi, loyaltyApi } from "@/lib/api";
+import { useHolidayTheme } from "@/context/HolidayThemeContext";
+import { useHolidayModule } from "@/lib/useHolidayModule";
+
+const loadHolidayOrderMark = async () => (await import("@/components/holiday/HolidayPageBits")).HolidayOrderMark;
 import { applyBeanStampsToCart } from "@/lib/beanStampsPricing";
 import {
   BEAN_STAMPS_ENABLED,
@@ -95,6 +99,8 @@ function OrderPageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { user, loading: authLoading } = useAuth();
+  const { enabled: holidayOn } = useHolidayTheme();
+  const HolidayOrderMark = useHolidayModule(loadHolidayOrderMark);
 
   const [now, setNow] = useState(() =>
     typeof window !== "undefined" ? Date.now() : 0,
@@ -1696,8 +1702,9 @@ function OrderPageContent() {
             <span className="font-medium">Back to Menu</span>
           </Link>
         </div>
-        <h1 className="mb-4 text-3xl font-bold text-[var(--coffee-brown)] sm:mb-5 sm:text-4xl">
+        <h1 className={`${holidayOn ? "relative " : ""}mb-4 text-3xl font-bold text-[var(--coffee-brown)] sm:mb-5 sm:text-4xl`}>
           Checkout
+          {HolidayOrderMark ? <HolidayOrderMark /> : null}
         </h1>
 
         <BeanStampsPromo variant="checkout" />

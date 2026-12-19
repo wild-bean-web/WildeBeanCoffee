@@ -61,6 +61,10 @@ jest.mock("@/lib/api", () => ({
   locationApi: {
     getLocation: jest.fn(),
   },
+  siteSettingsApi: {
+    getHolidayTheme: jest.fn(() => Promise.resolve({ enabled: false, updatedBy: "", updatedAt: null })),
+    updateHolidayTheme: jest.fn(),
+  },
   menuAdminApi: {
     search: jest.fn(),
     listUnavailable: jest.fn(),

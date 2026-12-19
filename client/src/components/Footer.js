@@ -7,9 +7,13 @@ import Lottie from "lottie-react";
 import { SOCIAL_MEDIA_LINKS } from "@/lib/socialMediaLinks";
 import { CAREERS_FORM_URL } from "@/lib/constants";
 import { APP_VERSION } from "@/lib/appVersion";
+import { useHolidayModule } from "@/lib/useHolidayModule";
+
+const loadHolidayFooterBits = () => import("@/components/holiday/HolidayFooterBits");
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const HolidayFooterBits = useHolidayModule(loadHolidayFooterBits);
   const [instagramAnimation, setInstagramAnimation] = useState(null);
   const [facebookAnimation, setFacebookAnimation] = useState(null);
   const [tiktokAnimation, setTiktokAnimation] = useState(null);
@@ -253,6 +257,8 @@ export default function Footer() {
           </div>
         </div>
         <div className="mt-8 border-t border-gray-700 pt-8 pb-[60px] text-center text-sm text-gray-400">
+          {/* eslint-disable-next-line react-hooks/static-components */}
+          {HolidayFooterBits ? <HolidayFooterBits /> : null}
           <p className="mb-1">
             &copy; {currentYear} Wild Bean Coffee. All rights reserved.
             <span className="ml-2 text-xs text-gray-400">v{APP_VERSION}</span>

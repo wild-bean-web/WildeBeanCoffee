@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import { locationApi, ordersApi } from "@/lib/api";
+import HolidayThemeAdminCard from "@/components/holiday/HolidayThemeAdminCard";
 import { BEAN_STAMPS_ENABLED } from "@/lib/loyaltyConstants";
 import { formatStoreDateTime } from "@/lib/dateTime";
 import {
@@ -890,6 +891,8 @@ export default function KitchenDashboard() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <HolidayThemeAdminCard />
 
        {/* Header */}
        <div
