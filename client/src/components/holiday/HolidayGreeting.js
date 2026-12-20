@@ -1,7 +1,7 @@
 "use client";
 
 import { Playfair_Display } from "next/font/google";
-import { SprigIcon, StarIcon } from "./HolidayIcons";
+import { TreeIcon } from "./HolidayIcons";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -23,9 +23,9 @@ export default function HolidayGreeting({ compact = false }) {
 
   return (
     <div className="holiday-greeting-band">
-      <SprigIcon className="h-6 w-6 shrink-0" />
+      <TreeIcon className="h-10 w-8 shrink-0" />
       <p className={playfair.className}>{HOLIDAY_GREETING}</p>
-      <StarIcon className="h-5 w-5 shrink-0" />
+      <TreeIcon className="h-10 w-8 shrink-0" />
     </div>
   );
 }

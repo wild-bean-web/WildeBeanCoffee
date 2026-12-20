@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { HOLIDAY_GREETING } from "./HolidayGreeting";
+import { SprigIcon } from "./HolidayIcons";
 
 const KEY = "holidayRibbonDismissed";
 
@@ -21,7 +22,9 @@ export default function HolidayRibbon() {
 
   return (
     <div className="holiday-ribbon" role="status">
+      <SprigIcon className="holiday-ribbon-holly h-6 w-6 shrink-0" />
       <p>{HOLIDAY_GREETING}</p>
+      <SprigIcon className="holiday-ribbon-holly h-6 w-6 shrink-0 -scale-x-100" />
       <button
         type="button"
         className="holiday-ribbon-dismiss"

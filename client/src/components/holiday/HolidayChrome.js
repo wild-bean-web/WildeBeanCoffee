@@ -4,6 +4,8 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Snowfall from "./Snowfall";
 import HolidayRibbon from "./HolidayRibbon";
+import HolidayNavOrnaments from "./HolidayNavOrnaments";
+import HolidayTitleDecor from "./HolidayTitleDecor";
 
 const DEFAULT_FAVICON = "/images/logo/favicon/favicon1.png";
 const HOLIDAY_FAVICON = "/images/logo/favicon/favicon-holiday.png";
@@ -28,6 +30,8 @@ export default function HolidayChrome() {
     <>
       {showSnow ? <Snowfall /> : null}
       <HolidayRibbon />
+      <HolidayNavOrnaments />
+      <HolidayTitleDecor />
     </>
   );
 }

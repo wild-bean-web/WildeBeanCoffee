@@ -126,3 +126,35 @@ export function GarlandIcon({ className = "" }) {
     </svg>
   );
 }
+
+/** A decorated tree: pine tiers, gold star, red and gold baubles, coffee-brown trunk. */
+export function TreeIcon({ className = "" }) {
+  return (
+    <svg className={className} viewBox="0 0 64 88" fill="none" aria-hidden="true">
+      <path d="M32 10 46 32H38l12 18H41l13 20H10l13-20h-9l12-18h-8L32 10Z" fill="var(--holiday-pine)" stroke="var(--lime-green-ink-dark)" strokeWidth="1.75" strokeLinejoin="round" />
+      <path d="M22 40c6 3 14 3 20-1M18 58c9 4 20 4 29-1" stroke="var(--holiday-gold)" strokeWidth="1.5" strokeLinecap="round" />
+      <rect x="27" y="70" width="10" height="12" rx="1.5" fill="var(--coffee-brown-light)" stroke="var(--coffee-brown)" strokeWidth="1.75" />
+      <path d="M32 2.5l2.2 4.6 5 .5-3.8 3.3 1.1 5-4.5-2.6-4.5 2.6 1.1-5-3.8-3.3 5-.5L32 2.5Z" fill="var(--holiday-gold)" stroke="var(--coffee-brown)" strokeWidth="1.25" strokeLinejoin="round" />
+      <circle cx="28" cy="30" r="2.6" fill="var(--holiday-red)" />
+      <circle cx="38" cy="47" r="2.6" fill="var(--holiday-gold)" />
+      <circle cx="25" cy="50" r="2.6" fill="var(--holiday-red)" />
+      <circle cx="42" cy="63" r="2.8" fill="var(--holiday-red)" />
+      <circle cx="21" cy="65" r="2.8" fill="var(--holiday-gold)" />
+      <circle cx="32" cy="58" r="2.4" fill="var(--holiday-snow)" stroke="var(--holiday-gold)" strokeWidth="1" />
+    </svg>
+  );
+}
+
+/** A bauble on a string, for hanging from the bottom of the nav bar. */
+export function HangingOrnamentIcon({ className = "", length = 40, color = "var(--holiday-red)" }) {
+  const top = length;
+  return (
+    <svg className={className} viewBox={`0 0 28 ${top + 30}`} fill="none" aria-hidden="true">
+      <path d={`M14 0v${top}`} stroke="var(--holiday-gold)" strokeWidth="1.25" />
+      <rect x="10" y={top} width="8" height="5" rx="1" fill="var(--holiday-gold)" stroke="var(--coffee-brown)" strokeWidth="1" />
+      <circle cx="14" cy={top + 16} r="11" fill={color} stroke="var(--coffee-brown)" strokeWidth="1.25" />
+      <path d={`M6 ${top + 14}c5 3 11 3 16 0`} stroke="var(--holiday-gold)" strokeWidth="1.5" strokeLinecap="round" />
+      <path d={`M9 ${top + 10}c1.5-2.5 3.5-3.5 6-3.5`} stroke="#fff" strokeOpacity="0.8" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
