@@ -25,7 +25,7 @@ describe("Holiday theme", () => {
     global.fetch = jest.fn();
   });
 
-  it("sets the holiday attribute on a customer page and removes it on kitchen", async () => {
+  it("sets the holiday attribute on a customer page and themes the kitchen dashboard but not the TV menus or sign-in", async () => {
     global.fetch.mockResolvedValue({
       json: async () => ({ holidayTheme: { enabled: true } }),
     });
@@ -41,6 +41,14 @@ describe("Holiday theme", () => {
     });
 
     mockPathname.mockReturnValue("/kitchen");
+    rerender(
+      <HolidayThemeProvider>
+        <ThemeProbe />
+      </HolidayThemeProvider>,
+    );
+    expect(document.documentElement.dataset.theme).toBe("holiday");
+
+    mockPathname.mockReturnValue("/auth");
     rerender(
       <HolidayThemeProvider>
         <ThemeProbe />

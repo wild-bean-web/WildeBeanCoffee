@@ -18,12 +18,14 @@ const THEMED_ROUTES = new Set([
   "/shop/ship",
   "/location",
   "/rewards",
+  "/kitchen",
+  "/kitchen/availability",
+  "/kitchen/previous",
 ]);
 
 export function isHolidayRoute(pathname) {
   if (!pathname) return false;
   if (
-    pathname.startsWith("/kitchen") ||
     pathname.startsWith("/digitalmenu") ||
     pathname.startsWith("/specials") ||
     pathname.startsWith("/auth")

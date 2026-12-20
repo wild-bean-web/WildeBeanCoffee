@@ -5,8 +5,10 @@ import { useEffect, useRef } from "react";
 const PAUSE_KEY = "holidaySnowPaused";
 
 function flakeCount() {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return 15;
-  return window.matchMedia("(max-width: 767px)").matches ? 25 : 60;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return 40;
+  if (window.matchMedia("(max-width: 767px)").matches) return 70;
+  if (window.matchMedia("(max-width: 1023px)").matches) return 110;
+  return 160;
 }
 
 export function readSnowPaused() {
@@ -49,8 +51,8 @@ export default function Snowfall() {
       flakes = Array.from({ length: count }, (_, index) => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        r: 1 + (index % 3) * 0.7,
-        speed: 0.25 + (index % 3) * 0.2,
+        r: 1.4 + (index % 3) * 0.9 + Math.random() * 0.6,
+        speed: 0.35 + (index % 3) * 0.25 + Math.random() * 0.15,
         drift: ((index % 5) - 2) * 0.15,
         cream: index % 2 === 0,
       }));
@@ -59,11 +61,16 @@ export default function Snowfall() {
     const draw = () => {
       context.clearRect(0, 0, canvas.width, canvas.height);
       const scrollShift = reduced ? 0 : window.scrollY * 0.02;
+      // White flakes with a soft cool-grey rim, so they read on dark photos and on
+      // the cream and white page backgrounds alike.
+      context.lineWidth = 0.9;
+      context.strokeStyle = "rgba(96, 112, 132, 0.5)";
       for (const flake of flakes) {
         context.beginPath();
-        context.fillStyle = flake.cream ? "rgba(251, 248, 244, 0.85)" : "rgba(255, 255, 255, 0.8)";
+        context.fillStyle = flake.cream ? "rgba(255, 255, 255, 0.98)" : "rgba(244, 248, 252, 0.98)";
         context.arc(flake.x, flake.y + scrollShift * flake.speed, flake.r, 0, Math.PI * 2);
         context.fill();
+        context.stroke();
       }
     };
 
