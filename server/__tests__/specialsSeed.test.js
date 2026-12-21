@@ -132,3 +132,19 @@ describe("week of 12/7 specials", () => {
   });
 });
 
+describe("week of 12/21 specials", () => {
+  it("builds Caramel Eggnog Shaken Espresso with oat milk splash", () => {
+    const drink = specialByName("Caramel Eggnog Shaken Espresso", "12/21");
+    expect(drink).toBeDefined();
+    expect(drink.category).toBe("Coffee");
+    expect(drink.build).toEqual([
+      { item: "Eggnog", oz16: "3 pumps", oz20: "4 pumps" },
+      { item: "Cinnamon", oz16: "Dust in shaker", oz20: "Dust in shaker" },
+      { item: "Nutmeg", oz16: "Dust in shaker", oz20: "—" },
+    ]);
+    expect(drink.base).toContain("Splash of oat milk");
+    expect(drink.toppings).toContain("Caramel drizzle");
+    expect(drink.toppings).toContain("Sugarcane");
+  });
+});
+

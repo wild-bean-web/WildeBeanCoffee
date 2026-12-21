@@ -225,6 +225,26 @@ export const specialsSeed = [
     ],
   },
   {
+    name: "Caramel Eggnog Shaken Espresso",
+    category: "Coffee",
+    weekOf: "2026-12-21",
+    weekLabel: "12/21",
+    base: ["Double shot espresso", "Ice", "Splash of oat milk"],
+    build: [
+      b("Eggnog", "3 pumps", "4 pumps"),
+      b("Cinnamon", "Dust in shaker", "Dust in shaker"),
+      b("Nutmeg", "Dust in shaker", "—"),
+    ],
+    toppings: ["Caramel drizzle", "Sugarcane"],
+    method: [
+      "Eggnog + cinnamon (16 oz also nutmeg) in shaker",
+      "Add double shot espresso + ice",
+      "Shake well",
+      "Finish with a splash of oat milk",
+      "Garnish with caramel drizzle and sugarcane",
+    ],
+  },
+  {
     name: "Caramel Praline Macchiato",
     category: "Coffee",
     weekOf: "2026-07-27",
