@@ -15,6 +15,12 @@ import { quoteStoredShipment } from "./beanShipment.js";
 import { BEAN_STAMPS_REWARD_PAYMENT_REF } from "../config/loyaltyConstants.js";
 import { isKitchenAdminEmail } from "../config/kitchenAdmins.js";
 import { validateTipForItems } from "./tipValidation.js";
+import {
+  CATERING_PICKUP_LEAD_MINUTES,
+  CATERING_SECTION,
+  missingCateringPickupError,
+  pickupLeadError,
+} from "../utils/cateringPickupLead.js";
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -251,15 +257,28 @@ const _leadParsed = parseInt(process.env.PICKUP_MIN_LEAD_MINUTES ?? "15", 10);
 const PICKUP_MIN_LEAD_MINUTES =
   Number.isFinite(_leadParsed) && _leadParsed >= 0 ? _leadParsed : 5;
 
-function validatePickupTimeMeetsMinimumLead(pickupTime) {
-  if (!pickupTime) return null;
-  const d = new Date(pickupTime);
-  if (Number.isNaN(d.getTime())) return null;
-  const leadMs = PICKUP_MIN_LEAD_MINUTES * 60 * 1000;
-  if (d.getTime() < Date.now() + leadMs) {
-    return `Pickup must be at least ${PICKUP_MIN_LEAD_MINUTES} minutes from now. Please choose a later pickup time.`;
-  }
-  return null;
+function validatePickupTimeMeetsMinimumLead(
+  pickupTime,
+  leadMinutes = PICKUP_MIN_LEAD_MINUTES,
+) {
+  return pickupLeadError(pickupTime, leadMinutes);
+}
+
+async function menuOrderIncludesCatering(items) {
+  if (!Array.isArray(items) || items.length === 0) return false;
+  const objectIds = items
+    .filter((item) => item.itemType === "menu" && item.itemId)
+    .map((item) =>
+      mongoose.Types.ObjectId.isValid(item.itemId)
+        ? new mongoose.Types.ObjectId(item.itemId)
+        : null,
+    )
+    .filter(Boolean);
+  if (objectIds.length === 0) return false;
+  const docs = await MenuItem.find({ _id: { $in: objectIds } })
+    .select("section")
+    .lean();
+  return docs.some((doc) => doc.section === CATERING_SECTION);
 }
 
 function formatTime12Hour(hhmm) {
@@ -450,9 +469,19 @@ export async function placeOnlineOrder(body, user, options = {}) {
   }
 
   if (!skipPickupScheduling && body.fulfillment !== "ship") {
-    const pickupLeadError = validatePickupTimeMeetsMinimumLead(pickupTime);
-    if (pickupLeadError) {
-      return { ok: false, status: 400, message: pickupLeadError };
+    const cateringOrder = await menuOrderIncludesCatering(items);
+    if (cateringOrder) {
+      const missingPickup = missingCateringPickupError(pickupTime);
+      if (missingPickup) {
+        return { ok: false, status: 400, message: missingPickup };
+      }
+    }
+    const pickupLeadErrorMessage = validatePickupTimeMeetsMinimumLead(
+      pickupTime,
+      cateringOrder ? CATERING_PICKUP_LEAD_MINUTES : PICKUP_MIN_LEAD_MINUTES,
+    );
+    if (pickupLeadErrorMessage) {
+      return { ok: false, status: 400, message: pickupLeadErrorMessage };
     }
 
     const pickupTimeError = await validatePickupTimeWithinHours(pickupTime);

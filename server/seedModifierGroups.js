@@ -522,12 +522,12 @@ export const modifierGroups = [
     maxSelections: 1,
     options: [
       {
-        name: "Sugar, Sweeteners, Stirrers & Napkins",
+        name: "Sugar, Sweeteners, Stirrers, Napkins & Cups w/lids",
         price: 0,
         available: true,
       },
       {
-        name: "No supplies",
+        name: "No Supplies",
         price: 0,
         available: true,
       },
@@ -535,15 +535,21 @@ export const modifierGroups = [
   },
   {
     name: "Accessories (Optional)",
+    displayName: "Supplies",
     description: "",
-    type: "multiple",
-    required: false,
-    minSelections: 0,
+    type: "single",
+    required: true,
+    minSelections: 1,
     maxSelections: 1,
     options: [
       {
-        name: "Cups, Lids, Napkins & Sugar Packets",
+        name: "Sugar, Sweeteners, Stirrers, Napkins & Cups w/lids",
         price: 4,
+        available: true,
+      },
+      {
+        name: "No Supplies",
+        price: 0,
         available: true,
       },
     ],

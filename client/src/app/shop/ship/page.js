@@ -222,7 +222,7 @@ export default function GetItShippedPage() {
         <p className="mt-3 text-gray-600">
           Ethiopian Yirgacheffe bags are available at our Rockville cafe. Shipping is turned off.
         </p>
-        <Link href="/shop" className="mt-6 font-semibold text-[var(--lime-green-dark)]">
+        <Link href="/shop" className="mt-6 font-semibold text-[var(--lime-green-ink)]">
           Back to coffee beans
         </Link>
       </div>
@@ -432,7 +432,7 @@ export default function GetItShippedPage() {
             <button
               type="submit"
               disabled={submitting || !offer?.enabled}
-              className="mt-4 hidden w-full rounded-full bg-[var(--lime-green)] px-6 py-3 font-bold text-white hover:bg-[var(--lime-green-dark)] disabled:opacity-60 lg:block"
+              className="mt-4 hidden w-full rounded-full bg-[var(--lime-green-ink)] px-6 py-3 font-bold text-white hover:bg-[var(--lime-green-ink-dark)] disabled:opacity-60 lg:block"
             >
               {submitting ? "Starting payment..." : "Continue to payment"}
             </button>
@@ -447,7 +447,7 @@ export default function GetItShippedPage() {
           <button
             type="submit"
             disabled={submitting || !offer?.enabled}
-            className="rounded-full bg-[var(--lime-green)] px-5 py-3 font-bold text-white disabled:opacity-60"
+            className="rounded-full bg-[var(--lime-green-ink)] px-5 py-3 font-bold text-white disabled:opacity-60"
           >
             {submitting ? "Starting..." : "Continue to payment"}
           </button>

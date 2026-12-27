@@ -3,12 +3,22 @@ import request from "supertest";
 import mongoose from "mongoose";
 import { createTestApp } from "./app.js";
 import { setupTestDB, teardownTestDB, clearDatabase } from "./setup.js";
-import { createTestOrder, createTestProduct, createTestMenuItem } from "./helpers.js";
+import {
+  createTestOrder,
+  createTestKitchenAdmin,
+  createTestLocation,
+  futurePickupWithinStoreHours,
+} from "./helpers.js";
 
 const app = createTestApp();
 
-// Skipped until Mongo/Jest env is stable locally; remove .skip to re-enable.
-describe.skip("Orders API", () => {
+function paymentRef() {
+  return `orders-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+}
+
+describe("Orders API", () => {
+  let adminAuth;
+
   beforeAll(async () => {
     await setupTestDB();
   });
@@ -19,6 +29,8 @@ describe.skip("Orders API", () => {
 
   beforeEach(async () => {
     await clearDatabase();
+    await createTestLocation();
+    adminAuth = (await createTestKitchenAdmin()).authHeader;
   });
 
   describe("POST /api/orders", () => {
@@ -38,15 +50,10 @@ describe.skip("Orders API", () => {
             quantity: 2,
           },
         ],
-        status: "placed",
-        paymentStatus: "pending",
-        totals: {
-          subtotal: 11.98,
-          tax: 1.05,
-          total: 13.03,
-          currency: "USD",
-        },
-        pickupTime: new Date(Date.now() + 3600000).toISOString(),
+        taxRate: 0,
+        paymentStatus: "paid",
+        paymentRef: paymentRef(),
+        pickupTime: futurePickupWithinStoreHours(),
       };
 
       const response = await request(app)
@@ -75,15 +82,10 @@ describe.skip("Orders API", () => {
             quantity: 1,
           },
         ],
-        status: "placed",
-        paymentStatus: "pending",
-        totals: {
-          subtotal: 5.49,
-          tax: 0.48,
-          total: 5.97,
-          currency: "USD",
-        },
-        pickupTime: new Date(Date.now() + 3600000).toISOString(),
+        taxRate: 0,
+        paymentStatus: "paid",
+        paymentRef: paymentRef(),
+        pickupTime: futurePickupWithinStoreHours(),
       };
 
       const response = await request(app)
@@ -185,8 +187,8 @@ describe.skip("Orders API", () => {
         ],
         taxRate: 0,
         paymentStatus: "paid",
-        paymentRef: "hosted-checkout-test",
-        pickupTime: new Date(Date.now() + 60 * 60 * 1000).toISOString(),
+        paymentRef: paymentRef(),
+        pickupTime: futurePickupWithinStoreHours(),
       };
 
       const response = await request(app)
@@ -229,6 +231,7 @@ describe.skip("Orders API", () => {
 
       const response = await request(app)
         .patch(`/api/orders/${order._id.toString()}/status`)
+        .set("Authorization", adminAuth)
         .send({ status: "preparing" });
 
       expect(response.status).toBe(200);
@@ -240,6 +243,7 @@ describe.skip("Orders API", () => {
 
       const response = await request(app)
         .patch(`/api/orders/${order._id}/status`)
+        .set("Authorization", adminAuth)
         .send({ status: "invalid-status" });
 
       expect(response.status).toBe(400);
@@ -250,6 +254,7 @@ describe.skip("Orders API", () => {
       const invalidId = new mongoose.Types.ObjectId().toString();
       const response = await request(app)
         .patch(`/api/orders/${invalidId}/status`)
+        .set("Authorization", adminAuth)
         .send({ status: "preparing" });
 
       expect(response.status).toBe(404);

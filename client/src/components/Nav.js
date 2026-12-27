@@ -10,6 +10,10 @@ import ProfileDropdown from "./ProfileDropdown";
 import Lottie from "lottie-react";
 import Toast from "./Toast";
 import { BEAN_STAMPS_ENABLED } from "@/lib/loyaltyConstants";
+import { useHolidayTheme } from "@/context/HolidayThemeContext";
+import { useHolidayModule } from "@/lib/useHolidayModule";
+
+const loadLogoSantaHat = () => import("@/components/holiday/LogoSantaHat");
 
 const DOORDASH_STORE_URL =
   "https://www.doordash.com/store/41513961?utm_source=mx_share";
@@ -51,6 +55,8 @@ export default function Nav() {
   const [toast, setToast] = useState(null);
 
   const isAdmin = Boolean(user?.email && isKitchenAdminEmail(user.email));
+  const { enabled: holidayOn } = useHolidayTheme();
+  const LogoSantaHat = useHolidayModule(loadLogoSantaHat);
 
   // Load userAvatar animation
   useEffect(() => {
@@ -89,9 +95,9 @@ export default function Nav() {
     const baseClass =
       "text-sm font-medium transition-colors relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:transition-all";
     if (isActive(path)) {
-      return `${baseClass} text-[var(--lime-green)] after:w-full after:bg-[var(--lime-green)]`;
+      return `${baseClass} text-[var(--lime-green-ink)] after:w-full after:bg-[var(--lime-green)]`;
     }
-    return `${baseClass} text-[var(--coffee-brown)] hover:text-[var(--lime-green)] after:w-0 after:bg-[var(--lime-green)] hover:after:w-full`;
+    return `${baseClass} text-[var(--coffee-brown)] hover:text-[var(--lime-green-ink)] after:w-0 after:bg-[var(--lime-green)] hover:after:w-full`;
   };
 
   const beanStampsIcon = (
@@ -107,7 +113,7 @@ export default function Nav() {
 
   const beanStampsPillBase =
     "inline-flex items-center gap-1.5 rounded-full border-2 px-3 py-1.5 font-semibold transition-colors shadow-sm";
-  const beanStampsNavActive = `${beanStampsPillBase} border-[var(--lime-green)] bg-[var(--lime-green)]/15 text-[var(--lime-green)]`;
+  const beanStampsNavActive = `${beanStampsPillBase} border-[var(--lime-green)] bg-[var(--lime-green)]/15 text-[var(--lime-green-ink)]`;
   const beanStampsNavIdle = `${beanStampsPillBase} border-amber-400/70 bg-gradient-to-r from-amber-50 to-lime-50 text-[var(--coffee-brown)] hover:border-[var(--lime-green)] hover:from-lime-50 hover:to-amber-50 hover:shadow`;
 
   const handleSignOutSuccess = (errorMessage) => {
@@ -143,16 +149,32 @@ export default function Nav() {
     <nav className="sticky top-0 z-50 w-full max-w-full bg-white shadow-md">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 min-w-0 items-center justify-between gap-2 lg:h-auto lg:min-h-16 lg:py-2">
-          <Link href="/" className="flex h-16 flex-shrink-0 items-center gap-2 overflow-hidden">
-            <Image
-              src="/images/logo/LogoWtext.png"
-              alt="Wild Bean Coffee"
-              width={400}
-              height={128}
-              className="h-32 w-auto"
-              priority
-              unoptimized
-            />
+          <Link href="/" className={`relative flex h-16 flex-shrink-0 items-center gap-2 ${holidayOn ? "overflow-visible" : "overflow-hidden"}`}>
+            {/* eslint-disable-next-line react-hooks/static-components */}
+            {LogoSantaHat ? <LogoSantaHat /> : null}
+            {holidayOn ? (
+              <span className="flex h-16 items-center overflow-hidden">
+                <Image
+                  src="/images/logo/LogoWtext.png"
+                  alt="Wild Bean Coffee"
+                  width={400}
+                  height={128}
+                  className="h-32 w-auto"
+                  priority
+                  unoptimized
+                />
+              </span>
+            ) : (
+              <Image
+                src="/images/logo/LogoWtext.png"
+                alt="Wild Bean Coffee"
+                width={400}
+                height={128}
+                className="h-32 w-auto"
+                priority
+                unoptimized
+              />
+            )}
           </Link>
           <div className="hidden lg:flex lg:items-center lg:gap-6 lg:flex-shrink-0">
             <Link href="/" className={linkClass("/")}>
@@ -181,8 +203,8 @@ export default function Nav() {
                 href="/order"
                 className={`rounded-full px-4 py-2 text-center text-sm font-semibold text-white transition-colors ${
                   isActive("/order")
-                    ? "bg-[var(--lime-green-dark)]"
-                    : "bg-[var(--lime-green)] hover:bg-[var(--lime-green-dark)]"
+                    ? "bg-[var(--lime-green-ink-dark)]"
+                    : "bg-[var(--lime-green-ink)] hover:bg-[var(--lime-green-ink-dark)]"
                 }`}
               >
                 {orderNavLabel}
@@ -268,8 +290,8 @@ export default function Nav() {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className={`text-base font-medium transition-colors ${
                   isActive("/")
-                    ? "text-[var(--lime-green)]"
-                    : "text-[var(--coffee-brown)] hover:text-[var(--lime-green)]"
+                    ? "text-[var(--lime-green-ink)]"
+                    : "text-[var(--coffee-brown)] hover:text-[var(--lime-green-ink)]"
                 }`}
               >
                 Home
@@ -279,8 +301,8 @@ export default function Nav() {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className={`text-base font-medium transition-colors ${
                   isActive("/shop")
-                    ? "text-[var(--lime-green)]"
-                    : "text-[var(--coffee-brown)] hover:text-[var(--lime-green)]"
+                    ? "text-[var(--lime-green-ink)]"
+                    : "text-[var(--coffee-brown)] hover:text-[var(--lime-green-ink)]"
                 }`}
               >
                 Shop
@@ -290,8 +312,8 @@ export default function Nav() {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className={`text-base font-medium transition-colors ${
                   isActive("/menu")
-                    ? "text-[var(--lime-green)]"
-                    : "text-[var(--coffee-brown)] hover:text-[var(--lime-green)]"
+                    ? "text-[var(--lime-green-ink)]"
+                    : "text-[var(--coffee-brown)] hover:text-[var(--lime-green-ink)]"
                 }`}
               >
                 Menu
@@ -301,8 +323,8 @@ export default function Nav() {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className={`text-base font-medium transition-colors ${
                   isActive("/location")
-                    ? "text-[var(--lime-green)]"
-                    : "text-[var(--coffee-brown)] hover:text-[var(--lime-green)]"
+                    ? "text-[var(--lime-green-ink)]"
+                    : "text-[var(--coffee-brown)] hover:text-[var(--lime-green-ink)]"
                 }`}
               >
                 Location
@@ -324,8 +346,8 @@ export default function Nav() {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className={`mt-2 rounded-full px-4 py-2 text-center text-base font-semibold text-white transition-colors ${
                   isActive("/order")
-                    ? "bg-[var(--lime-green-dark)]"
-                    : "bg-[var(--lime-green)] hover:bg-[var(--lime-green-dark)]"
+                    ? "bg-[var(--lime-green-ink-dark)]"
+                    : "bg-[var(--lime-green-ink)] hover:bg-[var(--lime-green-ink-dark)]"
                 }`}
               >
                 {orderNavLabel}
