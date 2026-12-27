@@ -20,9 +20,9 @@ export const viewport = {
 };
 
 export const metadata = {
-  title: "Wild Bean Coffee - Premium Coffee & Handcrafted Beverages",
+  title: "Wild Bean Coffee - Coffee and Handcrafted Drinks",
   description:
-    "Wild Bean Coffee offers premium coffee, handcrafted beverages, and delicious treats. Order online for pickup or visit us in store.",
+    "Wild Bean Coffee in Rockville. Order drinks and food for pickup, or have Yirgacheffe beans shipped.",
   icons: {
     icon: [
       {
@@ -50,7 +50,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} flex min-h-screen flex-col antialiased overflow-x-hidden`}
+        className={`${geistSans.variable} ${geistMono.variable} flex min-h-screen flex-col antialiased`}
       >
         <Providers>
           <AppChrome>{children}</AppChrome>

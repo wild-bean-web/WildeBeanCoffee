@@ -38,12 +38,12 @@ describe("Catering coffee traveler seed", () => {
     });
     expect(supplies().options).toEqual([
       {
-        name: "Sugar, Sweeteners, Stirrers & Napkins",
+        name: "Sugar, Sweeteners, Stirrers, Napkins & Cups w/lids",
         price: 0,
         available: true,
       },
       {
-        name: "No supplies",
+        name: "No Supplies",
         price: 0,
         available: true,
       },
@@ -116,20 +116,26 @@ describe("Catering coffee traveler seed", () => {
     expect(hotWater.modifierGroupNames).not.toContain("Included Supplies");
   });
 
-  it("defines optional hot water accessories as one $4 checkbox", () => {
+  it("defines hot water supplies as the same choices, with the supplies option at $4", () => {
     const accessories = modifierGroups.find(
       (g) => g.name === "Accessories (Optional)",
     );
     expect(accessories).toMatchObject({
-      type: "multiple",
-      required: false,
-      minSelections: 0,
+      displayName: "Supplies",
+      type: "single",
+      required: true,
+      minSelections: 1,
       maxSelections: 1,
     });
     expect(accessories.options).toEqual([
       {
-        name: "Cups, Lids, Napkins & Sugar Packets",
+        name: "Sugar, Sweeteners, Stirrers, Napkins & Cups w/lids",
         price: 4,
+        available: true,
+      },
+      {
+        name: "No Supplies",
+        price: 0,
         available: true,
       },
     ]);

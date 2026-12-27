@@ -8,7 +8,7 @@ const CONFIRM_BUTTON_CLASS = {
   warning:
     "bg-amber-600 hover:bg-amber-700 text-white",
   success:
-    "bg-[var(--lime-green)] hover:opacity-90 text-white",
+    "bg-[var(--lime-green-ink)] hover:opacity-90 text-white",
 };
 
 /**

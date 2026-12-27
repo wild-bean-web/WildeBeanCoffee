@@ -6,6 +6,10 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { locationApi, ordersApi, paymentsApi, menuApi, loyaltyApi } from "@/lib/api";
+import { useHolidayTheme } from "@/context/HolidayThemeContext";
+import { useHolidayModule } from "@/lib/useHolidayModule";
+
+const loadHolidayOrderMark = async () => (await import("@/components/holiday/HolidayPageBits")).HolidayOrderMark;
 import { applyBeanStampsToCart } from "@/lib/beanStampsPricing";
 import {
   BEAN_STAMPS_ENABLED,
@@ -20,11 +24,16 @@ import { useAuth } from "@/hooks/useAuth";
 import Lottie from "lottie-react";
 import CustomizationModal from "@/components/CustomizationModal";
 import BeanStampsPromo from "@/components/BeanStampsPromo";
-import { ADMIN_ORDER_COMP_ENABLED, GRAND_OPENING_DATE } from "@/lib/constants";
+import { ADMIN_ORDER_COMP_ENABLED, GRAND_OPENING_DATE, PICKUP_MIN_LEAD_MINUTES } from "@/lib/constants";
 import {
   getPickupLeadTimeError,
   getPickupLeadTimeErrorFromIso,
 } from "@/lib/pickupValidation";
+import {
+  CATERING_PICKUP_LEAD_MINUTES,
+  cartHasCatering,
+  firstSlotAtLeastLeadFromNow,
+} from "@/lib/pickupSlots";
 import { clearPostCheckoutClientState } from "@/lib/checkoutClientState";
 import {
   PICKUP_COFFEE_FRESHNESS_NOTE,
@@ -32,6 +41,10 @@ import {
 } from "@/lib/pickupCoffeeFreshnessNote";
 import PickupArrivalNotice from "@/components/PickupArrivalNotice";
 import { STORE_TIME_ZONE } from "@/lib/dateTime";
+import {
+  contactFieldErrors,
+} from "@/lib/checkoutProfile";
+import { checkoutAccountBlock } from "@/lib/profileSettings";
 
 function formatInTimeZoneParts(date, timeZone) {
   const parts = new Intl.DateTimeFormat("en-US", {
@@ -86,6 +99,8 @@ function OrderPageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { user, loading: authLoading } = useAuth();
+  const { enabled: holidayOn } = useHolidayTheme();
+  const HolidayOrderMark = useHolidayModule(loadHolidayOrderMark);
 
   const [now, setNow] = useState(() =>
     typeof window !== "undefined" ? Date.now() : 0,
@@ -121,6 +136,7 @@ function OrderPageContent() {
     email: "",
   });
   const [validationErrors, setValidationErrors] = useState({});
+  const [checkoutBlock, setCheckoutBlock] = useState(null);
 
   // Order details
   const [pickupTime, setPickupTime] = useState("");
@@ -359,9 +375,22 @@ function OrderPageContent() {
     }
   }, [cart, beanStampsRedeemCartKey, adminCompActive, taxRate, tipChip, user]);
 
+  const pickupLeadMinutes = cartHasCatering(cart)
+    ? CATERING_PICKUP_LEAD_MINUTES
+    : PICKUP_MIN_LEAD_MINUTES;
+
   // Calculate the first available time slot for today (next 10-min increment from now, but not before store open)
   const getFirstAvailableTime = () => {
     const now = new Date();
+    if (cartHasCatering(cart)) {
+      return firstSlotAtLeastLeadFromNow(now, {
+        leadMinutes: CATERING_PICKUP_LEAD_MINUTES,
+        openHour: storeHours.open,
+        openMinute: 0,
+        closeHour: storeHours.close,
+        closeMinute: storeHours.closeMinute ?? 0,
+      });
+    }
     const currentHour = now.getHours();
     const currentMinute = now.getMinutes();
 
@@ -599,7 +628,11 @@ function OrderPageContent() {
 
     const revalidateStalePickup = () => {
       if (!selectedDate || !selectedTime) return;
-      const msg = getPickupLeadTimeError(selectedDate, selectedTime);
+      const msg = getPickupLeadTimeError(
+        selectedDate,
+        selectedTime,
+        pickupLeadMinutes,
+      );
       if (!msg) return;
       setSelectedTime("");
       setPickupTime("");
@@ -620,7 +653,42 @@ function OrderPageContent() {
       window.removeEventListener("focus", onWinFocus);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [selectedDate, selectedTime]);
+  }, [selectedDate, selectedTime, pickupLeadMinutes]);
+
+  // A regular pickup time is too soon once a catering item is in the cart.
+  useEffect(() => {
+    if (!cartHasCatering(cart) || !selectedDate) return;
+    const slots = getTimeSlotsForDate(selectedDate);
+    const cateringMessage =
+      "Catering needs 5 hours to prepare. Choose a pickup time at least 5 hours from now.";
+    if (slots.length === 0) {
+      const next = getAvailableDates().find(
+        (date) => getTimeSlotsForDate(date.value).length > 0,
+      );
+      if (selectedTime) {
+        setSelectedTime("");
+        setPickupTime("");
+      }
+      if (next?.value && next.value !== selectedDate) {
+        setSelectedDate(next.value);
+      }
+      setValidationErrors((prev) =>
+        prev.pickupTime === cateringMessage
+          ? prev
+          : { ...prev, pickupTime: cateringMessage },
+      );
+      return;
+    }
+    if (selectedTime && !slots.some((slot) => slot.value === selectedTime)) {
+      setSelectedTime("");
+      setPickupTime("");
+      setValidationErrors((prev) =>
+        prev.pickupTime === cateringMessage
+          ? prev
+          : { ...prev, pickupTime: cateringMessage },
+      );
+    }
+  }, [cart, selectedDate, selectedTime, storeHours, locationHours]);
 
   // Close dropdowns when clicking outside
   useEffect(() => {
@@ -858,60 +926,9 @@ function OrderPageContent() {
     }).format(price);
   };
 
-  // Validation functions
-  const validatePhone = (phone) => {
-    // Remove all non-digit characters for validation
-    const digitsOnly = phone.replace(/\D/g, "");
-    // Valid if it has 10 or more digits (allows country codes)
-    return digitsOnly.length >= 10;
-  };
-
-  const validateEmail = (email) => {
-    if (!email || email.trim() === "") return true; // Email is optional
-    // Simple email validation regex
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email);
-  };
-
   const validateForm = () => {
-    const errors = {};
+    const errors = user ? {} : contactFieldErrors(customerInfo);
 
-    // Only validate customer info if user is not signed in
-    if (!user) {
-      if (!customerInfo.firstName || !customerInfo.firstName.trim()) {
-        errors.firstName = "First name is required";
-      }
-      if (
-        !customerInfo.lastName?.trim() ||
-        customerInfo.lastName.trim().length < 2
-      ) {
-        errors.lastName = "Last name is required";
-      }
-
-      if (!customerInfo.phone || !customerInfo.phone.trim()) {
-        errors.phone = "Phone number is required";
-      } else if (!validatePhone(customerInfo.phone)) {
-        errors.phone = "Please enter a valid phone number (at least 10 digits)";
-      }
-
-      // Email is required for payment processing
-      if (!customerInfo.email || !customerInfo.email.trim()) {
-        errors.email = "Email is required";
-      } else if (!validateEmail(customerInfo.email)) {
-        errors.email = "Please enter a valid email address";
-      }
-    } else {
-      // If user is signed in, ensure they have email
-      if (!user.email && !customerInfo.email) {
-        errors.email = "Email is required";
-      }
-      const signedInLastName = (user.lastName || customerInfo.lastName || "").trim();
-      if (signedInLastName.length < 2) {
-        errors.lastName = "Last name is required";
-      }
-    }
-
-    // Validate pickup date and time
     if (!selectedDate) {
       errors.pickupDate = "Please select a pickup date";
     }
@@ -919,12 +936,34 @@ function OrderPageContent() {
     if (!selectedTime) {
       errors.pickupTime = "Please select a pickup time";
     } else if (selectedDate) {
-      const leadErr = getPickupLeadTimeError(selectedDate, selectedTime);
+      const leadErr = getPickupLeadTimeError(
+        selectedDate,
+        selectedTime,
+        pickupLeadMinutes,
+      );
       if (leadErr) {
         errors.pickupTime = leadErr;
       }
     }
 
+    const hasPickupError = Boolean(errors.pickupDate || errors.pickupTime);
+    const hasGuestContactError = !user && Object.keys(errors).some((key) => errors[key]);
+    if (hasPickupError || hasGuestContactError) {
+      setCheckoutBlock(null);
+      setValidationErrors(errors);
+      return Object.keys(errors).length === 0;
+    }
+
+    if (user) {
+      const block = checkoutAccountBlock(user);
+      if (block) {
+        setCheckoutBlock(block);
+        setValidationErrors({});
+        return false;
+      }
+    }
+
+    setCheckoutBlock(null);
     setValidationErrors(errors);
     return Object.keys(errors).length === 0;
   };
@@ -936,6 +975,11 @@ function OrderPageContent() {
 
     // Validate form
     if (!validateForm()) {
+      window.setTimeout(() => {
+        document
+          .querySelector("[data-checkout-field]")
+          ?.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 50);
       return;
     }
 
@@ -1227,7 +1271,10 @@ function OrderPageContent() {
     setPaymentProcessing(true);
     setError(null);
 
-    const isoLeadErr = getPickupLeadTimeErrorFromIso(pickupTime);
+    const isoLeadErr = getPickupLeadTimeErrorFromIso(
+      pickupTime,
+      pickupLeadMinutes,
+    );
     if (isoLeadErr) {
       setValidationErrors((prev) => ({ ...prev, pickupTime: isoLeadErr }));
       setPaymentProcessing(false);
@@ -1424,7 +1471,7 @@ function OrderPageContent() {
             <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
               <Link
                 href="/shop"
-                className="rounded-full bg-[var(--lime-green)] px-6 py-3 text-white font-semibold transition-colors hover:bg-[var(--lime-green-dark)]"
+                className="rounded-full bg-[var(--lime-green-ink)] px-6 py-3 text-white font-semibold transition-colors hover:bg-[var(--lime-green-ink-dark)]"
               >
                 Continue Shopping
               </Link>
@@ -1474,7 +1521,7 @@ function OrderPageContent() {
             <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
               <Link
                 href="/menu"
-                className="rounded-full bg-[var(--lime-green)] px-6 py-3 text-white font-semibold transition-colors hover:bg-[var(--lime-green-dark)]"
+                className="rounded-full bg-[var(--lime-green-ink)] px-6 py-3 text-white font-semibold transition-colors hover:bg-[var(--lime-green-ink-dark)]"
               >
                 View Menu
               </Link>
@@ -1551,7 +1598,7 @@ function OrderPageContent() {
             <div className="space-y-3">
               <Link
                 href={`/orders?orderId=${orderId}`}
-                className="block rounded-full bg-[var(--lime-green)] px-6 py-3 text-white font-semibold transition-colors hover:bg-[var(--lime-green-dark)]"
+                className="block rounded-full bg-[var(--lime-green-ink)] px-6 py-3 text-white font-semibold transition-colors hover:bg-[var(--lime-green-ink-dark)]"
               >
                 Track Order
               </Link>
@@ -1655,8 +1702,9 @@ function OrderPageContent() {
             <span className="font-medium">Back to Menu</span>
           </Link>
         </div>
-        <h1 className="mb-4 text-3xl font-bold text-[var(--coffee-brown)] sm:mb-5 sm:text-4xl">
+        <h1 className={`${holidayOn ? "relative " : ""}mb-4 text-3xl font-bold text-[var(--coffee-brown)] sm:mb-5 sm:text-4xl`}>
           Checkout
+          {HolidayOrderMark ? <HolidayOrderMark /> : null}
         </h1>
 
         <BeanStampsPromo variant="checkout" />
@@ -1683,7 +1731,7 @@ function OrderPageContent() {
                     )}
                   </div>
                   {loyalty?.rewardReady && (
-                    <span className="inline-flex items-center rounded-full bg-[var(--lime-green)] px-3 py-1 text-xs font-bold text-white shadow-sm sm:text-sm">
+                    <span className="inline-flex items-center rounded-full bg-[var(--lime-green-ink)] px-3 py-1 text-xs font-bold text-white shadow-sm sm:text-sm">
                       Reward ready
                     </span>
                   )}
@@ -1749,7 +1797,7 @@ function OrderPageContent() {
                 <div className="mb-4 rounded-xl border-2 border-[var(--lime-green)] bg-[var(--lime-green-light)]/40 px-4 py-3 text-sm text-[var(--coffee-brown)]">
                   <span className="font-semibold">Bean Stamps</span>
                   {loyalty.rewardReady ? (
-                    <span className="ml-2 font-bold text-[var(--lime-green-dark)]">
+                    <span className="ml-2 font-bold text-[var(--lime-green-ink)]">
                       Reward ready — use <strong>Apply reward</strong> on an eligible item before checkout.
                     </span>
                   ) : (
@@ -1985,8 +2033,8 @@ function OrderPageContent() {
                                     }
                                     className={`inline-flex items-center gap-1.5 rounded-lg border-2 px-2.5 py-1.5 text-xs font-semibold transition-colors ${
                                       beanStampsRedeemCartKey === itemKey
-                                        ? "border-[var(--lime-green)] bg-[var(--lime-green)] text-white"
-                                        : "border-[var(--coffee-brown)] text-[var(--coffee-brown)] hover:bg-[var(--lime-green-light)]"
+                                        ? "border-[var(--lime-green)] bg-[var(--lime-green-ink)] text-white"
+                                        : "border-[var(--coffee-brown)] text-[var(--coffee-brown)] hover:bg-[var(--lime-green-ink-dark)]"
                                     }`}
                                   >
                                     {beanStampsRedeemCartKey === itemKey ? (
@@ -2037,7 +2085,7 @@ function OrderPageContent() {
               <div className="mt-6 border-t border-gray-200 pt-4">
                 <div className="space-y-2">
                   {BEAN_STAMPS_ENABLED && beanStampsRedeemCartKey && (
-                    <div className="flex justify-between text-sm text-[var(--lime-green-dark)] font-semibold">
+                    <div className="flex justify-between text-sm text-[var(--lime-green-ink)] font-semibold">
                       <span>Bean Stamps reward</span>
                       <span className="text-right max-w-[65%]">
                         {beanStampsRewardLineName
@@ -2217,7 +2265,7 @@ function OrderPageContent() {
                     </p>
                   )}
                   {isRewardZeroCheckout && (
-                    <p className="text-xs text-center text-[var(--lime-green-dark)] font-medium mt-2">
+                    <p className="text-xs text-center text-[var(--lime-green-ink)] font-medium mt-2">
                       Your Bean Stamps reward covers this order — no payment required.
                     </p>
                   )}
@@ -2235,28 +2283,42 @@ function OrderPageContent() {
               <h2 className="mb-6 text-2xl font-semibold text-[var(--coffee-brown)]">
                 {user ? "Order Details" : "Customer Information"}
               </h2>
-              {user && !(user.lastName || "").trim() && (
-                <div className="mb-4">
-                  <label className="mb-2 block text-sm font-medium text-[var(--coffee-brown)]">
-                    Last Name *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={customerInfo.lastName}
-                    onChange={(e) =>
-                      setCustomerInfo({ ...customerInfo, lastName: e.target.value })
-                    }
-                    className={`w-full rounded-lg border px-4 py-2 focus:outline-none focus:ring-2 ${
-                      validationErrors.lastName
-                        ? "border-red-500 focus:ring-red-500"
-                        : "border-gray-300 focus:border-[var(--lime-green)] focus:ring-[var(--lime-green)]"
-                    }`}
-                    placeholder="Doe"
-                  />
-                  {validationErrors.lastName && (
-                    <p className="mt-1 text-sm text-red-600">{validationErrors.lastName}</p>
-                  )}
+              {checkoutBlock && (
+                <div
+                  className="fixed inset-0 z-[200] flex items-center justify-center bg-black/40 px-4"
+                  role="presentation"
+                >
+                  <div
+                    role="dialog"
+                    aria-modal="true"
+                    aria-labelledby="checkout-account-block-title"
+                    className="w-full max-w-md rounded-lg bg-white p-6 shadow-lg"
+                  >
+                    <p
+                      id="checkout-account-block-title"
+                      className="text-base text-[var(--coffee-brown)]"
+                    >
+                      {checkoutBlock.message}
+                    </p>
+                    <div className="mt-6 flex flex-col gap-3">
+                      <button
+                        type="button"
+                        onClick={() => router.push(checkoutBlock.href)}
+                        className="w-full rounded-full bg-[var(--lime-green-ink)] px-6 py-3 font-semibold text-white hover:bg-[var(--lime-green-ink-dark)]"
+                      >
+                        {checkoutBlock.kind === "email"
+                          ? "Register a new account"
+                          : "Update profile"}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setCheckoutBlock(null)}
+                        className="w-full rounded-full border border-gray-300 px-6 py-3 text-sm text-[var(--coffee-brown)]"
+                      >
+                        Close
+                      </button>
+                    </div>
+                  </div>
                 </div>
               )}
 
@@ -2271,7 +2333,11 @@ function OrderPageContent() {
                 {!user && (
                   <>
                     <div className="grid grid-cols-2 gap-4">
-                      <div>
+                      <div
+                        {...(validationErrors.firstName
+                          ? { "data-checkout-field": "firstName" }
+                          : {})}
+                      >
                         <label className="mb-2 block text-sm font-medium text-[var(--coffee-brown)]">
                           First Name *
                         </label>
@@ -2305,7 +2371,11 @@ function OrderPageContent() {
                         )}
                       </div>
 
-                      <div>
+                      <div
+                        {...(validationErrors.lastName
+                          ? { "data-checkout-field": "lastName" }
+                          : {})}
+                      >
                         <label className="mb-2 block text-sm font-medium text-[var(--coffee-brown)]">
                           Last Name *
                         </label>
@@ -2339,7 +2409,11 @@ function OrderPageContent() {
                       </div>
                     </div>
 
-                    <div>
+                    <div
+                      {...(validationErrors.phone
+                        ? { "data-checkout-field": "phone" }
+                        : {})}
+                    >
                       <label className="mb-2 block text-sm font-medium text-[var(--coffee-brown)]">
                         Phone *
                       </label>
@@ -2373,7 +2447,11 @@ function OrderPageContent() {
                       )}
                     </div>
 
-                    <div>
+                    <div
+                      {...(validationErrors.email
+                        ? { "data-checkout-field": "email" }
+                        : {})}
+                    >
                       <label className="mb-2 block text-sm font-medium text-[var(--coffee-brown)]">
                         Email *
                       </label>
@@ -2413,9 +2491,20 @@ function OrderPageContent() {
                   <label className="mb-2 block text-sm font-medium text-[var(--coffee-brown)]">
                     Preferred Pickup Time *
                   </label>
+                  {cartHasCatering(cart) && (
+                    <p className="mb-2 text-sm text-gray-600">
+                      Catering needs 5 hours to prepare. Choose a pickup time at least 5 hours from now.
+                    </p>
+                  )}
 
                   {/* Date Picker */}
-                  <div className="mb-3 relative" data-date-picker>
+                  <div
+                    className="mb-3 relative"
+                    data-date-picker
+                    {...(validationErrors.pickupDate
+                      ? { "data-checkout-field": "pickupDate" }
+                      : {})}
+                  >
                     <button
                       type="button"
                       onClick={() => {
@@ -2479,7 +2568,7 @@ function OrderPageContent() {
                             onClick={() => handleDateSelect(date.value)}
                             className={`w-full px-4 py-2 text-left hover:bg-gray-100 transition-colors ${
                               selectedDate === date.value
-                                ? "bg-[var(--lime-green)] text-white hover:bg-[var(--lime-green-dark)]"
+                                ? "bg-[var(--lime-green-ink)] text-white hover:bg-[var(--lime-green-ink-dark)]"
                                 : "text-[var(--coffee-brown)]"
                             }`}
                           >
@@ -2492,7 +2581,13 @@ function OrderPageContent() {
 
                   {/* Time Picker */}
                   {selectedDate && (
-                    <div className="relative" data-time-picker>
+                    <div
+                      className="relative"
+                      data-time-picker
+                      {...(validationErrors.pickupTime
+                        ? { "data-checkout-field": "pickupTime" }
+                        : {})}
+                    >
                       <button
                         type="button"
                         onClick={() => {
@@ -2501,6 +2596,7 @@ function OrderPageContent() {
                             const msg = getPickupLeadTimeError(
                               selectedDate,
                               selectedTime,
+                              pickupLeadMinutes,
                             );
                             if (msg) {
                               setSelectedTime("");
@@ -2574,7 +2670,7 @@ function OrderPageContent() {
                                 onClick={() => handleTimeSelect(slot.value)}
                                 className={`w-full px-4 py-2 text-left hover:bg-gray-100 transition-colors ${
                                   selectedTime === slot.value
-                                    ? "bg-[var(--lime-green)] text-white hover:bg-[var(--lime-green-dark)]"
+                                    ? "bg-[var(--lime-green-ink)] text-white hover:bg-[var(--lime-green-ink-dark)]"
                                     : "text-[var(--coffee-brown)]"
                                 }`}
                               >
@@ -2621,10 +2717,27 @@ function OrderPageContent() {
 
                 {!showPayment ? (
                   <>
+                    {Object.values(validationErrors).some(Boolean) && (
+                      <div
+                        role="alert"
+                        className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
+                      >
+                        <p className="font-medium">
+                          We still need a few details before payment.
+                        </p>
+                        <ul className="mt-1 list-disc pl-5">
+                          {Object.values(validationErrors)
+                            .filter(Boolean)
+                            .map((message) => (
+                              <li key={message}>{message}</li>
+                            ))}
+                        </ul>
+                      </div>
+                    )}
                     <button
                       type="submit"
                       disabled={loading || !selectedDate || !selectedTime}
-                      className="w-full rounded-full bg-[var(--lime-green)] px-6 py-3 text-white font-semibold transition-colors hover:bg-[var(--lime-green-dark)] disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="w-full rounded-full bg-[var(--lime-green-ink)] px-6 py-3 text-white font-semibold transition-colors hover:bg-[var(--lime-green-ink-dark)] disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {adminCompActive
                         ? "Place Order"
@@ -2655,7 +2768,7 @@ function OrderPageContent() {
                           type="button"
                           onClick={handleCreateCheckout}
                           disabled={paymentProcessing || loading}
-                          className="w-full rounded-full bg-[var(--lime-green)] px-6 py-3 text-white font-semibold transition-colors hover:bg-[var(--lime-green-dark)] disabled:opacity-50 disabled:cursor-not-allowed"
+                          className="w-full rounded-full bg-[var(--lime-green-ink)] px-6 py-3 text-white font-semibold transition-colors hover:bg-[var(--lime-green-ink-dark)] disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                           {paymentProcessing ? "Processing..." : "Place Order"}
                         </button>
@@ -2676,7 +2789,7 @@ function OrderPageContent() {
                             type="button"
                             onClick={handleCreateCheckout}
                             disabled={paymentProcessing || loading}
-                            className="w-full rounded-full bg-[var(--lime-green)] px-6 py-3 text-white font-semibold transition-colors hover:bg-[var(--lime-green-dark)] disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="w-full rounded-full bg-[var(--lime-green-ink)] px-6 py-3 text-white font-semibold transition-colors hover:bg-[var(--lime-green-ink-dark)] disabled:opacity-50 disabled:cursor-not-allowed"
                           >
                             {paymentProcessing
                               ? "Processing..."

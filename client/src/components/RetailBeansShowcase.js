@@ -4,6 +4,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import { useHolidayModule } from "@/lib/useHolidayModule";
+
+const loadHolidayShopBits = async () => (await import("@/components/holiday/HolidayPageBits")).HolidayShopBits;
+const loadHolidayPickRibbon = async () => (await import("@/components/holiday/HolidayPageBits")).HolidayPickRibbon;
 import {
   RETAIL_YIRGACHEFFE,
   formatRetailPrice,
@@ -15,6 +19,8 @@ import {
  */
 export default function RetailBeansShowcase({ variant = "home", shippingEnabled = false }) {
   const bean = RETAIL_YIRGACHEFFE;
+  const HolidayShopBits = useHolidayModule(loadHolidayShopBits);
+  const HolidayPickRibbon = useHolidayModule(loadHolidayPickRibbon);
   const sectionRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -58,6 +64,8 @@ export default function RetailBeansShowcase({ variant = "home", shippingEnabled 
             className="relative min-h-[220px] overflow-hidden bg-white sm:min-h-[280px] lg:col-span-5 lg:min-h-[320px]"
           >
             {productImage}
+            {/* eslint-disable-next-line react-hooks/static-components */}
+            {HolidayPickRibbon ? <HolidayPickRibbon /> : null}
             <div className="absolute left-4 top-4 z-10 rounded-full bg-[var(--coffee-brown)]/90 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
               {shippingEnabled ? "Ships in the US" : "In store only"}
             </div>
@@ -70,7 +78,7 @@ export default function RetailBeansShowcase({ variant = "home", shippingEnabled 
               viewport={{ once: true }}
               transition={{ duration: 0.55, delay: 0.08 }}
             >
-              <p className="mb-2 text-xs font-bold uppercase tracking-[0.22em] text-[var(--lime-green-dark)]">
+              <p className="mb-2 text-xs font-bold uppercase tracking-[0.22em] text-[var(--lime-green-ink)]">
                 Fresh roasted whole beans
               </p>
               <h2
@@ -121,7 +129,7 @@ export default function RetailBeansShowcase({ variant = "home", shippingEnabled 
                 </div>
                 <Link
                   href={shippingEnabled ? "/shop/ship" : "/location"}
-                  className="inline-flex items-center gap-2 rounded-full bg-[var(--lime-green)] px-6 py-3 text-sm font-bold text-white shadow-md transition hover:bg-[var(--lime-green-dark)] hover:shadow-lg"
+                  className="inline-flex items-center gap-2 rounded-full bg-[var(--lime-green-ink)] px-6 py-3 text-sm font-bold text-white shadow-md transition hover:bg-[var(--lime-green-ink-dark)] hover:shadow-lg"
                 >
                   {shippingEnabled ? "Get it Shipped" : "Visit us in store"}
                   <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
@@ -129,6 +137,8 @@ export default function RetailBeansShowcase({ variant = "home", shippingEnabled 
                   </svg>
                 </Link>
               </div>
+              {/* eslint-disable-next-line react-hooks/static-components */}
+              {HolidayShopBits ? <HolidayShopBits /> : null}
             </motion.div>
           </div>
         </div>
@@ -310,7 +320,9 @@ export default function RetailBeansShowcase({ variant = "home", shippingEnabled 
             </motion.div>
 
             <p className="mt-5 text-sm text-white/50">
-              Fresh roasted whole beans. Sold exclusively in store at 1532 Rockville Pike.
+              {shippingEnabled
+                ? "Fresh roasted whole beans. In store at 1532 Rockville Pike, or shipped in the US by UPS Ground."
+                : "Fresh roasted whole beans. Sold in store at 1532 Rockville Pike."}
             </p>
           </div>
         </div>

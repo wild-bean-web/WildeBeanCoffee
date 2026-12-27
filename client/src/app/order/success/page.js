@@ -8,6 +8,10 @@ import { ordersApi } from "@/lib/api";
 import { clearPostCheckoutClientState } from "@/lib/checkoutClientState";
 import { PICKUP_COFFEE_FRESHNESS_NOTE } from "@/lib/pickupCoffeeFreshnessNote";
 import PickupArrivalNotice from "@/components/PickupArrivalNotice";
+import { useHolidayTheme } from "@/context/HolidayThemeContext";
+import { useHolidayModule } from "@/lib/useHolidayModule";
+
+const loadHolidaySuccessBurst = () => import("@/components/holiday/HolidaySuccessBurst");
 
 /** Clover may leave this literal in successUrl if redirect template is not substituted. */
 const UNRESOLVED_CHECKOUT_SESSION_PLACEHOLDER = "{CHECKOUT_SESSION_ID}";
@@ -32,6 +36,8 @@ async function withRetries(fn, { tries = 3, baseMs = 700 } = {}) {
 function OrderSuccessContent() {
   const searchParams = useSearchParams();
   const checkoutId = searchParams.get("checkoutId");
+  const { enabled: holidayOn } = useHolidayTheme();
+  const HolidaySuccessBurst = useHolidayModule(loadHolidaySuccessBurst);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [orderId, setOrderId] = useState(null);
@@ -221,7 +227,7 @@ function OrderSuccessContent() {
             <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
               <a
                 href={`mailto:${SHOP_CONTACT_EMAIL}?subject=Online order help`}
-                className="rounded-full bg-[var(--lime-green)] px-6 py-3 text-center text-white font-semibold transition-colors hover:bg-[var(--lime-green-dark)]"
+                className="rounded-full bg-[var(--lime-green-ink)] px-6 py-3 text-center text-white font-semibold transition-colors hover:bg-[var(--lime-green-ink-dark)]"
               >
                 Email the shop
               </a>
@@ -264,8 +270,9 @@ function OrderSuccessContent() {
                 </svg>
               </div>
             </div>
-            <h1 className="mb-2 text-3xl font-bold text-[var(--coffee-brown)]">
+            <h1 className={`${holidayOn ? "relative " : ""}mb-2 text-3xl font-bold text-[var(--coffee-brown)]`}>
               Order Placed Successfully!
+              {HolidaySuccessBurst ? <HolidaySuccessBurst /> : null}
             </h1>
             <p className="mb-4 text-gray-600">
               {isShipment
@@ -297,7 +304,7 @@ function OrderSuccessContent() {
           <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
             <Link
               href="/shop"
-              className="rounded-full bg-[var(--lime-green)] px-6 py-3 text-white font-semibold transition-colors hover:bg-[var(--lime-green-dark)]"
+              className="rounded-full bg-[var(--lime-green-ink)] px-6 py-3 text-white font-semibold transition-colors hover:bg-[var(--lime-green-ink-dark)]"
             >
               Continue Shopping
             </Link>

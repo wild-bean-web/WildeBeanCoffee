@@ -1,7 +1,13 @@
 import express from "express";
 import { User, Order, EmailVerification, PasswordReset } from "../models/index.js";
 import { hashPassword, comparePassword } from "../utils/password.js";
-import { isValidEmail, validatePassword, errorResponse } from "../utils/validation.js";
+import {
+  isValidEmail,
+  profileUpdateProblems,
+  signupAccountProblems,
+  validatePassword,
+  errorResponse,
+} from "../utils/validation.js";
 import { authenticate, generateToken } from "../middleware/auth.js";
 import { sendPasswordResetCode } from "../services/email.js";
 import crypto from "crypto";
@@ -17,18 +23,8 @@ router.post("/signup", async (req, res) => {
     const { firstName, lastName, email, password, confirmPassword, phone } = req.body;
     const errors = [];
 
-    // Validate required fields
-    if (!firstName || !firstName.trim()) {
-      errors.push("First name is required");
-    }
-    if (!lastName || !lastName.trim()) {
-      errors.push("Last name is required");
-    }
-    if (!email || !email.trim()) {
-      errors.push("Email is required");
-    } else if (!isValidEmail(email)) {
-      errors.push("Invalid email format");
-    }
+    errors.push(...signupAccountProblems({ firstName, lastName, email, phone }));
+
     if (!password) {
       errors.push("Password is required");
     } else {
@@ -42,10 +38,6 @@ router.post("/signup", async (req, res) => {
     } else if (password !== confirmPassword) {
       errors.push("Passwords do not match");
     }
-    if (!phone || !phone.trim()) {
-      errors.push("Phone number is required");
-    }
-
     if (errors.length > 0) {
       return errorResponse(res, 400, "Validation failed", errors);
     }
@@ -227,6 +219,43 @@ router.get("/me", authenticate, async (req, res) => {
   } catch (error) {
     console.error("Get me error:", error);
     return errorResponse(res, 500, "Failed to get user information", error.message);
+  }
+});
+
+/**
+ * PATCH /api/auth/me
+ * Update the signed-in customer's first name, last name, and phone.
+ * Email is ignored. A new email requires a new account.
+ */
+router.patch("/me", authenticate, async (req, res) => {
+  try {
+    const { firstName, lastName, phone } = req.body || {};
+    const problems = profileUpdateProblems({ firstName, lastName, phone });
+    if (problems.length > 0) {
+      return errorResponse(res, 400, "Validation failed", problems);
+    }
+
+    req.user.firstName = String(firstName).trim();
+    req.user.lastName = String(lastName).trim();
+    req.user.phone = String(phone).trim();
+    await req.user.save();
+
+    return res.json({
+      success: true,
+      data: {
+        user: {
+          _id: req.user._id,
+          firstName: req.user.firstName,
+          lastName: req.user.lastName,
+          email: req.user.email,
+          phone: req.user.phone,
+          createdAt: req.user.createdAt,
+        },
+      },
+    });
+  } catch (error) {
+    console.error("Update profile error:", error);
+    return errorResponse(res, 500, "Failed to update profile", error.message);
   }
 });
 

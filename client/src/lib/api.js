@@ -464,6 +464,23 @@ export const authApi = {
   },
 
   /**
+   * Update the signed-in first name, last name, and phone.
+   * @param {{ firstName: string, lastName: string, phone: string }} profile
+   * @returns {Promise<Object>} Updated user
+   */
+  updateProfile: async (profile) => {
+    const result = await fetchJson("/api/auth/me", {
+      method: "PATCH",
+      body: JSON.stringify({
+        firstName: profile.firstName,
+        lastName: profile.lastName,
+        phone: profile.phone,
+      }),
+    });
+    return result.data.user;
+  },
+
+  /**
    * Get current user's orders
    * @returns {Promise<Array>} Array of user orders
    */
@@ -494,6 +511,13 @@ export const shippingApi = {
       body: JSON.stringify({ placeId }),
     });
     return result.data;
+  },
+};
+
+export const siteSettingsApi = {
+  getPublic: async () => {
+    const result = await fetchJson("/api/site-settings/public");
+    return result.holidayTheme;
   },
 };
 

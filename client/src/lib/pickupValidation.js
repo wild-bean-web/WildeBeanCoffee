@@ -1,5 +1,13 @@
 import { PICKUP_MIN_LEAD_MINUTES } from "@/lib/constants";
 
+function formatLead(leadMinutes) {
+  if (leadMinutes > 0 && leadMinutes % 60 === 0) {
+    const hours = leadMinutes / 60;
+    return `${hours} hour${hours === 1 ? "" : "s"}`;
+  }
+  return `${leadMinutes} minutes`;
+}
+
 /**
  * Validates a local calendar date + "HH:mm" slot (same construction as order page pickup ISO).
  * @param {string} dateStr - YYYY-MM-DD
@@ -20,7 +28,7 @@ export function getPickupLeadTimeError(dateStr, timeStr, leadMinutes = PICKUP_MI
   }
   const minAllowed = Date.now() + leadMinutes * 60 * 1000;
   if (slotStart.getTime() < minAllowed) {
-    return `Pickup must be at least ${leadMinutes} minutes from now. Please select a new time.`;
+    return `Pickup must be at least ${formatLead(leadMinutes)} from now. Please select a new time.`;
   }
   return null;
 }
@@ -39,7 +47,7 @@ export function getPickupLeadTimeErrorFromIso(iso, leadMinutes = PICKUP_MIN_LEAD
   }
   const minAllowed = Date.now() + leadMinutes * 60 * 1000;
   if (d.getTime() < minAllowed) {
-    return `Pickup must be at least ${leadMinutes} minutes from now. Please return to the order page and choose a new pickup time.`;
+    return `Pickup must be at least ${formatLead(leadMinutes)} from now. Please return to the order page and choose a new pickup time.`;
   }
   return null;
 }

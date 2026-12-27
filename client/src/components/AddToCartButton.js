@@ -54,7 +54,7 @@ export default function AddToCartButton({
     <button
       onClick={handleClick}
       disabled={disabled}
-      className={`rounded-full bg-[var(--lime-green)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--lime-green-dark)] disabled:opacity-50 disabled:cursor-not-allowed ${className}`}
+      className={`rounded-full bg-[var(--lime-green-ink)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--lime-green-ink-dark)] disabled:opacity-50 disabled:cursor-not-allowed ${className}`}
     >
       Add to Cart
     </button>

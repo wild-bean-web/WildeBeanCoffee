@@ -117,7 +117,7 @@ function OrdersPageContent() {
             <p className="text-lg text-gray-600">You haven't placed any orders yet.</p>
             <a
               href="/order"
-              className="mt-4 inline-block rounded-full bg-[var(--lime-green)] px-6 py-2 text-white font-semibold transition-all hover:bg-[var(--lime-green-dark)]"
+              className="mt-4 inline-block rounded-full bg-[var(--lime-green-ink)] px-6 py-2 text-white font-semibold transition-all hover:bg-[var(--lime-green-ink-dark)]"
             >
               Place Your First Order
             </a>

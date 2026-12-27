@@ -3,8 +3,8 @@
  * Keep in sync with the "Included Supplies" branch in CustomizationModal defaults.
  */
 const INCLUDED_SUPPLIES_DEFAULT =
-  "Sugar, Sweeteners, Stirrers & Napkins";
-const INCLUDED_SUPPLIES_OPT_OUT = "No supplies";
+  "Sugar, Sweeteners, Stirrers, Napkins & Cups w/lids";
+const INCLUDED_SUPPLIES_OPT_OUT = "No Supplies";
 
 describe("catering Included Supplies defaults", () => {
   it("defaults to the include option and offers an opt-out", () => {

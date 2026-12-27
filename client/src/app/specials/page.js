@@ -25,7 +25,7 @@ function formatWeek(special) {
 
 function SectionLabel({ children }) {
   return (
-    <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--lime-green-dark)]">
+    <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--lime-green-ink)]">
       {children}
     </p>
   );
@@ -296,7 +296,7 @@ export default function StaffSpecialsPage() {
                   onClick={() => setCategory(cat)}
                   className={`shrink-0 rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${
                     selected
-                      ? "bg-[var(--lime-green)] text-white"
+                      ? "bg-[var(--lime-green-ink)] text-white"
                       : "bg-white/15 text-white hover:bg-white/25"
                   }`}
                 >

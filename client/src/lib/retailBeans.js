@@ -5,13 +5,13 @@
 export const RETAIL_YIRGACHEFFE = {
   id: "ethiopian-yirgacheffe-retail",
   name: "Ethiopian Yirgacheffe",
-  tagline: "Fresh Roasted Whole Beans · Single Origin",
+  tagline: "Whole Beans · Single Origin",
   fullTitle:
-    "Ethiopian Yirgacheffe Whole Coffee Beans — Single Origin Arabica, Fresh Roasted Premium Coffee",
+    "Ethiopian Yirgacheffe Whole Coffee Beans — Single Origin Arabica",
   description:
-    "Specialty Arabica from high-altitude farms in southern Ethiopia. Bright and fragrant with floral jasmine, citrus and bergamot acidity, and fruit notes of blueberry and peach. Sold as freshly roasted whole beans — grind at home for the freshest cup.",
+    "Ethiopian Yirgacheffe. Bright, with floral jasmine, citrus and bergamot, and fruit notes of blueberry and peach. Sold as whole beans.",
   shortDescription:
-    "Freshly roasted whole beans — bright single-origin Arabica with floral jasmine, citrus, bergamot, and soft fruit notes.",
+    "Whole beans — bright single-origin Arabica with floral jasmine, citrus, bergamot, and soft fruit notes.",
   origin: "Yirgacheffe, Ethiopia",
   roastLevel: "Medium",
   bagSize: "12 oz",

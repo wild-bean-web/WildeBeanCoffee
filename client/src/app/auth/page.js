@@ -80,7 +80,7 @@ function AuthPageContent() {
                 setToast(null);
                 setMode("signup");
               }}
-              className="rounded-lg bg-[var(--lime-green)] px-6 py-2 text-white font-semibold transition-all hover:bg-[var(--lime-green-dark)] hover:scale-105 flex-1"
+              className="rounded-lg bg-[var(--lime-green-ink)] px-6 py-2 text-white font-semibold transition-all hover:bg-[var(--lime-green-ink-dark)] hover:scale-105 flex-1"
             >
               Sign Up
             </button>
@@ -118,7 +118,7 @@ function AuthPageContent() {
                 setToast(null);
                 setMode("signin");
               }}
-              className="rounded-lg bg-[var(--lime-green)] px-6 py-2 text-white font-semibold transition-all hover:bg-[var(--lime-green-dark)] hover:scale-105 flex-1"
+              className="rounded-lg bg-[var(--lime-green-ink)] px-6 py-2 text-white font-semibold transition-all hover:bg-[var(--lime-green-ink-dark)] hover:scale-105 flex-1"
             >
               Sign In
             </button>

@@ -12,6 +12,7 @@ import menuAdminRoutes from "../routes/menuAdmin.js";
 import orderRoutes from "../routes/orders.js";
 import locationRoutes from "../routes/location.js";
 import specialsRoutes from "../routes/specials.js";
+import siteSettingsRoutes from "../routes/siteSettings.js";
 
 export function createTestApp() {
   const app = express();
@@ -27,6 +28,7 @@ export function createTestApp() {
   app.use("/api/orders", orderRoutes);
   app.use("/api/location", locationRoutes);
   app.use("/api/specials", specialsRoutes);
+  app.use("/api/site-settings", siteSettingsRoutes);
 
   // Error handler
   app.use((err, _req, res, _next) => {
