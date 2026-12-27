@@ -7,6 +7,6 @@
  * even if enabled is still true. Leave null to keep it on until the code changes.
  */
 export const holidayThemeConfig = {
-  enabled: true,
+  enabled: false,
   autoOffAt: null,
 };
