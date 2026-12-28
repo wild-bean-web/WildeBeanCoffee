@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useAuth } from "@/hooks/useAuth";
-import { locationApi, loyaltyApi, menuApi, paymentsApi } from "@/lib/api";
+import { locationApi, loyaltyApi, menuApi, paymentsApi, shippingApi } from "@/lib/api";
 import OrderPage from "@/app/order/page";
 
 jest.mock("@/hooks/useAuth", () => ({
@@ -24,6 +24,9 @@ jest.mock("@/lib/api", () => ({
   },
   loyaltyApi: {
     getMe: jest.fn(),
+  },
+  shippingApi: {
+    getOffer: jest.fn(),
   },
 }));
 
@@ -188,6 +191,71 @@ describe("Order page", () => {
     await expect(paymentsApi.createCheckout.mock.results[0].value).resolves.toEqual({
       checkoutId: "checkout-test",
       checkoutUrl: "https://payments.example.test/checkout",
+    });
+  });
+
+  describe("bags of beans", () => {
+    const OFFER = {
+      enabled: true,
+      productId: "bag-1",
+      name: "Ethiopian Yirgacheffe Whole Beans (12 oz)",
+      price: 17.53,
+      maxBags: 6,
+    };
+    const BAG = {
+      _id: "bag-1",
+      cartKey: "bag-1",
+      itemType: "product",
+      name: OFFER.name,
+      price: 17.53,
+      quantity: 1,
+    };
+
+    async function checkout(cart) {
+      installStorage(cart);
+      const user = userEvent.setup();
+      render(<OrderPage />);
+      await screen.findByRole("button", { name: "Continue to Payment" });
+      await fillGuestContact(user);
+      await chooseFirstPickupTime(user);
+      await user.click(screen.getByRole("button", { name: "Continue to Payment" }));
+      await waitFor(() => expect(paymentsApi.createCheckout).toHaveBeenCalledTimes(1));
+      return paymentsApi.createCheckout.mock.calls[0][0];
+    }
+
+    beforeEach(() => {
+      paymentsApi.createCheckout.mockClear();
+      shippingApi.getOffer.mockResolvedValue({ pickup: OFFER });
+    });
+
+    it("charges exactly the store price for one bag", async () => {
+      const payload = await checkout([BAG]);
+      expect(payload.amount).toBe(1753);
+      expect(payload.orderDraft.items[0]).toMatchObject({
+        itemType: "product",
+        itemId: "bag-1",
+        price: 17.53,
+      });
+      expect(payload.orderDraft.pickupTime).toEqual(expect.any(String));
+    });
+
+    it("taxes the drink but not the bag", async () => {
+      const payload = await checkout([...CART, BAG]);
+      // $6.00 latte + $0.36 tax + $17.53 bag
+      expect(payload.amount).toBe(2389);
+    });
+
+    it("corrects an old bag price and removes bags when pickup is off", async () => {
+      installStorage([...CART, { ...BAG, price: 12 }]);
+      const { unmount } = render(<OrderPage />);
+      expect((await screen.findAllByText("$17.53")).length).toBeGreaterThan(0);
+      unmount();
+
+      shippingApi.getOffer.mockResolvedValue({ pickup: { enabled: false } });
+      installStorage([...CART, BAG]);
+      render(<OrderPage />);
+      expect(await screen.findByText("Latte")).toBeInTheDocument();
+      expect(screen.queryByText(OFFER.name)).not.toBeInTheDocument();
     });
   });
 });

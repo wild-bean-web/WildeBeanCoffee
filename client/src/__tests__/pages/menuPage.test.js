@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { shippingApi } from "@/lib/api";
 import MenuPage from "@/app/menu/page";
 
 const mockSearchParams = new URLSearchParams();
@@ -50,6 +51,10 @@ jest.mock("@/hooks/useMenu", () => ({
   }),
 }));
 
+jest.mock("@/lib/api", () => ({
+  shippingApi: { getOffer: jest.fn() },
+}));
+
 function installStorage() {
   window.localStorage.clear();
   sessionStorage.clear();
@@ -58,6 +63,7 @@ function installStorage() {
 describe("Menu page", () => {
   beforeEach(() => {
     installStorage();
+    shippingApi.getOffer.mockResolvedValue({ pickup: { enabled: false } });
   });
 
   it("keeps a drink out of the cart until a required modifier is chosen", async () => {
@@ -90,5 +96,40 @@ describe("Menu page", () => {
       price: 1,
       quantity: 1,
     });
+  });
+
+  it("sells the Yirgacheffe bag from a Roasted Beans category", async () => {
+    shippingApi.getOffer.mockResolvedValue({
+      pickup: {
+        enabled: true,
+        productId: "bag-1",
+        name: "Ethiopian Yirgacheffe Whole Beans (12 oz)",
+        price: 17.53,
+        maxBags: 2,
+      },
+    });
+    const user = userEvent.setup();
+    render(<MenuPage />);
+
+    await user.click(await screen.findByRole("button", { name: "Roasted Beans" }));
+    expect(screen.queryByText("Latte")).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Add to Cart" }));
+    await user.click(screen.getByRole("button", { name: "Increase quantity" }));
+    expect(screen.getByRole("button", { name: "Increase quantity" })).toBeDisabled();
+
+    const cart = JSON.parse(localStorage.getItem("cart"));
+    expect(cart).toHaveLength(1);
+    expect(cart[0]).toMatchObject({
+      _id: "bag-1",
+      itemType: "product",
+      price: 17.53,
+      quantity: 2,
+    });
+  });
+
+  it("hides the Roasted Beans category when bags are not sold for pickup", async () => {
+    render(<MenuPage />);
+    expect(await screen.findByText("Latte")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Roasted Beans" })).not.toBeInTheDocument();
   });
 });

@@ -10,6 +10,8 @@ import { HostedCheckoutDraft, Location } from "../models/index.js";
 import { validateOrderPayload } from "../services/onlineOrderPlacement.js";
 import { validateTipCents, validateTipForItems, foodSubtotalCentsFromItems } from "../services/tipValidation.js";
 import { prepareBeanShipmentCheckout } from "../services/beanShipment.js";
+import { checkPickupBeans } from "../services/beanPickup.js";
+import { taxableSubtotalCents } from "../config/retailBeans.js";
 import { isBeanShippingEnabled } from "../config/featureFlags.js";
 import { orderEventEmitter } from "../services/orderEvents.js";
 import {
@@ -207,13 +209,26 @@ router.post("/create-checkout", optionalAuth, async (req, res, next) => {
     }
 
     const tipAmountCents = Math.max(0, Math.round(Number(tipAmountCentsRaw) || 0));
+    const isPickup = orderDraft?.fulfillment !== "ship";
+    if (isPickup) {
+      const beans = await checkPickupBeans(orderDraft?.items);
+      if (!beans.ok) return errorResponse(res, beans.status, beans.message);
+    }
+    // Whole-bean bags are untaxed. The draft lines say which items are bags.
+    const draftItems = Array.isArray(orderDraft?.items) ? orderDraft.items : items;
+    const taxableCents = taxableSubtotalCents(draftItems);
+    // A bag-only order has nothing to tax, so Clover must not be given a rate.
+    if (isPickup && taxableCents === 0) taxRate = 0;
     const tr = Number(taxRate) || 0;
     const foodSubtotalCents = foodSubtotalCentsFromItems(items);
     const tipCheck = validateTipCents(tipAmountCents, foodSubtotalCents);
     if (!tipCheck.ok) {
       return errorResponse(res, 400, tipCheck.error, ["tipAmountCents"]);
     }
-    const taxCents = Math.round(foodSubtotalCents * tr);
+    if (foodSubtotalCentsFromItems(draftItems) !== foodSubtotalCents && isPickup) {
+      return errorResponse(res, 400, "Payment items do not match the order", ["items"]);
+    }
+    const taxCents = Math.round(taxableCents * tr);
     const expectedCents = foodSubtotalCents + taxCents + tipAmountCents;
     if (Math.abs(Math.round(amount) - expectedCents) > 1) {
       return errorResponse(

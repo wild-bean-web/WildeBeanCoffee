@@ -64,7 +64,7 @@ export default function PrivacyPolicyPage() {
                   marketing.
                 </li>
                 <li>
-                  Place a pickup order for drinks or food: name, phone number,
+                  Place a pickup order for drinks, food, or beans: name, phone number,
                   email address when you provide one, pickup time, and special
                   instructions. We use this to make the order and tell you when
                   it is ready.

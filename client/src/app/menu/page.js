@@ -17,6 +17,13 @@ import BeanStampsPromo from "@/components/BeanStampsPromo";
 import { GRAND_OPENING_DATE, PASTRIES_ORDERING_ENABLED, PASTRIES_SECTION_NAME } from "@/lib/constants";
 import { getAddToCartLabel } from "@/lib/menuCustomizeLabel";
 import { filterMenuItemsByName } from "@/lib/menuSearch";
+import { shippingApi } from "@/lib/api";
+import {
+  ROASTED_BEANS_SECTION,
+  isWholeBeanLine,
+  pickupBagCartLine,
+  pickupBagMenuItem,
+} from "@/lib/retailBeans";
 
 const COFFEE_ESPRESSO_SECTION = "Coffee & Espresso";
 
@@ -332,7 +339,8 @@ function AddToCartControl({
           e.stopPropagation();
           onUpdateQuantity(item, 1);
         }}
-        className={`flex ${buttonSize} items-center justify-center rounded-r-full text-[var(--coffee-brown)] transition-colors hover:bg-[var(--coffee-brown-light)] hover:text-white`}
+        disabled={cartQuantity >= (item.maxQuantity || Infinity)}
+        className={`disabled:opacity-40 disabled:pointer-events-none flex ${buttonSize} items-center justify-center rounded-r-full text-[var(--coffee-brown)] transition-colors hover:bg-[var(--coffee-brown-light)] hover:text-white`}
         aria-label="Increase quantity"
       >
         <svg
@@ -454,7 +462,11 @@ function MenuItemCard({
             src={item.image}
             alt={item.name}
             fill
-            className="object-cover transition-transform duration-300 group-hover:scale-110"
+            className={`transition-transform duration-300 ${
+              isWholeBeanLine(item)
+                ? "bg-white object-contain p-2"
+                : "object-cover group-hover:scale-110"
+            }`}
             unoptimized
           />
         </div>
@@ -557,17 +569,33 @@ function MenuPageContent() {
 
   const isOrderingOpenToAll = now >= GRAND_OPENING_DATE.getTime();
   const hidePastries = isOrderingOpenToAll && !PASTRIES_ORDERING_ENABLED;
-  const visibleMenuItems = useMemo(
-    () =>
-      hidePastries
-        ? menuItems.filter((item) => item.section !== PASTRIES_SECTION_NAME)
-        : menuItems,
-    [menuItems, hidePastries]
-  );
+  const [pickupOffer, setPickupOffer] = useState(null);
+
+  // The bag is a shop product, so it comes from the shop offer, not the menu list.
+  useEffect(() => {
+    let cancelled = false;
+    shippingApi
+      .getOffer()
+      .then((offer) => {
+        if (!cancelled) setPickupOffer(offer?.pickup?.enabled ? offer.pickup : null);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const visibleMenuItems = useMemo(() => {
+    const items = hidePastries
+      ? menuItems.filter((item) => item.section !== PASTRIES_SECTION_NAME)
+      : menuItems;
+    return pickupOffer ? [...items, pickupBagMenuItem(pickupOffer)] : items;
+  }, [menuItems, hidePastries, pickupOffer]);
 
   // Define the desired order for filter buttons
   const sectionOrder = [
     "Coffee & Espresso",
+    ROASTED_BEANS_SECTION,
     "Tea",
     "Smoothies (Organic & Fresh)",
     "Wild Bowl",
@@ -631,6 +659,7 @@ function MenuPageContent() {
   // Define section display order for "All Items" view
   const sectionDisplayOrder = [
     "Coffee & Espresso",
+    ROASTED_BEANS_SECTION,
     "Tea",
     "Smoothies (Organic & Fresh)",
     "Wild Bowl",
@@ -706,6 +735,14 @@ function MenuPageContent() {
     }
   }, [selectedSection]);
 
+  const setBagQuantity = (quantity) => {
+    const others = cart.filter((item) => !isWholeBeanLine(item));
+    const updatedCart =
+      quantity > 0 ? [...others, pickupBagCartLine(pickupOffer, quantity)] : others;
+    setCart(updatedCart);
+    localStorage.setItem("cart", JSON.stringify(updatedCart));
+  };
+
   const addToCart = (menuItem, modifiers = null, modifierTotal = 0) => {
     // If item has modifiers, use the cartKey to identify unique combinations
     const cartKey = modifiers
@@ -744,6 +781,10 @@ function MenuPageContent() {
 
   const handleAddToCartClick = (menuItem) => {
     if (menuItem.onlineOrderable === false) return;
+    if (isWholeBeanLine(menuItem)) {
+      setBagQuantity(getCartQuantity(menuItem._id) + 1);
+      return;
+    }
     // Check if item has modifier groups
     const hasModifiers = menuItem.modifierGroups && menuItem.modifierGroups.length > 0;
     
@@ -770,6 +811,10 @@ function MenuPageContent() {
   };
 
   const updateCartQuantity = (menuItem, change) => {
+    if (isWholeBeanLine(menuItem)) {
+      setBagQuantity(getCartQuantity(menuItem._id) + change);
+      return;
+    }
     const existingItem = cart.find((item) => item._id === menuItem._id);
     if (!existingItem) return;
 
@@ -992,6 +1037,15 @@ function MenuPageContent() {
                 <p className="mb-5 text-sm leading-snug text-gray-600">
                   Every drink is made to order — tap any item to choose size,
                   milk, syrups and extra shots.
+                </p>
+              )}
+              {section === ROASTED_BEANS_SECTION && (
+                <p className="mb-5 text-sm leading-snug text-gray-600">
+                  Roasted in house and sold as whole beans, not ground. Same price as in store. Want it mailed?{" "}
+                  <Link href="/shop" className="font-medium underline hover:text-[var(--coffee-brown)]">
+                    See the shop
+                  </Link>
+                  .
                 </p>
               )}
               {section === "Catering" && (
@@ -1331,7 +1385,11 @@ function MenuPageContent() {
                             onClick={() =>
                               updateCartQuantity(selectedMenuItem, 1)
                             }
-                            className="flex h-12 w-12 items-center justify-center rounded-r-full text-[var(--coffee-brown)] transition-colors hover:bg-[var(--coffee-brown-light)] hover:text-white"
+                            disabled={
+                              getCartQuantity(selectedMenuItem._id) >=
+                              (selectedMenuItem.maxQuantity || Infinity)
+                            }
+                            className="disabled:opacity-40 disabled:pointer-events-none flex h-12 w-12 items-center justify-center rounded-r-full text-[var(--coffee-brown)] transition-colors hover:bg-[var(--coffee-brown-light)] hover:text-white"
                             aria-label="Increase quantity"
                           >
                             <svg

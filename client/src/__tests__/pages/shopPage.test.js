@@ -154,4 +154,37 @@ describe("Shop page", () => {
     expect(screen.queryByRole("button", { name: "Add to Cart" })).not.toBeInTheDocument();
     expect(window.localStorage.getItem("cart")).toBeNull();
   });
+
+  it("adds the Yirgacheffe bag to the pickup cart, up to the stock limit", async () => {
+    shippingApi.getOffer.mockResolvedValue({
+      enabled: true,
+      pickup: {
+        enabled: true,
+        productId: "yirg-1",
+        name: "Ethiopian Yirgacheffe Whole Beans (12 oz)",
+        price: 17.53,
+        maxBags: 2,
+      },
+    });
+    const user = userEvent.setup();
+    render(<ShopPage />);
+
+    await user.click(await screen.findByRole("button", { name: "Add for pickup" }));
+    await user.click(screen.getByRole("button", { name: "More bags" }));
+    expect(screen.getByRole("button", { name: "More bags" })).toBeDisabled();
+    expect(screen.getByRole("link", { name: /get it shipped/i })).toBeInTheDocument();
+
+    const cart = JSON.parse(window.localStorage.getItem("cart"));
+    expect(cart).toHaveLength(1);
+    expect(cart[0]).toMatchObject({
+      _id: "yirg-1",
+      itemType: "product",
+      price: 17.53,
+      quantity: 2,
+    });
+
+    await user.click(screen.getByRole("button", { name: "Fewer bags" }));
+    await user.click(screen.getByRole("button", { name: "Fewer bags" }));
+    expect(JSON.parse(window.localStorage.getItem("cart"))).toEqual([]);
+  });
 });

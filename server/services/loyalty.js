@@ -1,3 +1,4 @@
+import { taxableSubtotalCents } from "../config/retailBeans.js";
 import mongoose from "mongoose";
 import { User, LoyaltyStampCredit } from "../models/index.js";
 import {
@@ -32,7 +33,7 @@ function computeTotalsFromItems(items, taxRate = 0) {
     const qty = Math.max(1, Number(item.quantity ?? 1));
     foodSubtotalCents += unit * qty;
   }
-  const taxCents = Math.round(foodSubtotalCents * Number(taxRate) || 0);
+  const taxCents = Math.round(taxableSubtotalCents(items) * Number(taxRate) || 0);
   const subtotal = foodSubtotalCents / 100;
   const tax = taxCents / 100;
   const total = (foodSubtotalCents + taxCents) / 100;

@@ -1,3 +1,4 @@
+import { isWholeBeanLine, taxableSubtotalCents } from "@/lib/retailBeans";
 import { LOYALTY_FREE_ITEM_MAX_PRE_TAX } from "@/lib/loyaltyConstants";
 
 /**
@@ -13,6 +14,7 @@ export function applyBeanStampsToCart(cartItems, redeemCartKey, taxRate) {
   );
   if (idx === -1) return null;
   const item = cart[idx];
+  if (isWholeBeanLine(item)) return null;
   const unitPrice = Number(item.price) + Number(item.modifierTotal || 0);
   const qty = Math.max(1, Number(item.quantity) || 1);
   const linePreTax = unitPrice * qty;
@@ -26,7 +28,7 @@ export function applyBeanStampsToCart(cartItems, redeemCartKey, taxRate) {
     const u = Number(line.price) + Number(line.modifierTotal || 0);
     return sum + u * Number(line.quantity || 1);
   }, 0);
-  const tax = Number((subtotal * taxRate).toFixed(2));
+  const tax = Math.round(taxableSubtotalCents(cart) * taxRate) / 100;
   const total = Number((subtotal + tax).toFixed(2));
 
   return {

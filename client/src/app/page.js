@@ -128,7 +128,7 @@ export default function Home() {
       title: "Coffee Beans",
       subtitle: "Ethiopian Yirgacheffe · Whole Beans",
       description:
-        "Take home our single-origin Arabica as whole beans — 12 oz bags in store for $17.53.",
+        "Take home our single-origin Arabica as whole beans — 12 oz bags for $17.53. Order online and pick up in store.",
       cta: "Browse Shop",
       ctaLink: "/shop",
       cta2: "Visit Us",
