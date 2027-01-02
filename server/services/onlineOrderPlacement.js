@@ -11,6 +11,7 @@ import {
   isBeanShippingEnabled,
 } from "../config/featureFlags.js";
 import { MAX_SHIP_BAGS, validateShippingAddress } from "../config/shipping.js";
+import { isWholeBeanLine, taxableSubtotalCents } from "../config/retailBeans.js";
 import { quoteStoredShipment } from "./beanShipment.js";
 import { BEAN_STAMPS_REWARD_PAYMENT_REF } from "../config/loyaltyConstants.js";
 import { isKitchenAdminEmail } from "../config/kitchenAdmins.js";
@@ -147,7 +148,7 @@ function computeTotals(items, taxRate = 0, currency = "USD") {
     const qty = Math.max(1, Number(item.quantity ?? 1));
     foodSubtotalCents += unit * qty;
   }
-  const taxCents = Math.round(foodSubtotalCents * Number(taxRate) || 0);
+  const taxCents = Math.round(taxableSubtotalCents(items) * Number(taxRate) || 0);
   const subtotal = foodSubtotalCents / 100;
   const tax = taxCents / 100;
   const total = (foodSubtotalCents + taxCents) / 100;
@@ -161,7 +162,7 @@ function orderGrandTotalCents(items, taxRate, tipDollars = 0) {
     const qty = Math.max(1, Number(item.quantity ?? 1));
     foodSubtotalCents += unit * qty;
   }
-  const taxCents = Math.round(foodSubtotalCents * Number(taxRate) || 0);
+  const taxCents = Math.round(taxableSubtotalCents(items) * Number(taxRate) || 0);
   const tipCents = Math.round(Number(tipDollars) * 100);
   return foodSubtotalCents + taxCents + tipCents;
 }
@@ -566,6 +567,16 @@ export async function placeOnlineOrder(body, user, options = {}) {
         ok: false,
         status: 400,
         message: "Bean Stamps cannot be applied to comped orders.",
+      };
+    }
+    const rewardLine = (items || []).find(
+      (item) => String(item.cartKey || "") === beanStampsRedeemCartKey,
+    );
+    if (isWholeBeanLine(rewardLine)) {
+      return {
+        ok: false,
+        status: 400,
+        message: "Bean Stamps rewards cannot be used on bags of beans.",
       };
     }
     try {

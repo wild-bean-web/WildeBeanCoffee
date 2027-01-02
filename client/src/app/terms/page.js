@@ -44,7 +44,7 @@ export default function TermsOfUsePage() {
                 2. Description of Services
               </h2>
               <p className="mb-4 leading-relaxed">
-                Our Site lets you browse the menu and place two kinds of orders. Drinks and food are pickup at the cafe. Ethiopian Yirgacheffe whole beans can be shipped in the United States by UPS Ground. Other bags are not sold online. <strong>Payment is processed by Clover (Clover Network, LLC).</strong> We do not store your full payment card details on our servers. Payment data is handled by Clover.
+                Our Site lets you browse the menu and place two kinds of orders. Drinks, food, and bags of Ethiopian Yirgacheffe whole beans can be ordered for pickup at the cafe. The same whole beans can be shipped in the United States by UPS Ground. Other bags are not sold online. <strong>Payment is processed by Clover (Clover Network, LLC).</strong> We do not store your full payment card details on our servers. Payment data is handled by Clover.
               </p>
               <p className="leading-relaxed">
                 We reserve the right to modify, suspend, or discontinue the Site or any part of the Services at any time, with or without notice.
@@ -89,7 +89,7 @@ export default function TermsOfUsePage() {
                 5.1 Placing Orders
               </h3>
               <p className="mb-4 leading-relaxed">
-                Drinks and food ordered on the Site are for pickup at our cafe. A bean shipment is an offer to buy Ethiopian Yirgacheffe whole beans for delivery to the address you give us. We may accept or decline any order, including when an item is unavailable, a price is wrong, or we suspect fraud. An on-screen or email confirmation does not guarantee that we have accepted the order.
+                Drinks, food, and whole beans ordered for pickup on the Site are collected at our cafe. A bean shipment is an offer to buy Ethiopian Yirgacheffe whole beans for delivery to the address you give us. We may accept or decline any order, including when an item is unavailable, a price is wrong, or we suspect fraud. An on-screen or email confirmation does not guarantee that we have accepted the order.
               </p>
               <h3 className="mb-3 text-xl font-semibold text-[var(--coffee-brown)]">
                 5.2 Payment Processing (Clover)
@@ -101,7 +101,7 @@ export default function TermsOfUsePage() {
                 5.3 Pricing and Availability
               </h3>
               <p className="mb-4 leading-relaxed">
-                Prices on the Site can change, and we may correct a price error by canceling the order or asking you to confirm the corrected price. Drinks and food include Maryland sales tax. Checkout shows that tax before you pay. The rate charged at checkout is 6%. Shipped whole beans are not charged sales tax. The shipping page shows the bag price and the UPS Ground charge before you pay. A shipment can take longer than expected. A delay is handled under the refund policy below.
+                Prices on the Site can change, and we may correct a price error by canceling the order or asking you to confirm the corrected price. Drinks and food include Maryland sales tax. Checkout shows that tax before you pay. The rate charged at checkout is 6%. Bags of whole beans are not charged sales tax, for pickup or shipping. The shipping page shows the bag price and the UPS Ground charge before you pay. A shipment can take longer than expected. A delay is handled under the refund policy below.
               </p>
               <h3 className="mb-3 text-xl font-semibold text-[var(--coffee-brown)]">
                 5.4 Product and Menu Images (Visual Depictions)
@@ -128,7 +128,7 @@ export default function TermsOfUsePage() {
                 6. Food Allergen and Cross-Contamination Notice
               </h2>
               <p className="mb-4 leading-relaxed">
-                Drinks and food prepared in the cafe may contain dairy, nuts, soy, and gluten, and may also contain eggs, peanuts, or coconut. Shipped bags are whole coffee beans. We do not guarantee that any item is free of a particular allergen. Cross-contact is possible because the cafe uses shared equipment.
+                Drinks and food prepared in the cafe may contain dairy, nuts, soy, and gluten, and may also contain eggs, peanuts, or coconut. Bags are whole coffee beans, not ground. We do not guarantee that any item is free of a particular allergen. Cross-contact is possible because the cafe uses shared equipment.
               </p>
               <p className="mb-4 leading-relaxed">
                 <strong>Cross-contamination is possible in our establishment.</strong> We use shared equipment, prep areas, and storage. We cannot guarantee that any item is free of any particular allergen or that it has not come into contact with allergens during preparation, handling, or serving. If you have a food allergy or sensitivity, you should be aware of these risks and make your own decision about ordering. We do not assume any liability for allergic reactions or other adverse effects resulting from consumption of our products.

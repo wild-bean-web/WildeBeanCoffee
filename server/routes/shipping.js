@@ -11,13 +11,21 @@ import {
   autocompleteAddress,
   placesConfigured,
 } from "../services/addressAutocomplete.js";
+import { getBeanPickupOffer } from "../services/beanPickup.js";
 import { errorResponse } from "../utils/validation.js";
 
 const router = express.Router();
 
-router.get("/", (_req, res) => {
+router.get("/", async (_req, res, next) => {
+  let pickup;
+  try {
+    pickup = await getBeanPickupOffer();
+  } catch (err) {
+    return next(err);
+  }
   res.json({
     data: {
+      pickup,
       enabled: isBeanShippingEnabled(),
       bagPrice: BAG_PRICE_USD,
       maxBags: MAX_SHIP_BAGS,

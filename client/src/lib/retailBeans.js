@@ -1,5 +1,5 @@
 /**
- * Retail whole-bean offerings available for purchase in store.
+ * Retail whole-bean offerings sold in store and for pickup.
  * Keep copy launch-ready (present tense) — no "coming soon" / "launching" language.
  */
 export const RETAIL_YIRGACHEFFE = {
@@ -67,4 +67,61 @@ export function applyRetailBeanOverrides(products = []) {
       images: [RETAIL_YIRGACHEFFE.image],
     };
   });
+}
+
+/** Cart line for a pickup bag. `offer` is the `pickup` part of GET /api/shipping. */
+export function pickupBagCartLine(offer, quantity = 1) {
+  return {
+    _id: offer.productId,
+    cartKey: offer.productId,
+    itemType: "product",
+    name: offer.name,
+    price: offer.price,
+    currency: RETAIL_YIRGACHEFFE.currency,
+    image: RETAIL_YIRGACHEFFE.image,
+    quantity: Math.min(offer.maxBags, Math.max(1, Number(quantity) || 1)),
+    maxQuantity: offer.maxBags,
+  };
+}
+
+/** Menu page category that holds the bags sold for pickup. */
+export const ROASTED_BEANS_SECTION = "Roasted Beans";
+
+/** The pickup bag shaped like a menu item, so the Menu page can list it. */
+export function pickupBagMenuItem(offer) {
+  return {
+    ...pickupBagCartLine(offer),
+    section: ROASTED_BEANS_SECTION,
+    description: `${RETAIL_YIRGACHEFFE.roastLevel} roast. ${RETAIL_YIRGACHEFFE.shortDescription}`,
+    available: true,
+    onlineOrderable: true,
+  };
+}
+
+/** Same rule as the server: bags of whole beans are not taxed. */
+export function isWholeBeanLine(line) {
+  return line?.itemType === "product" && /yirgacheffe/i.test(line?.name || "");
+}
+
+/** Cents that sales tax applies to: every line except whole-bean bags. */
+export function taxableSubtotalCents(lines) {
+  return (lines || []).reduce((sum, line) => {
+    if (isWholeBeanLine(line)) return sum;
+    const unit = Math.round(
+      (Number(line.price || 0) + Number(line.modifierTotal || 0)) * 100,
+    );
+    return sum + unit * Math.max(1, Number(line.quantity) || 1);
+  }, 0);
+}
+
+/**
+ * Bring saved bag lines up to date with the current offer (price, stock limit).
+ * Drops them when bags are not sold for pickup right now.
+ */
+export function syncPickupBags(lines, offer) {
+  return lines
+    .filter((line) => line.itemType !== "product" || (offer?.enabled && isWholeBeanLine(line)))
+    .map((line) =>
+      isWholeBeanLine(line) ? pickupBagCartLine(offer, line.quantity) : line,
+    );
 }

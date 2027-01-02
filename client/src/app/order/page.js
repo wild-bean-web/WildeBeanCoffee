@@ -5,11 +5,12 @@ import { motion } from "framer-motion";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { locationApi, ordersApi, paymentsApi, menuApi, loyaltyApi } from "@/lib/api";
+import { locationApi, ordersApi, paymentsApi, menuApi, loyaltyApi, shippingApi } from "@/lib/api";
 import { useHolidayTheme } from "@/context/HolidayThemeContext";
 import { useHolidayModule } from "@/lib/useHolidayModule";
 
 const loadHolidayOrderMark = async () => (await import("@/components/holiday/HolidayPageBits")).HolidayOrderMark;
+import { isWholeBeanLine, syncPickupBags, taxableSubtotalCents } from "@/lib/retailBeans";
 import { applyBeanStampsToCart } from "@/lib/beanStampsPricing";
 import {
   BEAN_STAMPS_ENABLED,
@@ -194,14 +195,7 @@ function OrderPageContent() {
         );
         const filtered = parsed.filter((line) => {
           if (inStoreOnlyIds.has(String(line._id))) return false;
-          if (line.inStoreOnly) return false;
-          if (
-            line.itemType === "product" &&
-            /yirgacheffe/i.test(line.name || "")
-          ) {
-            return false;
-          }
-          return true;
+          return line.itemType === "product" || !line.inStoreOnly;
         });
         if (filtered.length !== parsed.length) {
           parsed = filtered;
@@ -209,6 +203,16 @@ function OrderPageContent() {
         }
       } catch (e) {
         console.error("Failed to sync cart with menu", e);
+      }
+      if (parsed.some((line) => line.itemType === "product")) {
+        try {
+          const offer = await shippingApi.getOffer();
+          parsed = syncPickupBags(parsed, offer?.pickup);
+          localStorage.setItem("cart", JSON.stringify(parsed));
+        } catch (e) {
+          // Keep the bags. The server checks price and stock before payment.
+          console.error("Failed to sync bags with the shop", e);
+        }
       }
       setCart(parsed);
     };
@@ -365,7 +369,7 @@ function OrderPageContent() {
       );
       return sum + unit * Math.max(1, Number(item.quantity) || 1);
     }, 0);
-    const preTipTotal = (foodSubtotalCents + Math.round(foodSubtotalCents * taxRate)) / 100;
+    const preTipTotal = (foodSubtotalCents + Math.round(taxableSubtotalCents(lines) * taxRate)) / 100;
     if (
       preTipTotal < TIP_DOLLAR_ONLY_THRESHOLD &&
       ["10", "15", "18", "custom_pct", "custom"].includes(tipChip)
@@ -717,7 +721,10 @@ function OrderPageContent() {
         .map((item) => {
           const key = item.cartKey || item._id;
           if (key === itemKey) {
-            const newQuantity = item.quantity + change;
+            const newQuantity = Math.min(
+              item.quantity + change,
+              item.maxQuantity || Infinity,
+            );
             if (newQuantity <= 0) return null;
             return { ...item, quantity: newQuantity };
           }
@@ -802,7 +809,7 @@ function OrderPageContent() {
       const itemPrice = basePrice + modifierTotal;
       return sum + itemPrice * item.quantity;
     }, 0);
-    const tax = subtotal * taxRate;
+    const tax = (taxableSubtotalCents(cart) * taxRate) / 100;
     const beforeDiscount = subtotal + tax;
 
     // Apply 100% discount for admins when QA comp is enabled
@@ -876,7 +883,7 @@ function OrderPageContent() {
     const lines = getCheckoutCart();
     const foodSubtotalCents = getFoodSubtotalCents(lines);
     const subtotal = foodSubtotalCents / 100;
-    const taxCents = Math.round(foodSubtotalCents * taxRate);
+    const taxCents = Math.round(taxableSubtotalCents(lines) * taxRate);
     const tax = taxCents / 100;
     const beforeDiscountCents = foodSubtotalCents + taxCents;
     const discount = adminCompActive ? beforeDiscountCents / 100 : 0;
@@ -1838,7 +1845,7 @@ function OrderPageContent() {
                               src={item.image}
                               alt={item.name}
                               fill
-                              className="object-cover"
+                              className={isWholeBeanLine(item) ? "bg-white object-contain" : "object-cover"}
                               unoptimized
                             />
                           </div>
@@ -1977,7 +1984,8 @@ function OrderPageContent() {
                               </span>
                               <button
                                 onClick={() => updateQuantity(itemKey, 1)}
-                                className="w-8 h-8 rounded-lg border-2 border-gray-300 flex items-center justify-center hover:border-[var(--lime-green)] hover:bg-[var(--lime-green)]/10 transition-colors text-gray-600 hover:text-[var(--lime-green)]"
+                                disabled={item.quantity >= (item.maxQuantity || Infinity)}
+                                className="disabled:opacity-40 disabled:pointer-events-none w-8 h-8 rounded-lg border-2 border-gray-300 flex items-center justify-center hover:border-[var(--lime-green)] hover:bg-[var(--lime-green)]/10 transition-colors text-gray-600 hover:text-[var(--lime-green)]"
                                 aria-label="Increase quantity"
                               >
                                 <svg
@@ -2013,7 +2021,7 @@ function OrderPageContent() {
                               const orig = cart.find(
                                 (i) => (i.cartKey || i._id) === itemKey,
                               );
-                              if (!orig) return null;
+                              if (!orig || isWholeBeanLine(orig)) return null;
                               const linePre =
                                 ((Number(orig.price) || 0) +
                                   (Number(orig.modifierTotal) || 0)) *
@@ -2099,7 +2107,9 @@ function OrderPageContent() {
                     <span className="font-medium">{formatPrice(subtotal)}</span>
                   </div>
                   <div className="flex justify-between text-sm">
-                    <span className="text-gray-600">Tax</span>
+                    <span className="text-gray-600">
+                      Tax{cart.some(isWholeBeanLine) ? " (none on whole beans)" : ""}
+                    </span>
                     <span className="font-medium">{formatPrice(tax)}</span>
                   </div>
                   {!adminCompActive && (

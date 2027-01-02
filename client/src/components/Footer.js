@@ -76,8 +76,8 @@ export default function Footer() {
           <div>
             <h3 className="mb-4 text-lg font-semibold">Wild Bean Coffee</h3>
             <p className="text-sm text-gray-300">
-              Coffee, food, and drinks for pickup. Yirgacheffe bags can be
-              shipped.
+              Coffee, food, and drinks for pickup. Yirgacheffe bags for pickup
+              or shipping.
             </p>
           </div>
           <div>

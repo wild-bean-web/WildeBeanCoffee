@@ -12,7 +12,7 @@ import ErrorDisplay from "@/components/ErrorDisplay";
 import RetailBeansShowcase from "@/components/RetailBeansShowcase";
 import ImageComingSoon from "@/components/ImageComingSoon";
 import { useProducts } from "@/hooks/useProducts";
-import { applyRetailBeanOverrides } from "@/lib/retailBeans";
+import { applyRetailBeanOverrides, isWholeBeanLine, pickupBagCartLine, syncPickupBags } from "@/lib/retailBeans";
 import { shippingApi } from "@/lib/api";
 
 export default function ShopPage() {
@@ -36,11 +36,17 @@ export default function ShopPage() {
   const [cart, setCart] = useState([]);
   const [imageErrors, setImageErrors] = useState(new Set());
   const [shippingEnabled, setShippingEnabled] = useState(false);
+  const [pickupOffer, setPickupOffer] = useState(null);
 
   useEffect(() => {
     shippingApi
       .getOffer()
-      .then((offer) => setShippingEnabled(Boolean(offer?.enabled)))
+      .then((offer) => {
+        setShippingEnabled(Boolean(offer?.enabled));
+        const pickup = offer?.pickup?.enabled ? offer.pickup : null;
+        setPickupOffer(pickup);
+        setCart((current) => syncPickupBags(current, pickup));
+      })
       .catch(() => setShippingEnabled(false));
   }, []);
 
@@ -158,6 +164,16 @@ export default function ShopPage() {
     localStorage.setItem("cart", JSON.stringify(updatedCart));
   };
 
+  const bagLine = cart.find(isWholeBeanLine);
+  const changeBags = (change) => {
+    const quantity = Math.min(pickupOffer.maxBags, (bagLine?.quantity || 0) + change);
+    const others = cart.filter((item) => !isWholeBeanLine(item));
+    const updatedCart =
+      quantity > 0 ? [...others, pickupBagCartLine(pickupOffer, quantity)] : others;
+    setCart(updatedCart);
+    localStorage.setItem("cart", JSON.stringify(updatedCart));
+  };
+
   const getCartQuantity = (productId) => {
     const cartItem = cart.find((item) => item._id === productId);
     return cartItem ? cartItem.quantity : 0;
@@ -227,19 +243,39 @@ export default function ShopPage() {
               Shop Coffee Beans
             </h1>
             <p className="text-lg text-gray-600">
-              Fresh roasted whole beans — available now in store
+              Fresh roasted whole beans — {pickupOffer ? "order online, pick up in store" : "available now in store"}
             </p>
           </div>
         </div>
       </div>
 
-      <RetailBeansShowcase variant="shop" shippingEnabled={shippingEnabled} />
+      <RetailBeansShowcase
+        variant="shop"
+        shippingEnabled={shippingEnabled}
+        pickup={
+          pickupOffer
+            ? {
+                quantity: bagLine?.quantity || 0,
+                maxBags: pickupOffer.maxBags,
+                onChange: changeBags,
+              }
+            : null
+        }
+      />
 
       {/* In-store retail notice */}
       <div className="border-b border-[var(--lime-green)]/25 bg-[var(--lime-green)]/10 px-4 py-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <p className="text-center text-sm font-medium text-[var(--coffee-brown)] sm:text-base">
-            {shippingEnabled ? (
+            {pickupOffer ? (
+              <>
+                <span className="font-semibold">Ethiopian Yirgacheffe, 12 oz whole beans, $17.53</span>
+                {" "}— same price as in store when you pick up at our Rockville cafe.
+                {shippingEnabled
+                  ? " We also ship in the US: UPS Ground is $6.95 for one bag and free on 5 or more."
+                  : ""}
+              </>
+            ) : shippingEnabled ? (
               <>
                 <span className="font-semibold">Ethiopian Yirgacheffe ships in the US</span>
                 {" "}— 12 oz whole beans, $17.53. UPS Ground is $6.95 for one bag and free on 5 or more. Other bags are not sold online.

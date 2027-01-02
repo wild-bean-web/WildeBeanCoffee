@@ -15,6 +15,7 @@ import {
   formatKitchenDrinkName,
   formatKitchenModifierGroupName,
 } from "@/lib/kitchenDrinkLabel";
+import { taxableSubtotalCents } from "@/lib/retailBeans";
 
 function estimateTotalFromDraft(draft) {
   if (!draft?.items || !Array.isArray(draft.items)) return null;
@@ -22,7 +23,7 @@ function estimateTotalFromDraft(draft) {
   for (const it of draft.items) {
     food += Number(it.price || 0) * Math.max(1, Number(it.quantity || 1));
   }
-  const tax = food * Number(draft.taxRate || 0);
+  const tax = (taxableSubtotalCents(draft.items.map((it) => ({ ...it, modifierTotal: 0 }))) / 100) * Number(draft.taxRate || 0);
   const tip = Number(draft.tip || 0);
   return food + tax + tip;
 }

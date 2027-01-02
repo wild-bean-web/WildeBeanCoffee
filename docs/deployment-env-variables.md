@@ -39,6 +39,8 @@ BEAN_SHIPPING_ENABLED=true
 GOOGLE_PLACES_API_KEY=your-google-places-key
 SHIPMENT_ORDER_EMAIL=info@wildbeancoffeeshop.com
 ```
+Set `BEAN_PICKUP_ENABLED=false` on the Railway API service to stop selling Yirgacheffe bags for cafe pickup. Unset leaves it on.
+
 Set `BEAN_SHIPPING_ENABLED=false` to hide Get it Shipped and refuse new shipment checkouts. These three variables belong on the Railway API service. The Vercel site does not need a new variable: the shop reads the shipping offer from the API. `GOOGLE_PLACES_API_KEY` enables street autocomplete. Without it, customers can still type the address.
 
 **Optional MongoDB Settings** (if you want to customize):

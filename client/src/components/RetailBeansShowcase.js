@@ -16,8 +16,9 @@ import {
 /**
  * Retail whole-bean showcase — home (editorial split) or shop (featured banner).
  * @param {"home" | "shop"} variant
+ * @param {null | { quantity: number, maxBags: number, onChange: (change: number) => void }} pickup - shop only
  */
-export default function RetailBeansShowcase({ variant = "home", shippingEnabled = false }) {
+export default function RetailBeansShowcase({ variant = "home", shippingEnabled = false, pickup = null }) {
   const bean = RETAIL_YIRGACHEFFE;
   const HolidayShopBits = useHolidayModule(loadHolidayShopBits);
   const HolidayPickRibbon = useHolidayModule(loadHolidayPickRibbon);
@@ -67,7 +68,13 @@ export default function RetailBeansShowcase({ variant = "home", shippingEnabled 
             {/* eslint-disable-next-line react-hooks/static-components */}
             {HolidayPickRibbon ? <HolidayPickRibbon /> : null}
             <div className="absolute left-4 top-4 z-10 rounded-full bg-[var(--coffee-brown)]/90 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
-              {shippingEnabled ? "Ships in the US" : "In store only"}
+              {pickup
+                ? shippingEnabled
+                  ? "Pickup or shipping"
+                  : "Store pickup"
+                : shippingEnabled
+                  ? "Ships in the US"
+                  : "In store only"}
             </div>
           </motion.div>
 
@@ -92,7 +99,13 @@ export default function RetailBeansShowcase({ variant = "home", shippingEnabled 
               </p>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-[var(--coffee-brown)]/85 sm:text-lg">
                 {bean.shortDescription}{" "}
-                {shippingEnabled ? (
+                {pickup ? (
+                  <>
+                    Order a {bean.bagSize} bag of whole beans (not ground) for{" "}
+                    {formatRetailPrice(bean.price)} and pick it up at our Rockville cafe.
+                    {shippingEnabled ? " Prefer delivery? UPS Ground starts at $6.95." : ""}
+                  </>
+                ) : shippingEnabled ? (
                   <>
                     Order a {bean.bagSize} bag for {formatRetailPrice(bean.price)}. UPS Ground is $6.95, and shipping is free on 5 or more bags.
                   </>
@@ -127,15 +140,36 @@ export default function RetailBeansShowcase({ variant = "home", shippingEnabled 
                     {formatRetailPrice(bean.price)}
                   </p>
                 </div>
+                {pickup && pickup.quantity > 0 ? (
+                  <div className="inline-flex items-center rounded-full border border-[var(--coffee-brown)]/25 bg-white font-bold text-[var(--coffee-brown)]">
+                    <button type="button" className="px-4 py-3" aria-label="Fewer bags" onClick={() => pickup.onChange(-1)}>−</button>
+                    <span className="min-w-20 text-center text-sm" aria-live="polite">{pickup.quantity} in cart</span>
+                    <button type="button" className="px-4 py-3 disabled:opacity-40" aria-label="More bags" disabled={pickup.quantity >= pickup.maxBags} onClick={() => pickup.onChange(1)}>+</button>
+                  </div>
+                ) : pickup ? (
+                  <button
+                    type="button"
+                    onClick={() => pickup.onChange(1)}
+                    className="rounded-full bg-[var(--lime-green-ink)] px-6 py-3 text-sm font-bold text-white shadow-md transition hover:bg-[var(--lime-green-ink-dark)] hover:shadow-lg"
+                  >
+                    Add for pickup
+                  </button>
+                ) : null}
+                {!pickup || shippingEnabled ? (
                 <Link
                   href={shippingEnabled ? "/shop/ship" : "/location"}
-                  className="inline-flex items-center gap-2 rounded-full bg-[var(--lime-green-ink)] px-6 py-3 text-sm font-bold text-white shadow-md transition hover:bg-[var(--lime-green-ink-dark)] hover:shadow-lg"
+                  className={
+                    pickup
+                      ? "inline-flex items-center gap-2 rounded-full border-2 border-[var(--coffee-brown)]/30 px-6 py-3 text-sm font-bold text-[var(--coffee-brown)] transition hover:border-[var(--coffee-brown)]"
+                      : "inline-flex items-center gap-2 rounded-full bg-[var(--lime-green-ink)] px-6 py-3 text-sm font-bold text-white shadow-md transition hover:bg-[var(--lime-green-ink-dark)] hover:shadow-lg"
+                  }
                 >
                   {shippingEnabled ? "Get it Shipped" : "Visit us in store"}
                   <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                   </svg>
                 </Link>
+                ) : null}
               </div>
               {/* eslint-disable-next-line react-hooks/static-components */}
               {HolidayShopBits ? <HolidayShopBits /> : null}
@@ -203,7 +237,7 @@ export default function RetailBeansShowcase({ variant = "home", shippingEnabled 
               <p className="text-[10px] font-bold uppercase tracking-widest text-white/60">
                 Pickup
               </p>
-              <p className="text-sm font-semibold text-white">In store only</p>
+              <p className="text-sm font-semibold text-white">At our Rockville cafe</p>
             </motion.div>
           </motion.div>
 
@@ -321,7 +355,7 @@ export default function RetailBeansShowcase({ variant = "home", shippingEnabled 
 
             <p className="mt-5 text-sm text-white/50">
               {shippingEnabled
-                ? "Fresh roasted whole beans. In store at 1532 Rockville Pike, or shipped in the US by UPS Ground."
+                ? "Fresh roasted whole beans. Pick up at 1532 Rockville Pike, or shipped in the US by UPS Ground."
                 : "Fresh roasted whole beans. Sold in store at 1532 Rockville Pike."}
             </p>
           </div>
